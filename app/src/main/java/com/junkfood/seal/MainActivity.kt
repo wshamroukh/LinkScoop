@@ -72,6 +72,11 @@ class MainActivity : AppCompatActivity() {
         super.onPause()
     }
 
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) dialogViewModel.dismissClipboardReview()
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         if (hasFocus) checkClipboardWhenFocused()
@@ -85,18 +90,18 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        val clipboard = App.clipboard
-        val description = clipboard.primaryClipDescription ?: return
-        if (
-            !description.hasMimeType("text/*") ||
-                description.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true
-        )
-            return
+        val clip = App.clipboard.primaryClip
+        val description = clip?.description
+        val isReadableText =
+            description != null &&
+                description.hasMimeType("text/*") &&
+                description.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) != true
         val timestamp =
-            if (Build.VERSION.SDK_INT >= 26) description.timestamp.takeIf { it > 0L } else null
-        dialogViewModel.offerClipboardDownload(timestamp) {
-            clipboard.primaryClip?.getItemAt(0)?.text
-        }
+            if (Build.VERSION.SDK_INT >= 26) description?.timestamp?.takeIf { it > 0L } else null
+        val text =
+            if (isReadableText && clip != null && clip.itemCount > 0) clip.getItemAt(0).text
+            else null
+        dialogViewModel.offerClipboardDownload(timestamp, text)
     }
 
     private fun openSharedLink(intent: Intent) {

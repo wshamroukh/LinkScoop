@@ -19,7 +19,7 @@ class ClipboardDownloadReviewTest {
         val url = "https://vm.tiktok.com/Example/"
 
         listOf(true, false).forEachIndexed { index, audio ->
-            review.offerClipboardDownload(index.toLong() + 1) { url }
+            review.offerClipboardDownload(index.toLong() + 1, url)
 
             assertEquals(index, queued.size)
             assertEquals(DownloadDialogViewModel.SheetValue.Expanded, review.sheetValueFlow.value)
@@ -37,5 +37,22 @@ class ClipboardDownloadReviewTest {
             assertEquals(audio, queued.last().preferences.extractAudio)
             assertEquals(DownloadDialogViewModel.SheetValue.Hidden, review.sheetValueFlow.value)
         }
+    }
+
+    @Test
+    fun leavingSealClearsAnOldClipboardReviewButKeepsAnExplicitReview() {
+        val review = DownloadDialogViewModel(FakeDownloaderV2)
+        val url = "https://vm.tiktok.com/Example/"
+        review.offerClipboardDownload(1L, url)
+
+        review.dismissClipboardReview()
+        review.offerClipboardDownload(2L, "A plain text note")
+
+        assertEquals(DownloadDialogViewModel.SheetValue.Hidden, review.sheetValueFlow.value)
+
+        review.postAction(DownloadDialogViewModel.Action.ShowSheet(listOf(url)))
+        review.dismissClipboardReview()
+
+        assertEquals(DownloadDialogViewModel.SheetValue.Expanded, review.sheetValueFlow.value)
     }
 }

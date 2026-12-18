@@ -37,7 +37,8 @@ class DownloadDialogViewModel(private val downloader: DownloaderV2) : ViewModel(
     sealed interface SheetState {
         data object InputUrl : SheetState
 
-        data class Configure(val urlList: List<String>) : SheetState
+        data class Configure(val urlList: List<String>, val fromClipboard: Boolean = false) :
+            SheetState
 
         data class Loading(val taskKey: String, val job: Job, @StringRes val label: Int) :
             SheetState
@@ -104,10 +105,17 @@ class DownloadDialogViewModel(private val downloader: DownloaderV2) : ViewModel(
             sheetValueFlow.value == SheetValue.Hidden &&
                 selectionStateFlow.value == SelectionState.Idle
 
-    internal fun offerClipboardDownload(timestamp: Long?, readText: () -> CharSequence?) {
+    internal fun offerClipboardDownload(timestamp: Long?, text: CharSequence?) {
         if (!canOfferClipboardDownload) return
-        clipboardPrompt.newLink(timestamp, readText)?.let { url ->
-            showDialog(Action.ShowSheet(listOf(url)))
+        clipboardPrompt.newLink(timestamp, text)?.let { url ->
+            mSheetStateFlow.update { SheetState.Configure(listOf(url), fromClipboard = true) }
+            mSheetValueFlow.update { SheetValue.Expanded }
+        }
+    }
+
+    internal fun dismissClipboardReview() {
+        if ((sheetState as? SheetState.Configure)?.fromClipboard == true) {
+            hideDialog()
         }
     }
 

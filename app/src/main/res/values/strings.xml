@@ -123,7 +123,7 @@
     <string name="download_notification">Download notification</string>
     <string name="download_notification_desc">"Notify of downloaded files and progress"</string>
     <string name="clipboard_download_prompt">Prompt for copied links</string>
-    <string name="clipboard_download_prompt_desc">Open the download review when you return to Seal with a copied link</string>
+    <string name="clipboard_download_prompt_desc">Open the download review for a single-line clipboard entry with a recognized media link</string>
     <string name="fetching_playlist_info">Fetching playlist info…</string>
     <string name="download_range_selection">Playlist selection</string>
     <string name="download_range_desc">"Specify the range of videos to download from the playlist \"%3$s\" (from %1$d to %2$d)."</string>
