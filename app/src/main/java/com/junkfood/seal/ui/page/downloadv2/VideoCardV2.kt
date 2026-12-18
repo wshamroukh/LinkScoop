@@ -238,6 +238,7 @@ fun VideoCardV2(
 
     Card(
         modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(containerColor = containerColor),
     ) {
         Column {

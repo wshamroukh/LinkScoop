@@ -24,9 +24,10 @@ class DownloadDialogViewModel(private val downloader: DownloaderV2) : ViewModel(
     sealed interface SelectionState {
         data object Idle : SelectionState
 
-        data class PlaylistSelection(val result: PlaylistResult) : SelectionState
+        data class PlaylistSelection(val result: PlaylistResult, val audioOnly: Boolean) :
+            SelectionState
 
-        data class FormatSelection(val info: VideoInfo) : SelectionState
+        data class FormatSelection(val info: VideoInfo, val audioOnly: Boolean) : SelectionState
     }
 
     sealed interface SheetState {
@@ -126,13 +127,19 @@ class DownloadDialogViewModel(private val downloader: DownloaderV2) : ViewModel(
                             when (info) {
                                 is PlaylistResult -> {
                                     mSelectionStateFlow.update {
-                                        SelectionState.PlaylistSelection(result = info)
+                                        SelectionState.PlaylistSelection(
+                                            result = info,
+                                            audioOnly = preferences.extractAudio,
+                                        )
                                     }
                                 }
 
                                 is VideoInfo -> {
                                     mSelectionStateFlow.update {
-                                        SelectionState.FormatSelection(info = info)
+                                        SelectionState.FormatSelection(
+                                            info = info,
+                                            audioOnly = preferences.extractAudio,
+                                        )
                                     }
                                 }
                             }
@@ -159,7 +166,7 @@ class DownloadDialogViewModel(private val downloader: DownloaderV2) : ViewModel(
                     .onSuccess { info ->
                         withContext(Dispatchers.Main) {
                             mSelectionStateFlow.update {
-                                SelectionState.FormatSelection(info = info)
+                                SelectionState.FormatSelection(info = info, audioOnly = audioOnly)
                             }
                             hideDialog()
                         }
@@ -194,6 +201,7 @@ class DownloadDialogViewModel(private val downloader: DownloaderV2) : ViewModel(
                 preferences = preferences,
             )
         downloader.enqueue(task)
+        hideDialog()
     }
 
     private fun hideDialog() {

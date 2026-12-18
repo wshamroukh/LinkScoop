@@ -4,17 +4,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ArtTrack
+import androidx.compose.material.icons.outlined.AudioFile
 import androidx.compose.material.icons.outlined.ContentCut
 import androidx.compose.material.icons.outlined.Crop
 import androidx.compose.material.icons.outlined.HighQuality
 import androidx.compose.material.icons.outlined.Movie
-import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Sort
 import androidx.compose.material.icons.outlined.SpatialAudioOff
 import androidx.compose.material.icons.outlined.Subtitles
 import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material.icons.outlined.VideoFile
-import androidx.compose.material.icons.outlined.VideoSettings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -43,16 +42,17 @@ import com.junkfood.seal.ui.component.PreferenceItem
 import com.junkfood.seal.ui.component.PreferenceSubtitle
 import com.junkfood.seal.ui.component.PreferenceSwitch
 import com.junkfood.seal.ui.component.PreferenceSwitchWithDivider
+import com.junkfood.seal.ui.page.downloadv2.configure.DownloadPresetEditor
 import com.junkfood.seal.util.AUDIO_CONVERSION_FORMAT
 import com.junkfood.seal.util.AUDIO_CONVERT
 import com.junkfood.seal.util.CROP_ARTWORK
 import com.junkfood.seal.util.CUSTOM_COMMAND
+import com.junkfood.seal.util.DownloadType
 import com.junkfood.seal.util.DownloadUtil
 import com.junkfood.seal.util.DownloadUtil.toFormatSorter
+import com.junkfood.seal.util.EMBED_AUDIO_ARTWORK
 import com.junkfood.seal.util.EMBED_METADATA
 import com.junkfood.seal.util.EMBED_SUBTITLE
-import com.junkfood.seal.util.EXTRACT_AUDIO
-import com.junkfood.seal.util.FORMAT_SELECTION
 import com.junkfood.seal.util.FORMAT_SORTING
 import com.junkfood.seal.util.MERGE_MULTI_AUDIO_STREAM
 import com.junkfood.seal.util.MERGE_OUTPUT_MKV
@@ -78,15 +78,17 @@ fun DownloadFormatPreferences(onNavigateBack: () -> Unit, navigateToSubtitlePage
             canScroll = { true },
         )
 
-    var audioSwitch by remember { mutableStateOf(EXTRACT_AUDIO.getBoolean()) }
     var isArtworkCroppingEnabled by remember { mutableStateOf(CROP_ARTWORK.getBoolean()) }
     val downloadSubtitle by SUBTITLE.booleanState
     val embedSubtitle by EMBED_SUBTITLE.booleanState
     var remuxToMkv by MERGE_OUTPUT_MKV.booleanState
     var embedMetadata by EMBED_METADATA.booleanState
+    var embedAudioArtwork by EMBED_AUDIO_ARTWORK.booleanState
 
-    var showAudioFormatDialog by remember { mutableStateOf(false) }
-    var showAudioQualityDialog by remember { mutableStateOf(false) }
+    var showAudioPresetDialog by remember { mutableStateOf(false) }
+    var presets by remember {
+        mutableStateOf(DownloadUtil.DownloadPreferences.createFromPreferences())
+    }
     var showAudioConvertDialog by remember { mutableStateOf(false) }
     var showVideoQualityDialog by remember { mutableStateOf(false) }
     var showVideoFormatDialog by remember { mutableStateOf(false) }
@@ -98,14 +100,9 @@ fun DownloadFormatPreferences(onNavigateBack: () -> Unit, navigateToSubtitlePage
     var convertFormat by AUDIO_CONVERSION_FORMAT.intState
     var sortingFields by
         remember(showFormatSorterDialog) { mutableStateOf(SORTING_FIELDS.getString()) }
-    //    val audioFormat by remember(showAudioFormatDialog) {
-    // mutableStateOf(PreferenceStrings.getAudioFormatDesc()) }
     var convertAudio by AUDIO_CONVERT.booleanState
     var isFormatSortingEnabled by FORMAT_SORTING.booleanState
-    //    val audioQuality by remember(showAudioQualityDialog) {
-    // mutableStateOf(PreferenceStrings.getAudioQualityDesc()) }
     var isVideoClipEnabled by VIDEO_CLIP.booleanState
-    var isFormatSelectionEnabled by FORMAT_SELECTION.booleanState
     var mergeAudioStream by MERGE_MULTI_AUDIO_STREAM.booleanState
     var showMergeAudioDialog by remember { mutableStateOf(false) }
 
@@ -129,56 +126,34 @@ fun DownloadFormatPreferences(onNavigateBack: () -> Unit, navigateToSubtitlePage
                     }
                 item { PreferenceSubtitle(text = stringResource(id = R.string.audio)) }
                 item {
-                    PreferenceSwitch(
-                        title = stringResource(id = R.string.extract_audio),
-                        description = stringResource(id = R.string.extract_audio_summary),
-                        icon = Icons.Outlined.MusicNote,
-                        isChecked = audioSwitch,
-                        enabled = !isCustomCommandEnabled,
-                        onClick = {
-                            audioSwitch = !audioSwitch
-                            PreferenceUtil.updateValue(EXTRACT_AUDIO, audioSwitch)
-                        },
-                    )
+                    PreferenceItem(
+                        title = stringResource(R.string.audio_download_preset),
+                        description = PreferenceStrings.getAudioPresetText(presets),
+                        icon = Icons.Outlined.AudioFile,
+                    ) {
+                        showAudioPresetDialog = true
+                    }
                 }
-                //                item {
-                //                    PreferenceItem(title = stringResource(id =
-                // R.string.audio_format_preference),
-                //                        description = audioFormat,
-                //                        icon = Icons.Outlined.AudioFile,
-                //                        enabled = !isCustomCommandEnabled &&
-                // !isFormatSortingEnabled,
-                //                        onClick = { showAudioFormatDialog = true })
-                //                }
-                //                item {
-                //                    PreferenceItem(
-                //                        title = stringResource(id = R.string.audio_quality),
-                //                        description = audioQuality,
-                //                        icon = Icons.Outlined.HighQuality,
-                //                        onClick = { showAudioQualityDialog = true },
-                //                        enabled = !isCustomCommandEnabled &&
-                // !isFormatSortingEnabled
-                //                    )
-                //                }
                 item {
                     PreferenceSwitchWithDivider(
                         title = stringResource(R.string.convert_audio_format),
                         description = PreferenceStrings.getAudioConvertDesc(convertFormat),
                         icon = Icons.Outlined.Sync,
-                        enabled = audioSwitch && !isCustomCommandEnabled,
+                        enabled = !isCustomCommandEnabled,
                         onClick = { showAudioConvertDialog = true },
                         isChecked = convertAudio,
                         onChecked = {
                             convertAudio = !convertAudio
                             AUDIO_CONVERT.updateBoolean(convertAudio)
+                            presets = DownloadUtil.DownloadPreferences.createFromPreferences()
                         },
                     )
                 }
                 item {
                     PreferenceSwitch(
                         title = stringResource(id = R.string.embed_metadata),
-                        description = stringResource(id = R.string.embed_metadata_desc),
-                        enabled = audioSwitch && !isCustomCommandEnabled,
+                        description = stringResource(R.string.embed_audio_tags_desc),
+                        enabled = !isCustomCommandEnabled,
                         isChecked = embedMetadata,
                         icon = Icons.Outlined.ArtTrack,
                         onClick = {
@@ -189,10 +164,23 @@ fun DownloadFormatPreferences(onNavigateBack: () -> Unit, navigateToSubtitlePage
                 }
                 item {
                     PreferenceSwitch(
+                        title = stringResource(R.string.embed_audio_artwork),
+                        description = stringResource(R.string.embed_audio_artwork_desc),
+                        enabled = !isCustomCommandEnabled,
+                        isChecked = embedAudioArtwork,
+                        icon = Icons.Outlined.ArtTrack,
+                        onClick = {
+                            embedAudioArtwork = !embedAudioArtwork
+                            EMBED_AUDIO_ARTWORK.updateBoolean(embedAudioArtwork)
+                        },
+                    )
+                }
+                item {
+                    PreferenceSwitch(
                         title = stringResource(R.string.crop_artwork),
                         description = stringResource(R.string.crop_artwork_desc),
                         icon = Icons.Outlined.Crop,
-                        enabled = embedMetadata && audioSwitch && !isCustomCommandEnabled,
+                        enabled = embedAudioArtwork && !isCustomCommandEnabled,
                         isChecked = isArtworkCroppingEnabled,
                     ) {
                         isArtworkCroppingEnabled = !isArtworkCroppingEnabled
@@ -205,7 +193,7 @@ fun DownloadFormatPreferences(onNavigateBack: () -> Unit, navigateToSubtitlePage
                         title = stringResource(R.string.video_format_preference),
                         description = PreferenceStrings.getVideoFormatLabel(videoFormat),
                         icon = Icons.Outlined.VideoFile,
-                        enabled = !audioSwitch && !isCustomCommandEnabled && !isFormatSortingEnabled,
+                        enabled = !isCustomCommandEnabled && !isFormatSortingEnabled,
                     ) {
                         showVideoFormatDialog = true
                     }
@@ -215,7 +203,7 @@ fun DownloadFormatPreferences(onNavigateBack: () -> Unit, navigateToSubtitlePage
                         title = stringResource(id = R.string.video_quality),
                         description = PreferenceStrings.getVideoResolutionDesc(videoQuality),
                         icon = Icons.Outlined.HighQuality,
-                        enabled = !audioSwitch && !isCustomCommandEnabled && !isFormatSortingEnabled,
+                        enabled = !isCustomCommandEnabled && !isFormatSortingEnabled,
                     ) {
                         showVideoQualityDialog = true
                     }
@@ -227,7 +215,7 @@ fun DownloadFormatPreferences(onNavigateBack: () -> Unit, navigateToSubtitlePage
                           description = stringResource(id = R.string.embed_thumbnail_desc),
                           icon = Icons.Outlined.Photo,
                           isChecked = embedThumbnail,
-                          enabled = !isCustomCommandEnabled && !audioSwitch
+                          enabled = !isCustomCommandEnabled
                       ) {
                           embedThumbnail = !embedThumbnail
                           EMBED_THUMBNAIL.updateBoolean(embedThumbnail)
@@ -240,10 +228,7 @@ fun DownloadFormatPreferences(onNavigateBack: () -> Unit, navigateToSubtitlePage
                         description = stringResource(id = R.string.remux_container_mkv_desc),
                         isChecked = (downloadSubtitle && embedSubtitle) || remuxToMkv,
                         icon = Icons.Outlined.Movie,
-                        enabled =
-                            !(downloadSubtitle && embedSubtitle) &&
-                                !isCustomCommandEnabled &&
-                                !audioSwitch,
+                        enabled = !(downloadSubtitle && embedSubtitle) && !isCustomCommandEnabled,
                         onClick = {
                             remuxToMkv = !remuxToMkv
                             MERGE_OUTPUT_MKV.updateBoolean(remuxToMkv)
@@ -283,23 +268,11 @@ fun DownloadFormatPreferences(onNavigateBack: () -> Unit, navigateToSubtitlePage
                 }
                 item {
                     PreferenceSwitch(
-                        title = stringResource(id = R.string.format_selection),
-                        icon = Icons.Outlined.VideoSettings,
-                        enabled = !isCustomCommandEnabled,
-                        description = stringResource(id = R.string.format_selection_desc),
-                        isChecked = isFormatSelectionEnabled,
-                    ) {
-                        isFormatSelectionEnabled = !isFormatSelectionEnabled
-                        PreferenceUtil.updateValue(FORMAT_SELECTION, isFormatSelectionEnabled)
-                    }
-                }
-                item {
-                    PreferenceSwitch(
                         title = stringResource(id = R.string.clip_video),
                         description = stringResource(id = R.string.clip_video_desc),
                         icon = Icons.Outlined.ContentCut,
                         isChecked = isVideoClipEnabled,
-                        enabled = !isCustomCommandEnabled && isFormatSelectionEnabled,
+                        enabled = !isCustomCommandEnabled,
                     ) {
                         if (!isVideoClipEnabled) showVideoClipDialog = true
                         else {
@@ -322,17 +295,23 @@ fun DownloadFormatPreferences(onNavigateBack: () -> Unit, navigateToSubtitlePage
                                 showMergeAudioDialog = true
                             }
                         },
-                        enabled = !isCustomCommandEnabled && isFormatSelectionEnabled,
+                        enabled = !isCustomCommandEnabled,
                     )
                 }
             }
         },
     )
-    if (showAudioFormatDialog) {
-        AudioFormatDialog { showAudioFormatDialog = false }
-    }
-    if (showAudioQualityDialog) {
-        AudioQualityDialog { showAudioQualityDialog = false }
+    if (showAudioPresetDialog) {
+        DownloadPresetEditor(
+            type = DownloadType.Audio,
+            preferences = presets,
+            onDismissRequest = { showAudioPresetDialog = false },
+            onPreferencesUpdate = {
+                presets = it
+                convertFormat = it.audioConvertFormat
+                convertAudio = it.convertAudio
+            },
+        )
     }
     if (showAudioConvertDialog) {
         AudioConversionDialog(
@@ -341,6 +320,7 @@ fun DownloadFormatPreferences(onNavigateBack: () -> Unit, navigateToSubtitlePage
             onConfirm = {
                 convertFormat = it
                 AUDIO_CONVERSION_FORMAT.updateInt(it)
+                presets = DownloadUtil.DownloadPreferences.createFromPreferences()
             },
         )
     }

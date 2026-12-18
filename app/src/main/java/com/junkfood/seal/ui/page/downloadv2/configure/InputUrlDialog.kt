@@ -22,11 +22,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AddLink
-import androidx.compose.material.icons.outlined.Cancel
 import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.ContentPasteGo
 import androidx.compose.material.icons.outlined.Delete
@@ -54,6 +53,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,14 +63,15 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.junkfood.seal.R
 import com.junkfood.seal.ui.component.ClearButton
+import com.junkfood.seal.ui.component.DismissButton
 import com.junkfood.seal.ui.component.FilledButtonWithIcon
-import com.junkfood.seal.ui.component.OutlinedButtonWithIcon
 import com.junkfood.seal.ui.component.OutlinedDismissButton
 import com.junkfood.seal.ui.component.SealDialog
 import com.junkfood.seal.ui.page.downloadv2.configure.DownloadDialogViewModel.Action
@@ -135,22 +136,26 @@ private fun InputUrlPageImpl(
     onActionPost: (Action) -> Unit,
 ) {
 
-    var url by remember { mutableStateOf("") }
+    var url by rememberSaveable { mutableStateOf("") }
     var showPasteDialog by remember { mutableStateOf(false) }
     var showSavedUrlDialog by remember { mutableStateOf(false) }
 
     Column(modifier = modifier) {
         Header(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
             title = stringResource(R.string.new_task),
-            icon = Icons.Outlined.Add,
+            subtitle = stringResource(R.string.download_start_hint),
+            icon = Icons.Outlined.AddLink,
         )
         OutlinedTextField(
             value = url,
             onValueChange = { url = it },
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).padding(horizontal = 32.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp).padding(horizontal = 20.dp),
             label = { Text(stringResource(R.string.video_url)) },
             maxLines = 3,
+            shape = MaterialTheme.shapes.large,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
+            leadingIcon = { Icon(Icons.Outlined.Link, contentDescription = null) },
             trailingIcon = {
                 if (url.isNotEmpty()) {
                     ClearButton { url = "" }
@@ -161,7 +166,7 @@ private fun InputUrlPageImpl(
         LazyRow(
             modifier = Modifier.padding(top = 8.dp).fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = PaddingValues(horizontal = 32.dp),
+            contentPadding = PaddingValues(horizontal = 20.dp),
         ) {
             if (urlListFromClipboard.isNotEmpty()) {
                 item(key = "paste url") {
@@ -243,22 +248,19 @@ private fun InputUrlPageImpl(
             }
         }
 
-        Row(
-            modifier =
-                Modifier.align(Alignment.End).padding(top = 24.dp).padding(horizontal = 32.dp)
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(top = 16.dp, start = 20.dp, end = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            OutlinedButtonWithIcon(
-                modifier = Modifier.padding(horizontal = 12.dp),
-                onClick = { onActionPost(Action.HideSheet) },
-                icon = Icons.Outlined.Cancel,
-                text = stringResource(R.string.cancel),
-            )
             FilledButtonWithIcon(
+                modifier = Modifier.fillMaxWidth(),
                 icon = Icons.AutoMirrored.Outlined.ArrowForward,
                 text = stringResource(R.string.proceed),
+                enabled = url.isNotBlank(),
             ) {
-                onActionPost(Action.ProceedWithURLs(listOf(url)))
+                onActionPost(Action.ProceedWithURLs(listOf(url.trim())))
             }
+            DismissButton(text = stringResource(R.string.cancel)) { onActionPost(Action.HideSheet) }
         }
     }
     if (showPasteDialog) {

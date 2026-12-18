@@ -11,7 +11,6 @@ import com.junkfood.seal.database.objects.CommandTemplate
 import com.junkfood.seal.database.objects.CookieProfile
 import com.junkfood.seal.database.objects.DownloadedVideoInfo
 import com.junkfood.seal.database.objects.OptionShortcut
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 object DatabaseUtil {
@@ -19,10 +18,8 @@ object DatabaseUtil {
     private val db = Room.databaseBuilder(context, AppDatabase::class.java, DATABASE_NAME).build()
     private val dao = db.videoInfoDao()
 
-    fun insertInfo(vararg infoList: DownloadedVideoInfo) {
-        applicationScope.launch(Dispatchers.IO) {
-            infoList.forEach { dao.insertInfoDistinctByPath(it) }
-        }
+    suspend fun insertInfo(infoList: List<DownloadedVideoInfo>) {
+        infoList.forEach { dao.insertInfoDistinctByPath(it) }
     }
 
     init {

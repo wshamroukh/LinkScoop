@@ -77,6 +77,12 @@ English
 ## 📖 Features
 
 - Download videos and audio files from video platforms supported by [yt-dlp](https://github.com/yt-dlp/yt-dlp) (formerly youtube-dl).
+- Choose Video or Audio for each download. Set their format and quality separately in **Settings → Format** or edit the preset in the download review. **Custom** lets you pick formats for just that download.
+- Tap the bottom bar or swipe between the download queue, download history, and settings. Open **Command tasks** from the queue to manage custom commands and view their logs.
+- Follow active downloads in the queue, with filenames, progress, size, and transfer speed when reported by the downloader.
+- Completed downloads appear newest first in Queue. Pull down on Downloads to refresh the history and file sizes.
+- If a download fails, open its menu in Queue and select **Copy report** for the error details.
+- In **Settings → Format → Audio**, embed track metadata for external players without downloading cover art. Turn on **Embed cover art** separately if you want artwork in new audio files.
 
 - Embed metadata and video thumbnail into extracted audio files supported by [mutagen](https://github.com/quodlibet/mutagen).
 

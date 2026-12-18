@@ -1,10 +1,7 @@
-@file:OptIn(ExperimentalMaterialApi::class)
-
 package com.junkfood.seal.ui.page.videolist
 
 import android.content.Intent
 import android.content.res.Configuration
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,9 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.ModalBottomSheetState
-import androidx.compose.material.ModalBottomSheetValue
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.FileDownload
@@ -33,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
@@ -48,14 +41,13 @@ import com.junkfood.seal.ui.common.HapticFeedback.slightHapticFeedback
 import com.junkfood.seal.ui.component.FilledTonalButtonWithIcon
 import com.junkfood.seal.ui.component.LongTapTextButton
 import com.junkfood.seal.ui.component.OutlinedButtonWithIcon
-import com.junkfood.seal.ui.component.SealModalBottomSheetM2
+import com.junkfood.seal.ui.component.SealModalBottomSheet
 import com.junkfood.seal.ui.theme.SealTheme
 import com.junkfood.seal.util.FileUtil
 import com.junkfood.seal.util.ToastUtil
 
 @Composable
 fun VideoDetailDrawer(
-    sheetState: ModalBottomSheetState,
     info: DownloadedVideoInfo,
     isFileAvailable: Boolean = true,
     onDismissRequest: () -> Unit = {},
@@ -65,7 +57,6 @@ fun VideoDetailDrawer(
     val view = LocalView.current
     val context = LocalContext.current
     val hapticFeedback = LocalHapticFeedback.current
-    BackHandler(sheetState.targetValue == ModalBottomSheetValue.Expanded) { onDismissRequest() }
 
     val onReDownload =
         remember(info) {
@@ -84,7 +75,6 @@ fun VideoDetailDrawer(
     val shareTitle = stringResource(id = R.string.share)
     with(info) {
         VideoDetailDrawerImpl(
-            sheetState = sheetState,
             title = videoTitle,
             author = videoAuthor,
             url = videoUrl,
@@ -114,23 +104,12 @@ fun VideoDetailDrawer(
 @Preview(uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun DrawerPreview() {
-    SealTheme {
-        VideoDetailDrawerImpl(
-            sheetState =
-                ModalBottomSheetState(
-                    ModalBottomSheetValue.Expanded,
-                    density = LocalDensity.current,
-                ),
-            onReDownload = {},
-        )
-    }
+    SealTheme { VideoDetailDrawerImpl() }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VideoDetailDrawerImpl(
-    sheetState: ModalBottomSheetState =
-        ModalBottomSheetState(ModalBottomSheetValue.Hidden, density = LocalDensity.current),
     title: String = stringResource(id = R.string.video_title_sample_text),
     author: String = stringResource(id = R.string.video_creator_sample_text),
     url: String = "https://www.example.com",
@@ -143,10 +122,10 @@ fun VideoDetailDrawerImpl(
 ) {
     val clipboardManager = LocalClipboardManager.current
     val context = LocalContext.current
-    SealModalBottomSheetM2(
-        sheetState = sheetState,
+    SealModalBottomSheet(
+        onDismissRequest = onDismissRequest,
         contentPadding = PaddingValues(horizontal = 20.dp),
-        sheetContent = {
+        content = {
             Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)) {
                 SelectionContainer {
                     Text(

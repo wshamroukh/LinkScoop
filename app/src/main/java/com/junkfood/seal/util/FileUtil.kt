@@ -15,7 +15,7 @@ import androidx.documentfile.provider.DocumentFile
 import com.junkfood.seal.App.Companion.context
 import com.junkfood.seal.R
 import java.io.File
-import okhttp3.internal.closeQuietly
+import java.io.IOException
 
 const val AUDIO_REGEX = "(mp3|aac|opus|m4a)$"
 const val THUMBNAIL_REGEX = "\\.(jpg|png)$"
@@ -103,19 +103,8 @@ object FileUtil {
             if (!File(path).delete()) DocumentFile.fromSingleUri(context, Uri.parse(this))?.delete()
         }
 
-    @CheckResult
-    fun scanFileToMediaLibraryPostDownload(title: String, downloadDir: String): List<String> =
-        File(downloadDir)
-            .walkTopDown()
-            .filter { it.isFile && it.absolutePath.contains(title) }
-            .map { it.absolutePath }
-            .toMutableList()
-            .apply {
-                MediaScannerConnection.scanFile(context, this.toList().toTypedArray(), null, null)
-                removeAll {
-                    it.contains(Regex(THUMBNAIL_REGEX)) || it.contains(Regex(SUBTITLE_REGEX))
-                }
-            }
+    fun scanFilesToMediaLibrary(paths: List<String>) =
+        MediaScannerConnection.scanFile(context, paths.toTypedArray(), null, null)
 
     fun scanDownloadDirectoryToMediaLibrary(downloadDir: String) =
         File(downloadDir)
@@ -127,18 +116,17 @@ object FileUtil {
             }
 
     @CheckResult
-    fun moveFilesToSdcard(tempPath: File, sdcardUri: String): Result<List<String>> {
-        val uriList = mutableListOf<String>()
-        val destDir =
-            Uri.parse(sdcardUri).run {
-                DocumentsContract.buildDocumentUriUsingTree(
-                    this,
-                    DocumentsContract.getTreeDocumentId(this),
-                )
-            }
-        val res =
-            tempPath.runCatching {
-                walkTopDown().forEach {
+    fun moveFilesToSdcard(tempPath: File, sdcardUri: String): Result<Map<File, String>> =
+        runCatching {
+            val destDir =
+                Uri.parse(sdcardUri).run {
+                    DocumentsContract.buildDocumentUriUsingTree(
+                        this,
+                        DocumentsContract.getTreeDocumentId(this),
+                    )
+                }
+            val uriMap = buildMap {
+                tempPath.walkTopDown().forEach {
                     if (it.isDirectory) return@forEach
                     val mimeType =
                         MimeTypeMap.getSingleton().getMimeTypeFromExtension(it.extension) ?: "*/*"
@@ -149,21 +137,20 @@ object FileUtil {
                             destDir,
                             mimeType,
                             it.name,
-                        ) ?: return@forEach
+                        ) ?: throw IOException("Could not create ${it.name} in the download folder")
 
-                    val inputStream = it.inputStream()
                     val outputStream =
-                        context.contentResolver.openOutputStream(destUri) ?: return@forEach
-                    inputStream.copyTo(outputStream)
-                    inputStream.closeQuietly()
-                    outputStream.closeQuietly()
-                    uriList.add(destUri.toString())
+                        context.contentResolver.openOutputStream(destUri)
+                            ?: throw IOException("Could not open ${it.name} in the download folder")
+                    outputStream.use { output ->
+                        it.inputStream().use { input -> input.copyTo(output) }
+                    }
+                    put(it.absoluteFile.normalize(), destUri.toString())
                 }
-                uriList
             }
-        tempPath.deleteRecursively()
-        return res
-    }
+            tempPath.deleteRecursively()
+            uriMap
+        }
 
     fun clearTempFiles(downloadDir: File): Int {
         var count = 0

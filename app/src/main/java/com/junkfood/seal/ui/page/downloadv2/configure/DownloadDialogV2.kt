@@ -28,8 +28,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -39,7 +37,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.SettingsSuggest
 import androidx.compose.material.icons.filled.VideoFile
-import androidx.compose.material.icons.outlined.Cancel
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.Edit
@@ -48,6 +45,7 @@ import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.NewLabel
+import androidx.compose.material.icons.outlined.PlaylistPlay
 import androidx.compose.material.icons.outlined.SettingsSuggest
 import androidx.compose.material.icons.outlined.VideoFile
 import androidx.compose.material3.Button
@@ -76,6 +74,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalDensity
@@ -83,7 +82,6 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -94,11 +92,10 @@ import com.junkfood.seal.R
 import com.junkfood.seal.ui.common.HapticFeedback.longPressHapticFeedback
 import com.junkfood.seal.ui.common.motion.materialSharedAxisX
 import com.junkfood.seal.ui.component.ButtonChip
+import com.junkfood.seal.ui.component.DismissButton
 import com.junkfood.seal.ui.component.DrawerSheetSubtitle
-import com.junkfood.seal.ui.component.OutlinedButtonWithIcon
 import com.junkfood.seal.ui.component.SealModalBottomSheet
 import com.junkfood.seal.ui.component.SealModalBottomSheetM2Variant
-import com.junkfood.seal.ui.component.SingleChoiceChip
 import com.junkfood.seal.ui.component.SingleChoiceSegmentedButton
 import com.junkfood.seal.ui.component.VideoFilterChip
 import com.junkfood.seal.ui.page.command.TemplatePickerDialog
@@ -128,9 +125,7 @@ import com.junkfood.seal.util.DownloadType.Audio
 import com.junkfood.seal.util.DownloadType.Command
 import com.junkfood.seal.util.DownloadType.Playlist
 import com.junkfood.seal.util.DownloadType.Video
-import com.junkfood.seal.util.DownloadType.entries
 import com.junkfood.seal.util.DownloadUtil
-import com.junkfood.seal.util.FORMAT_SELECTION
 import com.junkfood.seal.util.PreferenceStrings
 import com.junkfood.seal.util.PreferenceUtil
 import com.junkfood.seal.util.PreferenceUtil.getBoolean
@@ -159,24 +154,12 @@ private fun DownloadType.label(): String =
 val PreferencesMock = DownloadUtil.DownloadPreferences.EMPTY
 
 data class Config(
-    val downloadType: DownloadType? = PreferenceUtil.getDownloadType(),
-    val typeEntries: List<DownloadType> =
-        when (CUSTOM_COMMAND.getBoolean()) {
-            true -> DownloadType.entries
-            false -> DownloadType.entries - Command
-        },
-    val useFormatSelection: Boolean = FORMAT_SELECTION.getBoolean(),
+    val customCommandEnabled: Boolean = CUSTOM_COMMAND.getBoolean(),
     val savedLinks: Set<String> = PreferenceUtil.getSavedLinks(),
 ) {
     companion object {
         fun updatePreferences(newValue: Config, oldValue: Config) {
             with(newValue) {
-                if (downloadType != oldValue.downloadType) {
-                    downloadType?.let { PreferenceUtil.updateDownloadType(it) }
-                }
-                if (useFormatSelection != oldValue.useFormatSelection) {
-                    FORMAT_SELECTION.updateBoolean(useFormatSelection)
-                }
                 if (savedLinks != oldValue.savedLinks) {
                     PreferenceUtil.updateSavedLinks(savedLinks)
                 }
@@ -196,8 +179,7 @@ fun DownloadDialog(
     state: DownloadDialogViewModel.SheetState = InputUrl,
     onActionPost: (Action) -> Unit = {},
 ) {
-    var showVideoPresetDialog by remember { mutableStateOf(false) }
-    var showAudioPresetDialog by remember { mutableStateOf(false) }
+    var presetToEdit by rememberSaveable { mutableStateOf<DownloadType?>(null) }
 
     SealModalBottomSheet(
         sheetState = sheetState,
@@ -210,20 +192,27 @@ fun DownloadDialog(
             config = config,
             preferences = preferences,
             onPreferencesUpdate = onPreferencesUpdate,
-            onPresetEdit = { type ->
-                when (type) {
-                    Audio -> showAudioPresetDialog = true
-
-                    Video -> showVideoPresetDialog = true
-
-                    else -> {}
-                }
-            },
+            onPresetEdit = { presetToEdit = it },
             onActionPost = onActionPost,
         )
     }
 
-    if (showVideoPresetDialog) {
+    DownloadPresetEditor(
+        type = presetToEdit,
+        preferences = preferences,
+        onDismissRequest = { presetToEdit = null },
+        onPreferencesUpdate = onPreferencesUpdate,
+    )
+}
+
+@Composable
+internal fun DownloadPresetEditor(
+    type: DownloadType?,
+    preferences: DownloadUtil.DownloadPreferences,
+    onDismissRequest: () -> Unit,
+    onPreferencesUpdate: (DownloadUtil.DownloadPreferences) -> Unit,
+) {
+    if (type == Video) {
         var res by remember(preferences) { mutableIntStateOf(preferences.videoResolution) }
         var format by remember(preferences) { mutableIntStateOf(preferences.videoFormat) }
 
@@ -232,7 +221,7 @@ fun DownloadDialog(
             videoFormatPreference = format,
             onResolutionSelect = { res = it },
             onFormatSelect = { format = it },
-            onDismissRequest = { showVideoPresetDialog = false },
+            onDismissRequest = onDismissRequest,
             onSave = {
                 VIDEO_FORMAT.updateInt(format)
                 VIDEO_QUALITY.updateInt(res)
@@ -241,7 +230,7 @@ fun DownloadDialog(
         )
     }
 
-    if (showAudioPresetDialog) {
+    if (type == Audio) {
         var quality by remember(preferences) { mutableIntStateOf(preferences.audioQuality) }
         var customPreset by
             remember(preferences) { mutableStateOf(preferences.useCustomAudioPreset) }
@@ -263,7 +252,7 @@ fun DownloadDialog(
             onConversionSelect = { conversionFmt = it },
             preferredFormat = preferredFormat,
             onPreferredSelect = { preferredFormat = it },
-            onDismissRequest = { showAudioPresetDialog = false },
+            onDismissRequest = onDismissRequest,
             onSave = {
                 AUDIO_QUALITY.updateInt(quality)
                 USE_CUSTOM_AUDIO_PRESET.updateBoolean(customPreset)
@@ -305,16 +294,15 @@ private fun ErrorPage(modifier: Modifier = Modifier, state: Error, onActionPost:
             text = state.throwable.message.toString(),
             style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier =
-                Modifier.padding(vertical = 16.dp, horizontal = 20.dp)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState()),
+            modifier = Modifier.padding(vertical = 16.dp, horizontal = 20.dp).fillMaxWidth(),
             maxLines = 20,
             overflow = TextOverflow.Clip,
         )
 
         Row(modifier = Modifier) {
-            FilledTonalButton(onClick = { onActionPost(state.action) }) { Text("Retry") }
+            FilledTonalButton(onClick = { onActionPost(state.action) }) {
+                Text(stringResource(R.string.retry_download_info))
+            }
             Spacer(Modifier.width(8.dp))
             Button(
                 onClick = {
@@ -351,69 +339,69 @@ private fun DownloadDialogContent(
             materialSharedAxisX(initialOffsetX = { it / 4 }, targetOffsetX = { -it / 4 })
         },
     ) { state ->
-        when (state) {
-            is Configure -> {
-                check(state.urlList.isNotEmpty())
-                if (state.urlList.size == 1) {
-                    ConfigurePage(
-                        url = state.urlList.first(),
-                        config = config,
-                        preferences = preferences,
-                        onPresetEdit = onPresetEdit,
-                        onConfigSave = {
-                            Config.updatePreferences(newValue = it, oldValue = config)
-                        },
-                        settingChips = {
-                            AdditionalSettings(
-                                modifier = Modifier.padding(horizontal = 16.dp),
-                                isQuickDownload = false,
-                                preference = preferences,
-                                selectedType = config.downloadType,
-                                onPreferenceUpdate = {
-                                    onPreferencesUpdate(
-                                        DownloadUtil.DownloadPreferences.createFromPreferences()
-                                    )
-                                },
+        Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+            when (state) {
+                is Configure -> {
+                    check(state.urlList.isNotEmpty())
+                    if (state.urlList.size == 1) {
+                        ConfigurePage(
+                            url = state.urlList.first(),
+                            config = config,
+                            preferences = preferences,
+                            onPresetEdit = onPresetEdit,
+                            settingChips = { type ->
+                                AdditionalSettings(
+                                    modifier = Modifier.padding(horizontal = 16.dp),
+                                    isQuickDownload = false,
+                                    preference = preferences,
+                                    selectedType = type,
+                                    onPreferenceUpdate = {
+                                        onPreferencesUpdate(
+                                            DownloadUtil.DownloadPreferences.createFromPreferences()
+                                        )
+                                    },
+                                )
+                            },
+                            onActionPost = { onActionPost(it) },
+                        )
+                    } else {
+                        ConfigurePagePlaylistVariant(
+                            preferences = preferences,
+                            onPreferencesUpdate = onPreferencesUpdate,
+                            onPresetEdit = onPresetEdit,
+                            onDismissRequest = { onActionPost(Action.HideSheet) },
+                        ) { type ->
+                            onActionPost(
+                                Action.DownloadWithPreset(
+                                    urlList = state.urlList,
+                                    preferences = preferences.copy(extractAudio = type == Audio),
+                                )
                             )
-                        },
-                        onActionPost = { onActionPost(it) },
-                    )
-                } else {
-                    ConfigurePagePlaylistVariant(
-                        initialDownloadType = config.downloadType ?: Video,
-                        preferences = preferences,
-                        onPreferencesUpdate = onPreferencesUpdate,
-                        onPresetEdit = onPresetEdit,
-                        onDismissRequest = { onActionPost(Action.HideSheet) },
-                    ) {
-                        onActionPost(
-                            Action.DownloadWithPreset(
-                                urlList = state.urlList,
-                                preferences = preferences.copy(extractAudio = it == Audio),
-                            )
+                        }
+                    }
+                }
+
+                is Error -> {
+                    ErrorPage(state = state, onActionPost = onActionPost)
+                }
+
+                is Loading -> {
+                    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 120.dp)) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.align(Alignment.CenterHorizontally)
                         )
                     }
                 }
-            }
 
-            is Error -> {
-                ErrorPage(state = state, onActionPost = onActionPost)
-            }
-
-            is Loading -> {
-                Column(modifier = Modifier.fillMaxWidth().padding(vertical = 120.dp)) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                InputUrl -> {
+                    InputUrlPage(
+                        config = config,
+                        onConfigUpdate = {
+                            Config.updatePreferences(newValue = it, oldValue = config)
+                        },
+                        onActionPost = onActionPost,
                     )
                 }
-            }
-
-            InputUrl -> {
-                InputUrlPage(
-                    config = config,
-                    onConfigUpdate = { Config.updatePreferences(newValue = it, oldValue = config) },
-                    onActionPost = onActionPost,
-                )
             }
         }
     }
@@ -471,6 +459,7 @@ fun FormatPage(
         FormatPage(
             modifier = modifier,
             videoInfo = state.info,
+            audioOnly = state.audioOnly,
             onNavigateBack = {
                 scope.launch { sheetState.hide() }.invokeOnCompletion { onDismissRequest() }
             },
@@ -498,14 +487,8 @@ private fun ConfigurePagePreview() {
             contentPadding = PaddingValues(),
         ) {
             ConfigurePage(
-                config =
-                    Config(
-                        downloadType = Audio,
-                        useFormatSelection = true,
-                        typeEntries = entries - Command,
-                    ),
+                config = Config(customCommandEnabled = false),
                 preferences = PreferencesMock,
-                onConfigSave = {},
                 settingChips = {},
             ) {}
         }
@@ -518,15 +501,16 @@ private fun ConfigurePage(
     url: String = "",
     config: Config,
     preferences: DownloadUtil.DownloadPreferences,
-    settingChips: @Composable () -> Unit,
+    settingChips: @Composable (DownloadType?) -> Unit,
     onPresetEdit: (DownloadType?) -> Unit = {},
-    onConfigSave: (Config) -> Unit,
     onActionPost: (Action) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    var selectedType by remember(config) { mutableStateOf(config.downloadType) }
-    var useFormatSelection by remember(config) { mutableStateOf(config.useFormatSelection) }
-    val canProceed = selectedType in config.typeEntries
+    var mediaType by rememberSaveable(url) { mutableStateOf<DownloadType?>(null) }
+    var downloadMode by rememberSaveable { mutableStateOf<DownloadType?>(null) }
+    val selectedType = downloadMode ?: mediaType
+    var preferFormatSelection by rememberSaveable(url, mediaType) { mutableStateOf(false) }
+    val useFormatSelection = preferFormatSelection && downloadMode == null
 
     var showTemplateSelectionDialog by remember { mutableStateOf(false) }
     var showTemplateCreatorDialog by remember { mutableStateOf(false) }
@@ -536,27 +520,43 @@ private fun ConfigurePage(
             mutableStateOf(PreferenceUtil.getTemplate())
         }
 
-    LaunchedEffect(selectedType) {
-        if (selectedType == Playlist) {
-            useFormatSelection = false
-        }
-    }
-
     Column {
         Column(modifier = modifier.padding(horizontal = 20.dp)) {
             Header(
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-                title = stringResource(R.string.settings_before_download),
+                title = stringResource(R.string.review_download),
                 icon = Icons.Outlined.DoneAll,
+                subtitle = url.takeIf { it.isNotBlank() },
             )
-            DrawerSheetSubtitle(text = stringResource(id = R.string.download_type))
-            DownloadTypeSelectionGroup(
-                typeEntries = config.typeEntries,
-                selectedType = selectedType,
-                onSelect = { selectedType = it },
+            DownloadTypeSection(
+                selectedType = mediaType,
+                onSelect = {
+                    mediaType = it
+                    if (downloadMode == Command) downloadMode = null
+                },
             )
+            Row(
+                modifier =
+                    Modifier.fillMaxWidth()
+                        .padding(top = 8.dp)
+                        .horizontalScroll(rememberScrollState())
+            ) {
+                VideoFilterChip(
+                    selected = downloadMode == Playlist,
+                    onClick = { downloadMode = if (downloadMode == Playlist) null else Playlist },
+                    label = Playlist.label(),
+                    leadingIcon = Icons.Outlined.PlaylistPlay,
+                )
+                if (config.customCommandEnabled) {
+                    VideoFilterChip(
+                        selected = downloadMode == Command,
+                        onClick = { downloadMode = if (downloadMode == Command) null else Command },
+                        label = Command.label(),
+                        leadingIcon = Icons.Outlined.Code,
+                    )
+                }
+            }
             Column(modifier = Modifier.animateContentSize()) {
-                if (selectedType != Command) {
+                if (selectedType == Audio || selectedType == Video) {
                     DrawerSheetSubtitle(
                         text = stringResource(id = R.string.format_selection),
                         modifier = Modifier,
@@ -566,16 +566,15 @@ private fun ConfigurePage(
                         preference = preferences,
                         selected = !useFormatSelection,
                         downloadType = selectedType,
-                        onClick = { useFormatSelection = false },
-                        showEditIcon = !useFormatSelection && selectedType != Playlist,
+                        onClick = { preferFormatSelection = false },
+                        showEditIcon = !useFormatSelection,
                         onEdit = { onPresetEdit(selectedType) },
                     )
                     Custom(
                         selected = useFormatSelection,
-                        enabled = selectedType != Playlist,
-                        onClick = { useFormatSelection = true },
+                        onClick = { preferFormatSelection = true },
                     )
-                } else {
+                } else if (selectedType == Command) {
                     if (showTemplateSelectionDialog) {
                         TemplatePickerDialog { showTemplateSelectionDialog = false }
                     }
@@ -621,22 +620,18 @@ private fun ConfigurePage(
                 }
             }
         }
-        var expanded by remember { mutableStateOf(false) }
-        ExpandableTitle(expanded = expanded, onClick = { expanded = true }) { settingChips() }
+        var expanded by rememberSaveable { mutableStateOf(false) }
+        ExpandableTitle(expanded = expanded, onClick = { expanded = !expanded }) {
+            settingChips(selectedType)
+        }
 
         ActionButtons(
             modifier = Modifier.padding(horizontal = 20.dp),
-            canProceed = canProceed,
+            canProceed = mediaType != null || downloadMode == Command,
             selectedType = selectedType,
             useFormatSelection = useFormatSelection,
             onCancel = { onActionPost(Action.HideSheet) },
             onDownload = {
-                onConfigSave(
-                    config.copy(
-                        useFormatSelection = useFormatSelection,
-                        downloadType = selectedType,
-                    )
-                )
                 onActionPost(
                     Action.DownloadWithPreset(
                         urlList = listOf(url),
@@ -645,31 +640,22 @@ private fun ConfigurePage(
                 )
             },
             onFetchInfo = {
-                onConfigSave(
-                    config.copy(
-                        useFormatSelection = useFormatSelection,
-                        downloadType = selectedType,
-                    )
-                )
-                if (selectedType == Playlist) {
-                    onActionPost(Action.FetchPlaylist(url = url, preferences = preferences))
-                } else {
-                    onActionPost(
+                onActionPost(
+                    if (selectedType == Playlist) {
+                        Action.FetchPlaylist(
+                            url = url,
+                            preferences = preferences.copy(extractAudio = mediaType == Audio),
+                        )
+                    } else {
                         Action.FetchFormats(
                             url = url,
                             audioOnly = selectedType == Audio,
                             preferences = preferences,
                         )
-                    )
-                }
+                    }
+                )
             },
             onTaskStart = {
-                onConfigSave(
-                    config.copy(
-                        useFormatSelection = useFormatSelection,
-                        downloadType = selectedType,
-                    )
-                )
                 onActionPost(
                     Action.RunCommand(url = url, template = template, preferences = preferences)
                 )
@@ -681,7 +667,7 @@ private fun ConfigurePage(
 @Composable
 fun ConfigurePagePlaylistVariant(
     modifier: Modifier = Modifier,
-    initialDownloadType: DownloadType,
+    initialDownloadType: DownloadType? = null,
     preferences: DownloadUtil.DownloadPreferences,
     onPreferencesUpdate: (DownloadUtil.DownloadPreferences) -> Unit,
     onPresetEdit: (DownloadType?) -> Unit = {},
@@ -689,42 +675,33 @@ fun ConfigurePagePlaylistVariant(
     onDownload: (DownloadType) -> Unit,
 ) {
 
-    var selectedType by remember(initialDownloadType) { mutableStateOf(initialDownloadType) }
+    var selectedType by
+        rememberSaveable(initialDownloadType) { mutableStateOf(initialDownloadType) }
 
     Column {
         Column(modifier = modifier.padding(horizontal = 20.dp)) {
-            Header(
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-                title = stringResource(R.string.settings_before_download),
-                icon = Icons.Outlined.DoneAll,
-            )
-            DrawerSheetSubtitle(text = stringResource(id = R.string.download_type))
-            DownloadTypeSelectionGroup(
-                typeEntries = listOf(Video, Audio),
-                selectedType = selectedType,
-                onSelect = { selectedType = it },
-            )
-            DrawerSheetSubtitle(
-                text = stringResource(id = R.string.format_selection),
-                modifier = Modifier,
-            )
-            Preset(
-                modifier = Modifier,
-                preference = preferences,
-                selected = true,
-                downloadType = selectedType,
-                onClick = { onPresetEdit(selectedType) },
-                showEditIcon = true,
-                onEdit = { onPresetEdit(selectedType) },
-            )
+            Header(title = stringResource(R.string.review_download), icon = Icons.Outlined.DoneAll)
+            DownloadTypeSection(selectedType = selectedType, onSelect = { selectedType = it })
+            if (selectedType != null) {
+                DrawerSheetSubtitle(text = stringResource(R.string.format_selection))
+                Preset(
+                    modifier = Modifier,
+                    preference = preferences,
+                    selected = true,
+                    downloadType = selectedType,
+                    onClick = { onPresetEdit(selectedType) },
+                    showEditIcon = true,
+                    onEdit = { onPresetEdit(selectedType) },
+                )
+            }
         }
-        var expanded by remember { mutableStateOf(false) }
-        ExpandableTitle(expanded = expanded, onClick = { expanded = true }) {
+        var expanded by rememberSaveable { mutableStateOf(false) }
+        ExpandableTitle(expanded = expanded, onClick = { expanded = !expanded }) {
             AdditionalSettings(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 isQuickDownload = false,
                 preference = preferences,
-                selectedType = Audio,
+                selectedType = selectedType,
                 onPreferenceUpdate = {
                     onPreferencesUpdate(DownloadUtil.DownloadPreferences.createFromPreferences())
                 },
@@ -733,14 +710,11 @@ fun ConfigurePagePlaylistVariant(
 
         ActionButtons(
             modifier = Modifier.padding(horizontal = 20.dp),
-            canProceed = true,
+            canProceed = selectedType != null,
             selectedType = selectedType,
             useFormatSelection = false,
             onCancel = onDismissRequest,
-            onDownload = {
-                onDownload(initialDownloadType)
-                onDismissRequest()
-            },
+            onDownload = { onDownload(checkNotNull(selectedType)) },
             onFetchInfo = { throw IllegalStateException() },
             onTaskStart = { throw IllegalStateException() },
         )
@@ -828,7 +802,6 @@ fun ExpandableTitle(
                     .clickable(
                         onClick = onClick,
                         onClickLabel = stringResource(R.string.show_more_actions),
-                        enabled = !expanded,
                     )
                     .padding(top = 12.dp, bottom = 8.dp)
         ) {
@@ -842,14 +815,12 @@ fun ExpandableTitle(
                     style = MaterialTheme.typography.labelLarge,
                 )
                 Spacer(modifier = Modifier.weight(1f))
-                if (!expanded) {
-                    Icon(
-                        imageVector = Icons.Outlined.ExpandMore,
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Spacer(modifier = Modifier.width(32.dp))
-                }
+                Icon(
+                    imageVector = Icons.Outlined.ExpandMore,
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp).rotate(if (expanded) 180f else 0f),
+                )
+                Spacer(modifier = Modifier.width(24.dp))
             }
             AnimatedVisibility(expanded) {
                 Column {
@@ -910,9 +881,6 @@ private fun SingleChoiceItem(
                 Text(
                     text = desc,
                     style = MaterialTheme.typography.bodySmall,
-                    minLines = 2,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(start = 32.dp),
                 )
             }
@@ -922,53 +890,50 @@ private fun SingleChoiceItem(
 }
 
 @Composable
-internal fun Header(modifier: Modifier = Modifier, icon: ImageVector, title: String) {
-    Column(modifier = modifier) {
-        Icon(
-            modifier = Modifier.align(Alignment.CenterHorizontally),
-            imageVector = icon,
-            contentDescription = null,
-        )
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall,
-            modifier =
-                Modifier.align(Alignment.CenterHorizontally).padding(top = 16.dp, bottom = 8.dp),
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-        )
+internal fun Header(
+    modifier: Modifier = Modifier,
+    icon: ImageVector,
+    title: String,
+    subtitle: String? = null,
+) {
+    Row(
+        modifier = modifier.padding(bottom = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Surface(
+            shape = MaterialTheme.shapes.large,
+            color = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ) {
+            Icon(icon, contentDescription = null, modifier = Modifier.padding(12.dp).size(24.dp))
+        }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.headlineSmall)
+            if (subtitle != null) {
+                Text(
+                    subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
     }
 }
 
 @Composable
-private fun DownloadTypeSelectionGroup(
-    modifier: Modifier = Modifier,
-    typeEntries: List<DownloadType>,
-    selectedType: DownloadType?,
-    onSelect: (DownloadType) -> Unit,
-) {
-    val typeCount = typeEntries.size
-    if (typeCount == DownloadType.entries.size) {
-        LazyRow(modifier = modifier) {
-            items(typeEntries) { type ->
-                SingleChoiceChip(
-                    selected = selectedType == type,
-                    label = type.label(),
-                    onClick = { onSelect(type) },
-                )
-            }
-        }
-    } else {
-        SingleChoiceSegmentedButtonRow(modifier = modifier.fillMaxWidth()) {
-            typeEntries.forEachIndexed { index, type ->
-                SingleChoiceSegmentedButton(
-                    selected = selectedType == type,
-                    onClick = { onSelect(type) },
-                    shape = SegmentedButtonDefaults.itemShape(index, typeCount),
-                ) {
-                    Text(text = type.label())
-                }
+private fun DownloadTypeSection(selectedType: DownloadType?, onSelect: (DownloadType) -> Unit) {
+    DrawerSheetSubtitle(text = stringResource(R.string.download_type))
+    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+        DownloadType.mediaTypes.forEachIndexed { index, type ->
+            SingleChoiceSegmentedButton(
+                selected = selectedType == type,
+                onClick = { onSelect(type) },
+                shape = SegmentedButtonDefaults.itemShape(index, DownloadType.mediaTypes.size),
+            ) {
+                Text(text = type.label())
             }
         }
     }
@@ -1129,49 +1094,37 @@ private fun ActionButtons(
             Download
         }
 
-    val state = rememberLazyListState()
-    LazyRow(
-        modifier = modifier.fillMaxWidth().padding(top = 12.dp),
-        horizontalArrangement = Arrangement.End,
-        state = state,
-        verticalAlignment = Alignment.CenterVertically,
+    Column(
+        modifier = modifier.fillMaxWidth().padding(top = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        item {
-            OutlinedButtonWithIcon(
-                modifier = Modifier.padding(horizontal = 12.dp),
-                onClick = onCancel,
-                icon = Icons.Outlined.Cancel,
-                text = stringResource(R.string.cancel),
-            )
-        }
-        item {
-            Button(
-                modifier = Modifier,
-                onClick = {
-                    when (action) {
-                        FetchInfo -> onFetchInfo()
-                        Download -> onDownload()
-                        StartTask -> onTaskStart()
-                    }
+        Button(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            onClick = {
+                when (action) {
+                    FetchInfo -> onFetchInfo()
+                    Download -> onDownload()
+                    StartTask -> onTaskStart()
+                }
+            },
+            contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+            enabled = canProceed,
+        ) {
+            AnimatedContent(
+                targetState = action,
+                label = "",
+                transitionSpec = {
+                    (fadeIn(animationSpec = tween(220, delayMillis = 90))).togetherWith(
+                        fadeOut(animationSpec = tween(90))
+                    )
                 },
-                contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
-                enabled = canProceed,
-            ) {
-                AnimatedContent(
-                    targetState = action,
-                    label = "",
-                    transitionSpec = {
-                        (fadeIn(animationSpec = tween(220, delayMillis = 90))).togetherWith(
-                            fadeOut(animationSpec = tween(90))
-                        )
-                    },
-                ) { action ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        action.Icon()
-                        action.Label()
-                    }
+            ) { action ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    action.Icon()
+                    action.Label()
                 }
             }
         }
+        DismissButton(text = stringResource(R.string.cancel), onClick = onCancel)
     }
 }

@@ -106,8 +106,7 @@ fun TaskListPage(onNavigateBack: () -> Unit, onNavigateToDetail: (Int) -> Unit) 
                         style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
                     )
                 },
-                navigationIcon = { BackButton { onNavigateBack() } },
-                actions = {},
+                navigationIcon = { BackButton(onNavigateBack) },
                 scrollBehavior = scrollBehavior,
             )
         },

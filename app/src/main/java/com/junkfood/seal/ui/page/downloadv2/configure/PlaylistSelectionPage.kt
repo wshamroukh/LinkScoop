@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.ModalBottomSheetValue
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
@@ -133,30 +135,31 @@ fun PlaylistSelectionPage(
             contentPadding = PaddingValues(),
             onDismissRequest = onDismissConfigurationSheet,
         ) {
-            ConfigurePagePlaylistVariant(
-                modifier = Modifier,
-                initialDownloadType = Video,
-                preferences = preferences,
-                onPreferencesUpdate = { preferences = it },
-                onPresetEdit = { type ->
-                    when (type) {
-                        Audio -> showAudioPresetDialog = true
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                ConfigurePagePlaylistVariant(
+                    initialDownloadType = if (state.audioOnly) Audio else Video,
+                    preferences = preferences,
+                    onPreferencesUpdate = { preferences = it },
+                    onPresetEdit = { type ->
+                        when (type) {
+                            Audio -> showAudioPresetDialog = true
 
-                        Video -> showVideoPresetDialog = true
+                            Video -> showVideoPresetDialog = true
 
-                        else -> {}
-                    }
-                },
-                onDismissRequest = onDismissConfigurationSheet,
-                onDownload = {
-                    val preferences = preferences.copy(extractAudio = it == Audio)
-                    taskList
-                        .map { it.copy(task = it.task.copy(preferences = preferences)) }
-                        .forEach(downloader::enqueue)
-                    onDismissConfigurationSheet()
-                    onBack()
-                },
-            )
+                            else -> {}
+                        }
+                    },
+                    onDismissRequest = onDismissConfigurationSheet,
+                    onDownload = {
+                        val preferences = preferences.copy(extractAudio = it == Audio)
+                        taskList
+                            .map { it.copy(task = it.task.copy(preferences = preferences)) }
+                            .forEach(downloader::enqueue)
+                        onDismissConfigurationSheet()
+                        onBack()
+                    },
+                )
+            }
         }
     }
 

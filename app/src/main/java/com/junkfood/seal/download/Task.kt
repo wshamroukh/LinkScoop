@@ -7,10 +7,10 @@ import com.junkfood.seal.util.DownloadUtil
 import com.junkfood.seal.util.Format
 import com.junkfood.seal.util.VideoInfo
 import com.junkfood.seal.util.toHttpsUrl
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Job
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
-import kotlin.math.roundToInt
 
 private val TypeInfo.id: String
     get() =
@@ -20,8 +20,16 @@ private val TypeInfo.id: String
             TypeInfo.URL -> ""
         }
 
-private fun makeId(url: String, type: TypeInfo, preferences: DownloadUtil.DownloadPreferences): String =
-    "${url}_${type.id}_${preferences.hashCode()}"
+private fun makeId(
+    url: String,
+    type: TypeInfo,
+    preferences: DownloadUtil.DownloadPreferences,
+): String = "${url}_${type.id}_${preferences.hashCode()}"
+
+internal val queueDisplayOrder: Comparator<Task.DownloadState> =
+    compareByDescending<Task.DownloadState> { it is Task.DownloadState.Completed }
+        .thenByDescending { (it as? Task.DownloadState.Completed)?.completedAt }
+        .thenBy { it }
 
 @Serializable
 data class Task(
@@ -85,8 +93,21 @@ data class Task(
             override val taskId: String,
             val progress: Float = PROGRESS_INDETERMINATE,
             val progressText: String = "",
+            @Transient val transfer: TransferProgress = TransferProgress(),
         ) : DownloadState, Cancelable {
             override val action: RestartableAction = RestartableAction.Download
+
+            internal fun withProgress(percentage: Float, output: String): Running {
+                val updatedTransfer = transfer.withOutput(output)
+                val progress =
+                    updatedTransfer.fraction
+                        ?: if (updatedTransfer.fileName != null || percentage < 0f) {
+                            PROGRESS_INDETERMINATE
+                        } else {
+                            (percentage / 100f).coerceIn(0f, 1f)
+                        }
+                return copy(progress = progress, progressText = output, transfer = updatedTransfer)
+            }
         }
 
         @Serializable
@@ -99,7 +120,8 @@ data class Task(
             override val action: RestartableAction,
         ) : DownloadState, Restartable
 
-        @Serializable data class Completed(val filePath: String?) : DownloadState
+        @Serializable
+        data class Completed(val filePath: String?, val completedAt: Long = 0L) : DownloadState
 
         override fun compareTo(other: DownloadState): Int {
             return ordinal - other.ordinal

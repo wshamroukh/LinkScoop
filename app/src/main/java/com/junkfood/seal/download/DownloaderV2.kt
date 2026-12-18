@@ -29,6 +29,7 @@ import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.set
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.SupervisorJob
@@ -198,19 +199,11 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
             taskStateMap[this] = prevState.copy(downloadState = value)
         }
 
-    private var Task.info: VideoInfo?
+    private val Task.info: VideoInfo?
         get() = state.videoInfo
-        set(value) {
-            val prevState = state
-            taskStateMap[this] = prevState.copy(videoInfo = value)
-        }
 
-    private var Task.viewState: Task.ViewState
+    private val Task.viewState: Task.ViewState
         get() = state.viewState
-        set(value) {
-            val prevState = state
-            taskStateMap[this] = prevState.copy(viewState = value)
-        }
 
     private val Task.notificationId: Int
         get() = id.hashCode()
@@ -250,7 +243,7 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
         val taskInfo = task.type
         val playlistIndex = if (taskInfo is TypeInfo.Playlist) taskInfo.index else null
         scope
-            .launch(Dispatchers.Default) {
+            .launch(Dispatchers.Default, start = CoroutineStart.LAZY) {
                 DownloadUtil.fetchVideoInfoFromUrl(
                         url = url,
                         playlistIndex = playlistIndex,
@@ -258,9 +251,12 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                         taskKey = id,
                     )
                     .onSuccess {
-                        info = it
-                        downloadState = ReadyWithInfo
-                        viewState = Task.ViewState.fromVideoInfo(it)
+                        state =
+                            state.copy(
+                                downloadState = ReadyWithInfo,
+                                videoInfo = it,
+                                viewState = Task.ViewState.fromVideoInfo(it),
+                            )
                     }
                     .onFailure { throwable ->
                         if (throwable is YoutubeDL.CanceledException) {
@@ -269,13 +265,16 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                         task.downloadState = Error(throwable = throwable, action = FetchInfo)
                         NotificationUtil.notifyError(
                             title = viewState.title,
-                            textId = R.string.download_error_msg,
+                            textId = R.string.fetch_info_error_msg,
                             notificationId = notificationId,
                             report = throwable.stackTraceToString(),
                         )
                     }
             }
-            .also { job -> downloadState = FetchingInfo(job = job, taskId = id) }
+            .also { job ->
+                downloadState = FetchingInfo(job = job, taskId = id)
+                job.start()
+            }
     }
 
     private fun Task.download() {
@@ -285,20 +284,20 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
             return
         }
         scope
-            .launch(Dispatchers.Default) {
+            .launch(Dispatchers.Default, start = CoroutineStart.LAZY) {
                 DownloadUtil.downloadVideo(
                         videoInfo = info,
                         taskId = id,
                         downloadPreferences = preferences,
                         progressCallback = { progressPercentage, _, text ->
-                            val progress = progressPercentage / 100f
                             when (val preState = downloadState) {
                                 is Running -> {
-                                    downloadState =
-                                        preState.copy(progress = progress, progressText = text)
+                                    val active = preState.withProgress(progressPercentage, text)
+                                    downloadState = active
                                     NotificationUtil.notifyProgress(
                                         notificationId = notificationId,
-                                        progress = progressPercentage.toInt(),
+                                        progress =
+                                            (active.progress * 100).toInt().coerceAtLeast(-1),
                                         text = text,
                                         title = viewState.title,
                                         taskId = id,
@@ -309,7 +308,8 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                         },
                     )
                     .onSuccess { pathList ->
-                        downloadState = Completed(pathList.firstOrNull())
+                        downloadState =
+                            Completed(pathList.firstOrNull(), System.currentTimeMillis())
 
                         val text =
                             appContext.getString(
@@ -340,13 +340,16 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                         downloadState = Error(throwable = throwable, action = Download)
                         NotificationUtil.notifyError(
                             title = viewState.title,
-                            textId = R.string.fetch_info_error_msg,
+                            textId = R.string.download_error_msg,
                             notificationId = notificationId,
                             report = throwable.stackTraceToString(),
                         )
                     }
             }
-            .also { job -> downloadState = Running(job = job, taskId = id) }
+            .also { job ->
+                downloadState = Running(job = job, taskId = id)
+                job.start()
+            }
     }
 
     private fun Task.cancelImpl(): Boolean {
@@ -406,15 +409,14 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                         progressPercentage,
                         _,
                         text ->
-                        val progress = progressPercentage / 100f
                         when (val preState = downloadState) {
                             is Running -> {
-                                downloadState =
-                                    preState.copy(progress = progress, progressText = text)
+                                val active = preState.withProgress(progressPercentage, text)
+                                downloadState = active
                                 NotificationUtil.makeNotificationForCustomCommand(
                                     notificationId = notificationId,
                                     taskId = id,
-                                    progress = progressPercentage.toInt(),
+                                    progress = (active.progress * 100).toInt().coerceAtLeast(-1),
                                     templateName = template.name,
                                     taskUrl = url,
                                     text = text,

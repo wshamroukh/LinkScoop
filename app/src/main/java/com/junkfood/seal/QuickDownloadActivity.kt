@@ -69,6 +69,7 @@ class QuickDownloadActivity : ComponentActivity() {
 
         if (sharedUrlCached.isEmpty()) {
             finish()
+            return
         }
 
         App.startService()
@@ -134,7 +135,7 @@ class QuickDownloadActivity : ComponentActivity() {
                         DownloadDialog(
                             state = state,
                             sheetState = sheetState,
-                            config = Config(),
+                            config = remember { Config() },
                             preferences = preferences,
                             onPreferencesUpdate = { preferences = it },
                             onActionPost = { viewModel.postAction(it) },

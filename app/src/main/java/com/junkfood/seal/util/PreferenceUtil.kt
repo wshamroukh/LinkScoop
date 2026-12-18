@@ -101,6 +101,7 @@ const val OUTPUT_TEMPLATE = "output_template"
 const val CUSTOM_OUTPUT_TEMPLATE = "custom_output_template"
 const val DOWNLOAD_ARCHIVE = "download_archive"
 const val EMBED_METADATA = "embed_metadata"
+const val EMBED_AUDIO_ARTWORK = "embed_audio_artwork"
 const val RESTRICT_FILENAMES = "restrict_filenames"
 const val AV1_HARDWARE_ACCELERATED = "av1_hardware_accelerated"
 const val FORCE_IPV4 = "force_ipv4"
@@ -110,7 +111,6 @@ const val USE_CUSTOM_AUDIO_PRESET = "custom_audio_preset"
 const val MERGE_MULTI_AUDIO_STREAM = "multi_audio_stream"
 
 const val DOWNLOAD_TYPE_INITIALIZATION = "download_type_init"
-private const val DOWNLOAD_TYPE = "download_type"
 
 const val YT_DLP_UPDATE_CHANNEL = "yt-dlp_update_channel"
 const val YT_DLP_UPDATE_TIME = "yt-dlp_last_update"
@@ -141,7 +141,11 @@ enum class DownloadType {
     Audio,
     Video,
     Playlist,
-    Command,
+    Command;
+
+    companion object {
+        val mediaTypes = listOf(Video, Audio)
+    }
 }
 
 const val CONVERT_ASS = 1
@@ -236,7 +240,6 @@ private val IntPreferenceDefaults =
         CONVERT_SUBTITLE to NOT_SPECIFIED,
         DOWNLOAD_TYPE_INITIALIZATION to USE_PREVIOUS_SELECTION,
         YT_DLP_UPDATE_CHANNEL to YT_DLP_NIGHTLY,
-        DOWNLOAD_TYPE to DownloadType.Video.ordinal,
     )
 
 private val LongPreferenceDefaults = mapOf(YT_DLP_UPDATE_INTERVAL to DEFAULT_INTERVAL)
@@ -289,19 +292,6 @@ object PreferenceUtil {
     fun getVideoFormat(): Int = VIDEO_FORMAT.getInt()
 
     fun getAudioFormat(): Int = AUDIO_FORMAT.getInt()
-
-    fun getDownloadType(
-        usePreviousType: Boolean = DOWNLOAD_TYPE_INITIALIZATION.getInt() == USE_PREVIOUS_SELECTION
-    ): DownloadType? {
-        return if (usePreviousType) {
-            DownloadType.entries.firstOrNull { it.ordinal == DOWNLOAD_TYPE.getInt() }
-                ?: DownloadType.Video
-        } else {
-            null
-        }
-    }
-
-    fun updateDownloadType(type: DownloadType) = DOWNLOAD_TYPE.updateInt(type.ordinal)
 
     fun isNetworkAvailableForDownload() =
         CELLULAR_DOWNLOAD.getBoolean() || !App.connectivityManager.isActiveNetworkMetered

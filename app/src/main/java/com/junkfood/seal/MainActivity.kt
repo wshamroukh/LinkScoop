@@ -34,6 +34,9 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
 
         context = this.baseContext
+        if (savedInstanceState == null) {
+            openSharedLink(intent)
+        }
         setContent {
             KoinContext {
                 val windowSizeClass = calculateWindowSizeClass(this)
@@ -51,9 +54,13 @@ class MainActivity : AppCompatActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        val url = intent.getSharedURL()
-        if (url != null) {
-            dialogViewModel.postAction(DownloadDialogViewModel.Action.ShowSheet(listOf(url)))
+        openSharedLink(intent)
+    }
+
+    private fun openSharedLink(intent: Intent) {
+        intent.getSharedURL()?.let { url ->
+            val urls = if (url.isBlank()) null else listOf(url)
+            dialogViewModel.postAction(DownloadDialogViewModel.Action.ShowSheet(urls))
         }
     }
 

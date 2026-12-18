@@ -24,6 +24,7 @@ object TaskFactory {
         newTitle: String,
         selectedSubtitles: List<String>,
         selectedAutoCaptions: List<String>,
+        audioOnlyRequested: Boolean,
     ): TaskWithState {
         val fileSize =
             formatList.fold(.0) { acc, format ->
@@ -53,7 +54,7 @@ object TaskFactory {
                         splitByChapter = splitByChapter,
                         newTitle = newTitle,
                         mergeAudioStream = mergeAudioStream,
-                        extractAudio = extractAudio || audioOnly,
+                        extractAudio = audioOnlyRequested || audioOnly,
                     )
                 }
                 .run {
@@ -102,7 +103,12 @@ object TaskFactory {
                         uploader = entry.uploader ?: entry.channel ?: playlistResult.channel ?: "",
                         thumbnailUrl = (entry.thumbnails?.lastOrNull()?.url) ?: "",
                     )
-                val task = Task(url = playlistUrl, preferences = preferences, type = Task.TypeInfo.Playlist(index))
+                val task =
+                    Task(
+                        url = playlistUrl,
+                        preferences = preferences,
+                        type = Task.TypeInfo.Playlist(index),
+                    )
                 val state =
                     Task.State(downloadState = Idle, videoInfo = null, viewState = viewState)
                 TaskWithState(task, state)
