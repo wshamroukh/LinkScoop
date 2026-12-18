@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import androidx.annotation.RequiresApi
+import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE
 import com.junkfood.seal.App.Companion.context
@@ -78,8 +79,10 @@ object NotificationUtil {
         taskId: String? = null,
         text: String? = null,
         liveUpdate: Boolean = false,
+        @StringRes statusMessage: Int? = null,
     ) {
         if (!NOTIFICATION.getBoolean()) return
+        val status = statusMessage?.let(context::getString)
         val pendingIntent =
             taskId?.let {
                 Intent(context.applicationContext, NotificationActionReceiver::class.java)
@@ -103,7 +106,12 @@ object NotificationUtil {
         ) {
             notificationManager.notify(
                 notificationId,
-                buildLiveProgressNotification(title, progress, pendingIntent),
+                buildLiveProgressNotification(
+                    title,
+                    progress,
+                    status ?: context.getString(R.string.status_downloading),
+                    pendingIntent,
+                ),
             )
             return
         }
@@ -111,10 +119,11 @@ object NotificationUtil {
         NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_seal)
             .setContentTitle(title)
+            .setContentText(status)
             .setProgress(PROGRESS_MAX, progress.coerceIn(0, PROGRESS_MAX), progress <= 0)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(status ?: text))
             .run {
                 pendingIntent?.let {
                     addAction(R.drawable.outline_cancel_24, context.getString(R.string.cancel), it)
@@ -127,6 +136,7 @@ object NotificationUtil {
     private fun buildLiveProgressNotification(
         title: String,
         progress: Int,
+        status: String,
         cancelIntent: PendingIntent?,
     ): Notification {
         val knownProgress = progress.takeIf { it >= 0 }?.coerceAtMost(PROGRESS_MAX)
@@ -149,7 +159,7 @@ object NotificationUtil {
         return Notification.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_seal)
             .setContentTitle(title)
-            .setContentText(context.getString(R.string.status_downloading))
+            .setContentText(status)
             .setContentIntent(openSeal)
             .setStyle(style)
             .setOngoing(true)

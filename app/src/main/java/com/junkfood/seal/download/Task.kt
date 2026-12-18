@@ -1,5 +1,7 @@
 package com.junkfood.seal.download
 
+import androidx.annotation.StringRes
+import com.junkfood.seal.R
 import com.junkfood.seal.database.objects.CommandTemplate
 import com.junkfood.seal.download.Task.TypeInfo
 import com.junkfood.seal.download.Task.ViewState
@@ -97,15 +99,26 @@ data class Task(
         ) : DownloadState, Cancelable {
             override val action: RestartableAction = RestartableAction.Download
 
+            @get:StringRes
+            internal val statusLabel: Int
+                get() =
+                    transfer.stage?.label
+                        ?: if (transfer.fileName != null || progress >= 0f) {
+                            R.string.status_downloading
+                        } else {
+                            R.string.status_preparing_download
+                        }
+
             internal fun withProgress(percentage: Float, output: String): Running {
                 val updatedTransfer = transfer.withOutput(output)
                 val progress =
-                    updatedTransfer.fraction
-                        ?: if (updatedTransfer.fileName != null || percentage < 0f) {
+                    when {
+                        updatedTransfer.stage != null -> PROGRESS_INDETERMINATE
+                        updatedTransfer.fraction != null -> updatedTransfer.fraction
+                        updatedTransfer.fileName != null || percentage < 0f ->
                             PROGRESS_INDETERMINATE
-                        } else {
-                            (percentage / 100f).coerceIn(0f, 1f)
-                        }
+                        else -> (percentage / 100f).coerceIn(0f, 1f)
+                    }
                 return copy(progress = progress, progressText = output, transfer = updatedTransfer)
             }
         }

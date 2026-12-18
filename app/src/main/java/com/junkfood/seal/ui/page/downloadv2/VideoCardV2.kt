@@ -414,7 +414,7 @@ fun ListItemStateText(
                 is Canceled -> stringResource(R.string.status_canceled)
                 is Completed -> stringResource(R.string.status_downloaded)
                 is Error -> stringResource(R.string.status_error)
-                is FetchingInfo -> stringResource(R.string.status_fetching_video_info)
+                is FetchingInfo -> stringResource(R.string.status_fetching_media_details)
                 Idle -> stringResource(R.string.status_enqueued)
                 ReadyWithInfo -> stringResource(R.string.status_enqueued)
                 is Running -> {
@@ -494,7 +494,7 @@ private fun CardItemStateText(modifier: Modifier = Modifier, downloadState: Task
             is Canceled -> R.string.status_canceled
             is Completed -> R.string.status_downloaded
             is Error -> R.string.status_error
-            is FetchingInfo -> R.string.status_fetching_video_info
+            is FetchingInfo -> R.string.status_fetching_media_details
             Idle -> R.string.status_enqueued
             ReadyWithInfo -> R.string.status_enqueued
             is Running -> R.string.status_downloading

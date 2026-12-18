@@ -293,6 +293,7 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                     title = viewState.title,
                     taskId = id,
                     liveUpdate = true,
+                    statusMessage = R.string.status_preparing_download,
                 )
                 var lastNotificationAt = SystemClock.elapsedRealtime()
                 DownloadUtil.downloadVideo(
@@ -304,10 +305,12 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                                 is Running -> {
                                     val active = preState.withProgress(progressPercentage, text)
                                     downloadState = active
+                                    val statusLabel = active.statusLabel
                                     val now = SystemClock.elapsedRealtime()
                                     if (
-                                        now - lastNotificationAt >=
-                                            PROGRESS_NOTIFICATION_INTERVAL_MS
+                                        statusLabel != preState.statusLabel ||
+                                            now - lastNotificationAt >=
+                                                PROGRESS_NOTIFICATION_INTERVAL_MS
                                     ) {
                                         NotificationUtil.notifyProgress(
                                             notificationId = notificationId,
@@ -316,6 +319,10 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                                             title = viewState.title,
                                             taskId = id,
                                             liveUpdate = true,
+                                            statusMessage =
+                                                statusLabel.takeUnless {
+                                                    it == R.string.status_downloading
+                                                },
                                         )
                                         lastNotificationAt = now
                                     }

@@ -386,9 +386,16 @@ private fun DownloadDialogContent(
                 }
 
                 is Loading -> {
-                    Column(modifier = Modifier.fillMaxWidth().padding(vertical = 120.dp)) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.align(Alignment.CenterHorizontally)
+                    Column(
+                        modifier =
+                            Modifier.fillMaxWidth().padding(vertical = 96.dp, horizontal = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                    ) {
+                        CircularProgressIndicator()
+                        Text(
+                            text = stringResource(state.label),
+                            style = MaterialTheme.typography.titleSmall,
                         )
                     }
                 }

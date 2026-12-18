@@ -1,7 +1,9 @@
 package com.junkfood.seal.ui.page.downloadv2.configure
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.junkfood.seal.R
 import com.junkfood.seal.database.objects.CommandTemplate
 import com.junkfood.seal.download.DownloaderV2
 import com.junkfood.seal.download.Task
@@ -9,6 +11,7 @@ import com.junkfood.seal.util.DownloadUtil
 import com.junkfood.seal.util.PlaylistResult
 import com.junkfood.seal.util.VideoInfo
 import com.yausername.youtubedl_android.YoutubeDL
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,7 +38,8 @@ class DownloadDialogViewModel(private val downloader: DownloaderV2) : ViewModel(
 
         data class Configure(val urlList: List<String>) : SheetState
 
-        data class Loading(val taskKey: String, val job: Job) : SheetState
+        data class Loading(val taskKey: String, val job: Job, @StringRes val label: Int) :
+            SheetState
 
         data class Error(val action: Action, val throwable: Throwable) : SheetState
     }
@@ -117,7 +121,7 @@ class DownloadDialogViewModel(private val downloader: DownloaderV2) : ViewModel(
         val (url, preferences) = action
 
         val job =
-            viewModelScope.launch(Dispatchers.IO) {
+            viewModelScope.launch(Dispatchers.IO, start = CoroutineStart.LAZY) {
                 DownloadUtil.getPlaylistOrVideoInfo(
                         playlistURL = url,
                         downloadPreferences = preferences,
@@ -150,14 +154,17 @@ class DownloadDialogViewModel(private val downloader: DownloaderV2) : ViewModel(
                         mSheetStateFlow.update { SheetState.Error(action = action, throwable = th) }
                     }
             }
-        mSheetStateFlow.update { SheetState.Loading(taskKey = "FetchPlaylist_$url", job = job) }
+        mSheetStateFlow.update {
+            SheetState.Loading("FetchPlaylist_$url", job, R.string.status_checking_link)
+        }
+        job.start()
     }
 
     private fun fetchFormat(action: Action.FetchFormats) {
         val (url, audioOnly, preferences) = action
 
         val job =
-            viewModelScope.launch(Dispatchers.IO) {
+            viewModelScope.launch(Dispatchers.IO, start = CoroutineStart.LAZY) {
                 DownloadUtil.fetchVideoInfoFromUrl(
                         url = url,
                         preferences = preferences.copy(extractAudio = audioOnly),
@@ -178,7 +185,10 @@ class DownloadDialogViewModel(private val downloader: DownloaderV2) : ViewModel(
                     }
             }
 
-        mSheetStateFlow.update { SheetState.Loading(taskKey = "FetchFormat_$url", job = job) }
+        mSheetStateFlow.update {
+            SheetState.Loading("FetchFormat_$url", job, R.string.status_loading_formats)
+        }
+        job.start()
     }
 
     private fun downloadWithPreset(

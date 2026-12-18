@@ -22,6 +22,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.junkfood.seal.R
@@ -85,10 +88,10 @@ internal fun ActiveDownloadCard(
                     )
                 }
                 Text(
-                    text = stringResource(R.string.status_downloading),
+                    text = stringResource(running.statusLabel),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
                 )
                 IconButton(onClick = onCancel) {
                     Icon(Icons.Outlined.Cancel, stringResource(R.string.cancel))
@@ -127,15 +130,13 @@ internal fun ActiveDownloadCard(
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Text(
-                    text =
-                        stringResource(
-                            R.string.download_transfer_speed,
-                            transfer.speed ?: stringResource(R.string.unknown),
-                        ),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                transfer.speed?.let { speed ->
+                    Text(
+                        text = stringResource(R.string.download_transfer_speed, speed),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
                 if (progress in 0f..1f) {
                     Text(
                         text = NumberFormat.getPercentInstance().format(progress.toDouble()),
