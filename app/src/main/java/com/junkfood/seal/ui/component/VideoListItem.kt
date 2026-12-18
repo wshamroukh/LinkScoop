@@ -30,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -40,7 +39,7 @@ import com.junkfood.seal.R
 import com.junkfood.seal.ui.common.AsyncImageImpl
 import com.junkfood.seal.util.toFileSizeText
 
-private const val AUDIO_REGEX = "\\.(mp3|aac|opus|m4a|flac|wav)"
+private val audioThumbnailPattern = Regex("\\.(mp3|aac|opus|m4a|flac|wav)")
 
 @Composable
 @Preview
@@ -73,9 +72,8 @@ fun MediaListItem(
     onLongClick: () -> Unit = {},
     onShowContextMenu: () -> Unit = {},
 ) {
-    val isAudio = videoPath.contains(Regex(AUDIO_REGEX))
+    val isAudio = videoPath.contains(audioThumbnailPattern)
     val haptic = LocalHapticFeedback.current
-    val context = LocalContext.current
     val isFileAvailable = videoFileSize != 0L
     val fileSizeText = videoFileSize.toFileSizeText()
 
@@ -108,7 +106,7 @@ fun MediaListItem(
                     onCheckedChange = null,
                 )
             }
-            MediaImage(modifier = Modifier, imageModel = thumbnailUrl, isAudio = isAudio)
+            MediaImage(imageModel = thumbnailUrl, isAudio = isAudio, crossfade = false)
             Column(
                 modifier = Modifier.padding(horizontal = 12.dp).fillMaxWidth(),
                 verticalArrangement = Arrangement.Top,
@@ -165,6 +163,7 @@ fun MediaImage(
     imageModel: String,
     isAudio: Boolean = false,
     contentDescription: String? = null,
+    crossfade: Boolean = true,
 ) {
     AsyncImageImpl(
         modifier =
@@ -175,5 +174,6 @@ fun MediaImage(
         model = imageModel,
         contentDescription = contentDescription,
         contentScale = ContentScale.Crop,
+        crossfade = crossfade,
     )
 }

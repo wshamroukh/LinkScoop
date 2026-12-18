@@ -84,7 +84,7 @@ English
 - Before transfer begins, Seal shows when it is checking the link, loading formats, fetching media details, or preparing the download.
 - When a transfer ends, the queue and notification show the current processing step (such as extracting audio or writing metadata) when reported by the downloader. Transfer speed does not apply during these steps.
 - On Android 16 and later, supported phones can show active downloads as a Live Update in the status bar. Enable **Download notifications** and open **Status bar download progress** in **Settings → General** to manage the system permission. Other devices show a regular download notification.
-- Completed downloads appear newest first in Queue. Pull down on Downloads to refresh the history and file sizes.
+- Completed downloads appear newest first in Queue. Downloads renders only history entries that match the current search and filters and requests a higher refresh rate on supported Android devices. Pull down to refresh the history and file sizes.
 - If a download fails, open its menu in Queue and select **Copy report** for the error details.
 - In **Settings → Format → Audio**, embed track metadata for external players without downloading cover art. Turn on **Embed cover art** separately if you want artwork in new audio files.
 

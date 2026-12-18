@@ -1,12 +1,12 @@
 package com.junkfood.seal.ui.page.videolist
 
+import android.os.Build
+import android.view.View
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
@@ -49,6 +50,7 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
@@ -103,21 +105,27 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.androidx.compose.koinViewModel
 
+private val historyAudioPattern = Regex(AUDIO_REGEX)
+
 fun DownloadedVideoInfo.filterByType(
     videoFilter: Boolean = false,
     audioFilter: Boolean = true,
 ): Boolean {
     return if (!(videoFilter || audioFilter)) true
-    else if (audioFilter) this.videoPath.contains(Regex(AUDIO_REGEX))
-    else !this.videoPath.contains(Regex(AUDIO_REGEX))
+    else if (audioFilter) this.videoPath.contains(historyAudioPattern)
+    else !this.videoPath.contains(historyAudioPattern)
 }
 
-fun DownloadedVideoInfo.filterSort(
+internal fun List<DownloadedVideoInfo>.filterHistory(
     viewState: VideoListViewModel.VideoListViewState,
     filterSet: Set<String>,
-): Boolean {
-    return filterByType(videoFilter = viewState.videoFilter, audioFilter = viewState.audioFilter) &&
-        filterByExtractor(filterSet.elementAtOrNull(viewState.activeFilterIndex))
+): List<DownloadedVideoInfo> {
+    val extractor = filterSet.elementAtOrNull(viewState.activeFilterIndex)
+    if (!viewState.videoFilter && !viewState.audioFilter && extractor.isNullOrEmpty()) return this
+    return filter {
+        it.filterByType(videoFilter = viewState.videoFilter, audioFilter = viewState.audioFilter) &&
+            it.filterByExtractor(extractor)
+    }
 }
 
 fun DownloadedVideoInfo.filterByExtractor(extractor: String?): Boolean {
@@ -137,6 +145,8 @@ fun VideoListPage(isActive: Boolean, viewModel: VideoListViewModel = koinViewMod
 
     val videoList = if (viewState.isSearching) searchedVideoList else fullVideoList
     val filterSet by viewModel.filterSetFlow.collectAsState(mutableSetOf())
+    val visibleItems =
+        remember(videoList, viewState, filterSet) { videoList.filterHistory(viewState, filterSet) }
 
     val scrollBehavior =
         if (fullVideoList.isNotEmpty())
@@ -165,6 +175,14 @@ fun VideoListPage(isActive: Boolean, viewModel: VideoListViewModel = koinViewMod
     var showImportDialog by remember { mutableStateOf(false) }
 
     val lazyListState = rememberLazyListState()
+
+    if (Build.VERSION.SDK_INT >= 35 && isActive) {
+        DisposableEffect(view) {
+            val previousRate = view.requestedFrameRate
+            view.requestedFrameRate = View.REQUESTED_FRAME_RATE_CATEGORY_HIGH
+            onDispose { view.requestedFrameRate = previousRate }
+        }
+    }
 
     @Composable
     fun FilterChips(modifier: Modifier = Modifier) {
@@ -239,20 +257,11 @@ fun VideoListPage(isActive: Boolean, viewModel: VideoListViewModel = koinViewMod
             }
         }
 
-    val visibleItemCount =
-        remember(videoList, viewState) {
-            mutableIntStateOf(videoList.count { it.filterSort(viewState, filterSet) })
-        }
-
     val checkBoxState by
-        remember(selectedItemIds, visibleItemCount) {
+        remember(selectedItemIds, visibleItems.size) {
             derivedStateOf {
                 if (selectedItemIds.isEmpty()) ToggleableState.Off
-                else if (
-                    selectedItemIds.size == visibleItemCount.intValue &&
-                        selectedItemIds.isNotEmpty()
-                )
-                    ToggleableState.On
+                else if (selectedItemIds.size == visibleItems.size) ToggleableState.On
                 else ToggleableState.Indeterminate
             }
         }
@@ -317,7 +326,7 @@ fun VideoListPage(isActive: Boolean, viewModel: VideoListViewModel = koinViewMod
                                 expanded = expanded,
                                 onDismissRequest = { expanded = false },
                             ) {
-                                if (visibleItemCount.intValue > 0) {
+                                if (visibleItems.isNotEmpty()) {
                                     DropdownMenuItem(
                                         leadingIcon = {
                                             Icon(
@@ -373,11 +382,8 @@ fun VideoListPage(isActive: Boolean, viewModel: VideoListViewModel = koinViewMod
                             when (checkBoxState) {
                                 ToggleableState.On -> selectedItemIds.clear()
                                 else -> {
-                                    for (item in videoList) {
-                                        if (
-                                            !selectedItemIds.contains(item.id) &&
-                                                item.filterSort(viewState, filterSet)
-                                        ) {
+                                    for (item in visibleItems) {
+                                        if (!selectedItemIds.contains(item.id)) {
                                             selectedItemIds.add(item.id)
                                         }
                                     }
@@ -456,50 +462,36 @@ fun VideoListPage(isActive: Boolean, viewModel: VideoListViewModel = koinViewMod
                         }
                     }
                 }
-                for (info in videoList) {
-
-                    item(key = info.id, contentType = { info.videoPath.contains(AUDIO_REGEX) }) {
-                        with(info) {
-                            AnimatedVisibility(
-                                modifier = Modifier,
-                                visible = info.filterSort(viewState, filterSet),
-                                exit = shrinkVertically() + fadeOut(),
-                                enter = expandVertically() + fadeIn(),
-                            ) {
-                                MediaListItem(
-                                    modifier = Modifier,
-                                    title = videoTitle,
-                                    author = videoAuthor,
-                                    thumbnailUrl = thumbnailUrl,
-                                    videoPath = videoPath,
-                                    videoFileSize = fileSizeMap.getOrElse(id) { 0L },
-                                    videoUrl = videoUrl,
-                                    isSelectEnabled = { isSelectEnabled },
-                                    isSelected = { selectedItemIds.contains(id) },
-                                    onSelect = {
-                                        if (selectedItemIds.contains(id)) selectedItemIds.remove(id)
-                                        else selectedItemIds.add(id)
-                                    },
-                                    onClick = {
-                                        FileUtil.openFile(path = videoPath) {
-                                            ToastUtil.makeToastSuspend(
-                                                App.context.getString(R.string.file_unavailable)
-                                            )
-                                        }
-                                    },
-                                    onLongClick = {
-                                        isSelectEnabled = true
-                                        selectedItemIds.add(id)
-                                    },
-                                    onShowContextMenu = {
-                                        view.slightHapticFeedback()
-                                        currentVideoInfo = info
-                                        showBottomSheet = true
-                                    },
+                items(visibleItems, key = { it.id }, contentType = { "download" }) { info ->
+                    MediaListItem(
+                        title = info.videoTitle,
+                        author = info.videoAuthor,
+                        thumbnailUrl = info.thumbnailUrl,
+                        videoPath = info.videoPath,
+                        videoFileSize = fileSizeMap.getOrElse(info.id) { 0L },
+                        videoUrl = info.videoUrl,
+                        isSelectEnabled = { isSelectEnabled },
+                        isSelected = { selectedItemIds.contains(info.id) },
+                        onSelect = {
+                            if (!selectedItemIds.remove(info.id)) selectedItemIds.add(info.id)
+                        },
+                        onClick = {
+                            FileUtil.openFile(path = info.videoPath) {
+                                ToastUtil.makeToastSuspend(
+                                    App.context.getString(R.string.file_unavailable)
                                 )
                             }
-                        }
-                    }
+                        },
+                        onLongClick = {
+                            isSelectEnabled = true
+                            selectedItemIds.add(info.id)
+                        },
+                        onShowContextMenu = {
+                            view.slightHapticFeedback()
+                            currentVideoInfo = info
+                            showBottomSheet = true
+                        },
+                    )
                 }
             }
         }
@@ -588,7 +580,7 @@ fun VideoListPage(isActive: Boolean, viewModel: VideoListViewModel = koinViewMod
             if (selectedItemIds.isNotEmpty()) {
                 videoList.filter { selectedItemIds.contains(it.id) }
             } else {
-                videoList.filter { it.filterSort(viewState, filterSet) }
+                visibleItems
             }
 
         ExportDialog(onDismissRequest = { showExportDialog = false }, itemCount = list.size) {

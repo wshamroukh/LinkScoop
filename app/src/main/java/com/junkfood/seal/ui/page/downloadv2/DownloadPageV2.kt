@@ -51,6 +51,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.runtime.snapshots.SnapshotStateMap
+import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -123,9 +124,7 @@ enum class Filter {
             Finished -> stringResource(R.string.status_completed)
         }
 
-    fun predict(entry: Pair<Task, Task.State>): Boolean {
-        if (this == All) return true
-        val state = entry.second.downloadState
+    fun matches(state: Task.DownloadState): Boolean {
         return when (this) {
             Downloading -> {
                 when (state) {
@@ -142,12 +141,12 @@ enum class Filter {
             Finished -> {
                 state is Completed
             }
-            else -> {
-                true
-            }
+            All -> true
         }
     }
 }
+
+private data class QueueLayout(val tasks: List<Task>, val videoCount: Int, val hasTasks: Boolean)
 
 sealed interface UiAction {
     data class OpenFile(val filePath: String?) : UiAction
@@ -301,9 +300,27 @@ fun DownloadPageImplV2(
     onActionPost: (Task, UiAction) -> Unit,
 ) {
     var activeFilter by rememberSaveable { mutableStateOf(Filter.All) }
-    val filteredMap by
+    val queueLayout by
         remember(activeFilter, taskDownloadStateMap) {
-            derivedStateOf { taskDownloadStateMap.filter { activeFilter.predict(it.toPair()) } }
+            derivedStateOf(structuralEqualityPolicy()) {
+                val visible =
+                    taskDownloadStateMap.entries.filter {
+                        activeFilter.matches(it.value.downloadState)
+                    }
+                QueueLayout(
+                    tasks =
+                        visible
+                            .sortedWith { first, second ->
+                                queueDisplayOrder.compare(
+                                    first.value.downloadState,
+                                    second.value.downloadState,
+                                )
+                            }
+                            .map { it.key },
+                    videoCount = visible.count { !it.value.viewState.videoFormats.isNullOrEmpty() },
+                    hasTasks = taskDownloadStateMap.isNotEmpty(),
+                )
+            }
         }
     val scope = rememberCoroutineScope()
 
@@ -348,7 +365,7 @@ fun DownloadPageImplV2(
                     onOpenCommandTasks = onOpenCommandTasks,
                 )
             }
-            if (taskDownloadStateMap.isNotEmpty()) {
+            if (queueLayout.hasTasks) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     SelectionGroupRow(modifier = Modifier.horizontalScroll(rememberScrollState())) {
                         Filter.entries.forEach { filter ->
@@ -369,29 +386,31 @@ fun DownloadPageImplV2(
                     }
                 }
             }
-            if (filteredMap.isEmpty()) {
+            if (queueLayout.tasks.isEmpty()) {
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    DownloadQueuePlaceholder(isFiltered = taskDownloadStateMap.isNotEmpty())
+                    DownloadQueuePlaceholder(isFiltered = queueLayout.hasTasks)
                 }
             } else {
                 item(span = { GridItemSpan(maxLineSpan) }) {
-                    val videoCount =
-                        filteredMap.count { !it.value.viewState.videoFormats.isNullOrEmpty() }
                     SubHeader(
-                        videoCount = videoCount,
-                        audioCount = filteredMap.size - videoCount,
+                        videoCount = queueLayout.videoCount,
+                        audioCount = queueLayout.tasks.size - queueLayout.videoCount,
                         isGridView = isGridView,
                         onToggleView = { isGridView = !isGridView },
                     )
                 }
                 items(
-                    items =
-                        filteredMap.toList().sortedWith { (_, first), (_, second) ->
-                            queueDisplayOrder.compare(first.downloadState, second.downloadState)
-                        },
-                    key = { (task, _) -> task.id },
+                    items = queueLayout.tasks,
+                    key = { it.id },
                     span = { GridItemSpan(if (isGridView) 1 else maxLineSpan) },
-                ) { (task, state) ->
+                ) { task ->
+                    val taskState by
+                        remember(taskDownloadStateMap, task) {
+                            derivedStateOf(structuralEqualityPolicy()) {
+                                taskDownloadStateMap[task]
+                            }
+                        }
+                    val state = taskState ?: return@items
                     val running = state.downloadState as? Running
                     if (running != null) {
                         ActiveDownloadCard(
