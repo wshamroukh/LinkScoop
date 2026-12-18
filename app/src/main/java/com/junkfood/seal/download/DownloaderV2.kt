@@ -2,6 +2,7 @@ package com.junkfood.seal.download
 
 import android.app.PendingIntent
 import android.content.Context
+import android.os.SystemClock
 import android.util.Log
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.snapshotFlow
@@ -42,6 +43,7 @@ import org.koin.core.component.KoinComponent
 private const val TAG = "DownloaderV2"
 
 private const val MAX_CONCURRENCY = 3
+private const val PROGRESS_NOTIFICATION_INTERVAL_MS = 1_000L
 
 interface DownloaderV2 {
     fun getTaskStateMap(): SnapshotStateMap<Task, Task.State>
@@ -285,6 +287,14 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
         }
         scope
             .launch(Dispatchers.Default, start = CoroutineStart.LAZY) {
+                NotificationUtil.notifyProgress(
+                    notificationId = notificationId,
+                    progress = -1,
+                    title = viewState.title,
+                    taskId = id,
+                    liveUpdate = true,
+                )
+                var lastNotificationAt = SystemClock.elapsedRealtime()
                 DownloadUtil.downloadVideo(
                         videoInfo = info,
                         taskId = id,
@@ -294,14 +304,21 @@ class DownloaderV2Impl(private val appContext: Context) : DownloaderV2, KoinComp
                                 is Running -> {
                                     val active = preState.withProgress(progressPercentage, text)
                                     downloadState = active
-                                    NotificationUtil.notifyProgress(
-                                        notificationId = notificationId,
-                                        progress =
-                                            (active.progress * 100).toInt().coerceAtLeast(-1),
-                                        text = text,
-                                        title = viewState.title,
-                                        taskId = id,
-                                    )
+                                    val now = SystemClock.elapsedRealtime()
+                                    if (
+                                        now - lastNotificationAt >=
+                                            PROGRESS_NOTIFICATION_INTERVAL_MS
+                                    ) {
+                                        NotificationUtil.notifyProgress(
+                                            notificationId = notificationId,
+                                            progress = (active.progress * 100).toInt(),
+                                            text = text,
+                                            title = viewState.title,
+                                            taskId = id,
+                                            liveUpdate = true,
+                                        )
+                                        lastNotificationAt = now
+                                    }
                                 }
                                 else -> {}
                             }

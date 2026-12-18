@@ -16,6 +16,9 @@
     <string name="download_success_msg">Download finished</string>
     <string name="download_error_msg">Could not download file</string>
     <string name="download_output_missing">The downloader did not produce a complete media file</string>
+    <string name="download_live_updates">Status bar download progress</string>
+    <string name="download_live_updates_desc">Open Android settings to allow Live Updates on supported devices</string>
+    <string name="download_notification_settings_unavailable">Android notification settings are not available</string>
     <string name="download_start_msg">Download \"%1$s\"</string>
     <string name="fetch_info_error_msg">Could not fetch video info</string>
     <string name="download_history_refresh_failed">Could not refresh download history</string>

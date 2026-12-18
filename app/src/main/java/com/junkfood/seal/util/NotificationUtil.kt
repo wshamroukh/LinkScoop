@@ -8,12 +8,15 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.Icon
 import android.os.Build
+import android.os.Bundle
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE
 import com.junkfood.seal.App.Companion.context
+import com.junkfood.seal.MainActivity
 import com.junkfood.seal.NotificationActionReceiver
 import com.junkfood.seal.NotificationActionReceiver.Companion.ACTION_CANCEL_TASK
 import com.junkfood.seal.NotificationActionReceiver.Companion.ACTION_ERROR_REPORT
@@ -23,6 +26,7 @@ import com.junkfood.seal.NotificationActionReceiver.Companion.NOTIFICATION_ID_KE
 import com.junkfood.seal.NotificationActionReceiver.Companion.TASK_ID_KEY
 import com.junkfood.seal.R
 import com.junkfood.seal.util.PreferenceUtil.getBoolean
+import java.text.NumberFormat
 
 private const val TAG = "NotificationUtil"
 
@@ -32,6 +36,7 @@ object NotificationUtil {
         context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
     private const val PROGRESS_MAX = 100
     private const val PROGRESS_INITIAL = 0
+    private const val REQUEST_PROMOTED_ONGOING = "android.requestPromotedOngoing"
     private const val CHANNEL_ID = "download_notification"
     private const val SERVICE_CHANNEL_ID = "download_service"
     private const val NOTIFICATION_GROUP_ID = "seal.download.notification"
@@ -72,6 +77,7 @@ object NotificationUtil {
         progress: Int = PROGRESS_INITIAL,
         taskId: String? = null,
         text: String? = null,
+        liveUpdate: Boolean = false,
     ) {
         if (!NOTIFICATION.getBoolean()) return
         val pendingIntent =
@@ -90,10 +96,22 @@ object NotificationUtil {
                     }
             }
 
+        if (
+            liveUpdate &&
+                Build.VERSION.SDK_INT >= 36 &&
+                notificationManager.canPostPromotedNotifications()
+        ) {
+            notificationManager.notify(
+                notificationId,
+                buildLiveProgressNotification(title, progress, pendingIntent),
+            )
+            return
+        }
+
         NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_seal)
             .setContentTitle(title)
-            .setProgress(PROGRESS_MAX, progress, progress <= 0)
+            .setProgress(PROGRESS_MAX, progress.coerceIn(0, PROGRESS_MAX), progress <= 0)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
@@ -103,6 +121,60 @@ object NotificationUtil {
                 }
                 notificationManager.notify(notificationId, build())
             }
+    }
+
+    @RequiresApi(36)
+    private fun buildLiveProgressNotification(
+        title: String,
+        progress: Int,
+        cancelIntent: PendingIntent?,
+    ): Notification {
+        val knownProgress = progress.takeIf { it >= 0 }?.coerceAtMost(PROGRESS_MAX)
+        val style = Notification.ProgressStyle().setStyledByProgress(true)
+        if (knownProgress == null) {
+            style.setProgressIndeterminate(true)
+        } else {
+            style
+                .addProgressSegment(Notification.ProgressStyle.Segment(PROGRESS_MAX))
+                .setProgress(knownProgress)
+        }
+
+        val openSeal =
+            PendingIntent.getActivity(
+                context,
+                0,
+                Intent(context, MainActivity::class.java),
+                PendingIntent.FLAG_IMMUTABLE,
+            )
+        return Notification.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_seal)
+            .setContentTitle(title)
+            .setContentText(context.getString(R.string.status_downloading))
+            .setContentIntent(openSeal)
+            .setStyle(style)
+            .setOngoing(true)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(false)
+            .setExtras(Bundle().apply { putBoolean(REQUEST_PROMOTED_ONGOING, true) })
+            .apply {
+                if (knownProgress != null) {
+                    setShortCriticalText(
+                        NumberFormat.getPercentInstance()
+                            .format(knownProgress.toDouble() / PROGRESS_MAX)
+                    )
+                }
+                cancelIntent?.let {
+                    addAction(
+                        Notification.Action.Builder(
+                                Icon.createWithResource(context, R.drawable.outline_cancel_24),
+                                context.getString(R.string.cancel),
+                                it,
+                            )
+                            .build()
+                    )
+                }
+            }
+            .build()
     }
 
     fun finishNotification(
@@ -176,7 +248,10 @@ object NotificationUtil {
         notificationId: Int,
         report: String,
     ) {
-        if (!NOTIFICATION.getBoolean()) return
+        if (!NOTIFICATION.getBoolean()) {
+            notificationManager.cancel(notificationId)
+            return
+        }
 
         val intent =
             Intent()

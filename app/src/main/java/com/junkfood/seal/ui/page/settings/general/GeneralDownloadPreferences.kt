@@ -1,7 +1,11 @@
 package com.junkfood.seal.ui.page.settings.general
 
 import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.os.Build
+import android.provider.Settings
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -101,6 +105,7 @@ import com.junkfood.seal.util.THUMBNAIL
 import com.junkfood.seal.util.ToastUtil
 import com.junkfood.seal.util.UpdateUtil
 import com.junkfood.seal.util.YT_DLP_VERSION
+import com.junkfood.seal.util.makeToast
 import com.yausername.youtubedl_android.YoutubeDL
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -257,6 +262,45 @@ fun GeneralDownloadPreferences(onNavigateBack: () -> Unit, navigateToTemplate: (
                             }
                         },
                     )
+                }
+
+                if (Build.VERSION.SDK_INT >= 36) {
+                    item {
+                        PreferenceItem(
+                            title = stringResource(R.string.download_live_updates),
+                            description = stringResource(R.string.download_live_updates_desc),
+                            icon = Icons.Outlined.NotificationsActive,
+                            onClick = {
+                                fun openSettings(action: String) {
+                                    context.startActivity(
+                                        Intent(action)
+                                            .putExtra(
+                                                Settings.EXTRA_APP_PACKAGE,
+                                                context.packageName,
+                                            )
+                                    )
+                                }
+                                try {
+                                    openSettings(
+                                        Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS
+                                    )
+                                } catch (_: ActivityNotFoundException) {
+                                    try {
+                                        openSettings(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                    } catch (error: ActivityNotFoundException) {
+                                        Log.w(
+                                            "DownloadPreferences",
+                                            "Notification settings unavailable",
+                                            error,
+                                        )
+                                        context.makeToast(
+                                            R.string.download_notification_settings_unavailable
+                                        )
+                                    }
+                                }
+                            },
+                        )
+                    }
                 }
 
                 item {
