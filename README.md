@@ -78,6 +78,7 @@ English
 
 - Download videos and audio files from video platforms supported by [yt-dlp](https://github.com/yt-dlp/yt-dlp) (formerly youtube-dl).
 - Choose Video or Audio for each download. Set their format and quality separately in **Settings → Format** or edit the preset in the download review. **Custom** lets you pick formats for just that download.
+- Copy a link and open Seal to review it without pasting. Choose **Audio** or **Video**, then tap **Download** to add it to the queue. Seal checks the clipboard only in the foreground. Turn off **Prompt for copied links** in **Settings → General** to disable this.
 - Tap the bottom bar or swipe between the download queue, download history, and settings. Open **Command tasks** from the queue to manage custom commands and view their logs.
 - Follow active downloads in the queue, with filenames, progress, size, and transfer speed when reported by the downloader.
 - Before transfer begins, Seal shows when it is checking the link, loading formats, fetching media details, or preparing the download.

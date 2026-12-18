@@ -77,6 +77,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -138,6 +139,7 @@ import com.junkfood.seal.util.ToastUtil
 import com.junkfood.seal.util.USE_CUSTOM_AUDIO_PRESET
 import com.junkfood.seal.util.VIDEO_FORMAT
 import com.junkfood.seal.util.VIDEO_QUALITY
+import com.junkfood.seal.util.makeToast
 import kotlinx.coroutines.launch
 
 @Composable
@@ -180,6 +182,7 @@ fun DownloadDialog(
     onActionPost: (Action) -> Unit = {},
 ) {
     var presetToEdit by rememberSaveable { mutableStateOf<DownloadType?>(null) }
+    val context = LocalContext.current
 
     SealModalBottomSheet(
         sheetState = sheetState,
@@ -193,7 +196,10 @@ fun DownloadDialog(
             preferences = preferences,
             onPreferencesUpdate = onPreferencesUpdate,
             onPresetEdit = { presetToEdit = it },
-            onActionPost = onActionPost,
+            onActionPost = { action ->
+                onActionPost(action)
+                if (action is Action.DownloadWithPreset) context.makeToast(R.string.task_added)
+            },
         )
     }
 
@@ -932,7 +938,12 @@ internal fun Header(
 
 @Composable
 private fun DownloadTypeSection(selectedType: DownloadType?, onSelect: (DownloadType) -> Unit) {
-    DrawerSheetSubtitle(text = stringResource(R.string.download_type))
+    DrawerSheetSubtitle(
+        text =
+            stringResource(
+                if (selectedType == null) R.string.choose_audio_or_video else R.string.download_type
+            )
+    )
     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
         DownloadType.mediaTypes.forEachIndexed { index, type ->
             SingleChoiceSegmentedButton(
@@ -1068,14 +1079,16 @@ private fun ActionButton.Icon() {
 }
 
 @Composable
-private fun ActionButton.Label() {
+private fun ActionButton.Label(canProceed: Boolean) {
     Text(
         stringResource(
-            when (this) {
-                FetchInfo -> R.string.proceed
-                Download -> R.string.download
-                StartTask -> R.string.start
-            }
+            if (!canProceed) R.string.choose_audio_or_video
+            else
+                when (this) {
+                    FetchInfo -> R.string.proceed
+                    Download -> R.string.download
+                    StartTask -> R.string.start
+                }
         ),
         modifier = Modifier.padding(start = 8.dp),
     )
@@ -1128,7 +1141,7 @@ private fun ActionButtons(
             ) { action ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     action.Icon()
-                    action.Label()
+                    action.Label(canProceed)
                 }
             }
         }

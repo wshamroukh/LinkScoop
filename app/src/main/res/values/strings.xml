@@ -122,6 +122,8 @@
     <string name="show_more_actions">Show more actions</string>
     <string name="download_notification">Download notification</string>
     <string name="download_notification_desc">"Notify of downloaded files and progress"</string>
+    <string name="clipboard_download_prompt">Prompt for copied links</string>
+    <string name="clipboard_download_prompt_desc">Open the download review when you return to Seal with a copied link</string>
     <string name="fetching_playlist_info">Fetching playlist info…</string>
     <string name="download_range_selection">Playlist selection</string>
     <string name="download_range_desc">"Specify the range of videos to download from the playlist \"%3$s\" (from %1$d to %2$d)."</string>
@@ -350,6 +352,7 @@
     <string name="prefer_compatibility_desc">Prefer MP4(H.264) formats for sharing to other apps</string>
     <string name="prefer_quality_desc">Prefer AV1, VP9 or H.265 formats for watching in compatible apps</string>
     <string name="download_type">Download type</string>
+    <string name="choose_audio_or_video">Choose Audio or Video</string>
     <string name="audio_download_preset">Audio download preset</string>
     <string name="review_download">Review download</string>
     <string name="retry_download_info">Retry</string>

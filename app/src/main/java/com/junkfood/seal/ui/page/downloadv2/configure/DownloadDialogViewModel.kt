@@ -7,6 +7,7 @@ import com.junkfood.seal.R
 import com.junkfood.seal.database.objects.CommandTemplate
 import com.junkfood.seal.download.DownloaderV2
 import com.junkfood.seal.download.Task
+import com.junkfood.seal.util.ClipboardDownloadPrompt
 import com.junkfood.seal.util.DownloadUtil
 import com.junkfood.seal.util.PlaylistResult
 import com.junkfood.seal.util.VideoInfo
@@ -89,6 +90,7 @@ class DownloadDialogViewModel(private val downloader: DownloaderV2) : ViewModel(
     private val mSheetStateFlow: MutableStateFlow<SheetState> =
         MutableStateFlow(SheetState.InputUrl)
     private val mSheetValueFlow: MutableStateFlow<SheetValue> = MutableStateFlow(SheetValue.Hidden)
+    private val clipboardPrompt = ClipboardDownloadPrompt()
 
     val selectionStateFlow = mSelectionStateFlow.asStateFlow()
     val sheetStateFlow = mSheetStateFlow.asStateFlow()
@@ -96,6 +98,18 @@ class DownloadDialogViewModel(private val downloader: DownloaderV2) : ViewModel(
 
     private val sheetState
         get() = sheetStateFlow.value
+
+    internal val canOfferClipboardDownload: Boolean
+        get() =
+            sheetValueFlow.value == SheetValue.Hidden &&
+                selectionStateFlow.value == SelectionState.Idle
+
+    internal fun offerClipboardDownload(timestamp: Long?, readText: () -> CharSequence?) {
+        if (!canOfferClipboardDownload) return
+        clipboardPrompt.newLink(timestamp, readText)?.let { url ->
+            showDialog(Action.ShowSheet(listOf(url)))
+        }
+    }
 
     fun postAction(action: Action) {
         with(action) {

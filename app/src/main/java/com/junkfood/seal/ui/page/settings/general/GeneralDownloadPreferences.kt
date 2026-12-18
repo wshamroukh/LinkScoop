@@ -20,6 +20,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Archive
+import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.DoneAll
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.History
@@ -85,6 +86,7 @@ import com.junkfood.seal.ui.component.PreferenceSwitch
 import com.junkfood.seal.ui.component.PreferenceSwitchWithDivider
 import com.junkfood.seal.ui.component.SealDialog
 import com.junkfood.seal.ui.page.download.NotificationPermissionDialog
+import com.junkfood.seal.util.CLIPBOARD_DOWNLOAD_PROMPT
 import com.junkfood.seal.util.CONFIGURE
 import com.junkfood.seal.util.CUSTOM_COMMAND
 import com.junkfood.seal.util.DEBUG
@@ -128,6 +130,7 @@ fun GeneralDownloadPreferences(onNavigateBack: () -> Unit, navigateToTemplate: (
     var downloadPlaylist by remember { mutableStateOf(PLAYLIST.getBoolean()) }
     var isSponsorBlockEnabled by remember { mutableStateOf(SPONSORBLOCK.getBoolean()) }
     var downloadNotification by remember { mutableStateOf(NOTIFICATION.getBoolean()) }
+    var offerClipboardDownload by CLIPBOARD_DOWNLOAD_PROMPT.booleanState
 
     var isPrivateModeEnabled by remember { mutableStateOf(PRIVATE_MODE.getBoolean()) }
 
@@ -234,6 +237,18 @@ fun GeneralDownloadPreferences(onNavigateBack: () -> Unit, navigateToTemplate: (
                                     contentDescription = stringResource(id = R.string.open_settings),
                                 )
                             }
+                        },
+                    )
+                }
+                item {
+                    PreferenceSwitch(
+                        title = stringResource(R.string.clipboard_download_prompt),
+                        description = stringResource(R.string.clipboard_download_prompt_desc),
+                        icon = Icons.Outlined.ContentPaste,
+                        isChecked = offerClipboardDownload,
+                        onClick = {
+                            offerClipboardDownload = !offerClipboardDownload
+                            CLIPBOARD_DOWNLOAD_PROMPT.updateBoolean(offerClipboardDownload)
                         },
                     )
                 }

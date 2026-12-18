@@ -1,5 +1,6 @@
 package com.junkfood.seal
 
+import android.content.ClipDescription
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -14,7 +15,9 @@ import com.junkfood.seal.ui.common.SettingsProvider
 import com.junkfood.seal.ui.page.AppEntry
 import com.junkfood.seal.ui.page.downloadv2.configure.DownloadDialogViewModel
 import com.junkfood.seal.ui.theme.SealTheme
+import com.junkfood.seal.util.CLIPBOARD_DOWNLOAD_PROMPT
 import com.junkfood.seal.util.PreferenceUtil
+import com.junkfood.seal.util.PreferenceUtil.getBoolean
 import com.junkfood.seal.util.matchUrlFromSharedText
 import com.junkfood.seal.util.setLanguage
 import kotlinx.coroutines.runBlocking
@@ -23,6 +26,7 @@ import org.koin.compose.KoinContext
 
 class MainActivity : AppCompatActivity() {
     private val dialogViewModel: DownloadDialogViewModel by viewModel()
+    private var clipboardCheckPending = false
 
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,6 +59,44 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         openSharedLink(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        clipboardCheckPending = dialogViewModel.canOfferClipboardDownload
+        checkClipboardWhenFocused()
+    }
+
+    override fun onPause() {
+        clipboardCheckPending = false
+        super.onPause()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) checkClipboardWhenFocused()
+    }
+
+    private fun checkClipboardWhenFocused() {
+        // Android may resume the activity before granting it clipboard access.
+        if (!clipboardCheckPending || !hasWindowFocus()) return
+        clipboardCheckPending = false
+        if (!CLIPBOARD_DOWNLOAD_PROMPT.getBoolean() || !dialogViewModel.canOfferClipboardDownload) {
+            return
+        }
+
+        val clipboard = App.clipboard
+        val description = clipboard.primaryClipDescription ?: return
+        if (
+            !description.hasMimeType("text/*") ||
+                description.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true
+        )
+            return
+        val timestamp =
+            if (Build.VERSION.SDK_INT >= 26) description.timestamp.takeIf { it > 0L } else null
+        dialogViewModel.offerClipboardDownload(timestamp) {
+            clipboard.primaryClip?.getItemAt(0)?.text
+        }
     }
 
     private fun openSharedLink(intent: Intent) {
