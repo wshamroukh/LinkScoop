@@ -103,7 +103,7 @@
     <string name="pre_release_channel">প্রি রিলিজ</string>
     <string name="permission_issue_desc">ডাউনলোড/ এবং ডকুমেন্টস/ এর বাইরের ডিরেক্টরিগুলি সাপোর্টেড নয়</string>
     <string name="battery_configuration_desc">ব্যাকগ্রাউন্ডে ডাউনলোডের জন্য এই অ্যাপটির ব্যাটারি অপ্টিমাইজেশন বন্ধ করুন</string>
-    <string name="service_title">সিল ডাউনলোড হচ্ছে…</string>
+    <string name="service_title">LinkScoop ডাউনলোড হচ্ছে…</string>
     <string name="github_issue">GitHub ইস্যু</string>
     <string name="unknown_error">আননোন ইরর</string>
     <string name="prefix">উপসর্গ</string>
@@ -167,7 +167,7 @@
     <string name="clear_all_cookies">সব কুকিজ ক্লিয়ার করুন</string>
     <string name="enable_experimental_feature">এক্সপেরিমেন্টাল ফিচার চালু করবেন?</string>
     <string name="no_downloaded_media">কোনো মিডিয়া ডাউনলোড করা নেই</string>
-    <string name="auto_update_disabled_msg">%1$s বিল্ডগুলির জন্য অটো আপডেট প্রযোজ্য নয়৷ যদি আপনার ডিভাইসে %1$s ইনস্টলড না থাকে, বা সিলের নতুন ফিচার দেখতে চান, অনুগ্রহ করে %2$s বিবেচনা করুন</string>
+    <string name="auto_update_disabled_msg">%1$s বিল্ডগুলির জন্য অটো আপডেট প্রযোজ্য নয়৷ যদি আপনার ডিভাইসে %1$s ইনস্টলড না থাকে, বা LinkScoop-এর নতুন ফিচার দেখতে চান, অনুগ্রহ করে %2$s বিবেচনা করুন</string>
     <string name="convert_subtitle">সাবটাইটেল কনভার্ট করুন</string>
     <string name="no_custom_command_tasks">কোন কাস্টম কমান্ড নেই</string>
     <string name="unknown_error_title">উফ! কনো ভুল হয়েছে</string>
@@ -367,7 +367,7 @@
     <string name="copy_log">লগ কপি করুন</string>
     <string name="edit_shortcuts_desc">কাস্টম শর্টকাটগুলি এডিট করুন যা কমান্ড টেমপ্লেট তৈরিতে ব্যবহার করা যেতে পারে</string>
     <string name="cookies_desc">ডাউনলোডের জন্য নেটস্কেপ ফরম্যাটেড কুকিজ ব্যবহার করুন</string>
-    <string name="custom_command_usage_msg">yt-dlp ভিডিও ডাউনলোড করার জন্য একটি শক্তিশালী কমান্ড-লাইন টুল, সিল একটি GUI সাধারণ কমান্ডের জন্য প্রিসেট এবং অন্যান্য অতিরিক্ত ফিচার প্রদান করে yt-dlp ব্যবহার সহজ করে তোলে 
+    <string name="custom_command_usage_msg">yt-dlp ভিডিও ডাউনলোড করার জন্য একটি শক্তিশালী কমান্ড-লাইন টুল, LinkScoop একটি GUI সাধারণ কমান্ডের জন্য প্রিসেট এবং অন্যান্য অতিরিক্ত ফিচার প্রদান করে yt-dlp ব্যবহার সহজ করে তোলে
 \n
 \nঅ্যাভান্স</string>
     <string name="shortcuts">শর্টকাট</string>

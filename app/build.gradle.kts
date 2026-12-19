@@ -44,7 +44,8 @@ android {
     buildFeatures { buildConfig = true }
 
     defaultConfig {
-        applicationId = "com.junkfood.seal"
+        applicationId = "com.linkscoop.android"
+        buildConfigField("boolean", "APP_UPDATES_ENABLED", "false")
         minSdk = 24
         targetSdk = 35
         versionCode = 200_000_150
@@ -110,7 +111,7 @@ android {
             }
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "Seal Debug")
+            resValue("string", "app_name", "LinkScoop Debug")
         }
     }
 
@@ -125,7 +126,7 @@ android {
         create("githubPreview") {
             dimension = "publishChannel"
             applicationIdSuffix = ".preview"
-            resValue("string", "app_name", "Seal Preview")
+            resValue("string", "app_name", "LinkScoop Preview")
         }
 
         create("fdroid") {
@@ -139,7 +140,7 @@ android {
     applicationVariants.all {
         outputs.all {
             (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName =
-                "Seal-${defaultConfig.versionName}-${name}.apk"
+                "LinkScoop-${defaultConfig.versionName}-${name}.apk"
         }
     }
 
@@ -151,7 +152,7 @@ android {
     }
     androidResources { generateLocaleConfig = true }
 
-    namespace = "com.junkfood.seal"
+    namespace = "com.linkscoop.android"
 }
 
 ktfmt { kotlinLangStyle() }

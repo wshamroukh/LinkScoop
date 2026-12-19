@@ -3,16 +3,16 @@
 	<img src="fastlane/metadata/android/en-US/images/icon.png" width=160 height=160 >
 </p>
 <h1 align="center">
-Seal
+LinkScoop
 </h1>
 </div>
 
 
 [![F-Droid](https://img.shields.io/f-droid/v/com.junkfood.seal.svg?logo=F-Droid&color=green&style=flat-square)](https://f-droid.org/en/packages/com.junkfood.seal)
-[![Releases](https://img.shields.io/github/release/JunkFood02/Seal.svg?logo=github&color=171515&label=stable&style=flat-square)](https://github.com/JunkFood02/Seal/releases/latest)
-[![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/JunkFood02/Seal?include_prereleases&label=preview&logo=github)](https://github.com/JunkFood02/Seal/releases)
-[![GitHub all releases](https://img.shields.io/github/downloads/JunkFood02/Seal/total?style=flat-square)](https://github.com/JunkFood02/Seal/releases)
-[![GitHub Repo stars](https://img.shields.io/github/stars/JunkFood02/Seal?style=flat-square)](https://github.com/JunkFood02/Seal/stargazers)
+[![Releases](https://img.shields.io/github/release/wshamroukh/LinkScoop.svg?logo=github&color=171515&label=stable&style=flat-square)](https://github.com/wshamroukh/LinkScoop/releases/latest)
+[![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/wshamroukh/LinkScoop?include_prereleases&label=preview&logo=github)](https://github.com/wshamroukh/LinkScoop/releases)
+[![GitHub all releases](https://img.shields.io/github/downloads/wshamroukh/LinkScoop/total?style=flat-square)](https://github.com/wshamroukh/LinkScoop/releases)
+[![GitHub Repo stars](https://img.shields.io/github/stars/wshamroukh/LinkScoop?style=flat-square)](https://github.com/wshamroukh/LinkScoop/stargazers)
 [![Supported Sites](https://img.shields.io/badge/Supported-Sites-9cf.svg?style=flat-square)](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
 [![Telegram Channel](https://img.shields.io/badge/Telegram-Seal-blue?style=flat-square&logo=telegram)](https://t.me/seal_app)
 [![Matrix Space](https://img.shields.io/badge/Matrix-Seal-Black?style=flat-square&color=black&logo=matrix)](https://matrix.to/#/#seal-space:matrix.org)
@@ -22,7 +22,7 @@ Seal
 แอพดาวน์โหลดวิดิโอสำหรับ Android
 </p>
 <p align="center">
-<a href="https://github.com/JunkFood02/Seal/blob/main/README.md">English</a>
+<a href="https://github.com/wshamroukh/LinkScoop/blob/main/README.md">English</a>
 &nbsp;&nbsp;| &nbsp;&nbsp;
 ภาษาไทย
 </p>
@@ -74,8 +74,8 @@ Seal
 
  สำหรับอุปกรณ์ส่วนใหญ่ ขอแนะนำให้ติดตั้ง APK เวอร์ชัน **arm64-v8a**
 
- - ดาวน์โหลดเวอร์ชันเสถียรล่าสุดจาก [GitHub releases](https://github.com/JunkFood02/Seal/releases/latest)
-   - ติดตั้งเวอร์ชัน [ก่อนเผยแพร่](https://github.com/JunkFood02/Seal/releases/) เพื่อช่วยเราทดสอบฟีเจอร์และการเปลี่ยนแปลงใหม่ๆ
+ - ดาวน์โหลดเวอร์ชันเสถียรล่าสุดจาก [GitHub releases](https://github.com/wshamroukh/LinkScoop/releases/latest)
+   - ติดตั้งเวอร์ชัน [ก่อนเผยแพร่](https://github.com/wshamroukh/LinkScoop/releases/) เพื่อช่วยเราทดสอบฟีเจอร์และการเปลี่ยนแปลงใหม่ๆ
 
  - เวอร์ชั้นเสถียรก็มีอยู่ใน F-Droid เช่นกัน
 
@@ -89,23 +89,23 @@ Seal
 
  ## 🤝 ร่วมสมทบทุน
 
- คุณสามารถสนับสนุน Seal ได้!
+ คุณสามารถสนับสนุน LinkScoop ได้!
 
- คุณสามารถช่วยแปล Seal ได้ที่ [Hosted Weblate](https://hosted.weblate.org/projects/seal/)
+ คุณสามารถช่วยแปล LinkScoop ได้ที่ [Hosted Weblate](https://hosted.weblate.org/projects/seal/)
 
  [![สถานะการแปล](https://hosted.weblate.org/widgets/seal/-/strings/multi-auto.svg)](https://hosted.weblate.org/engage/seal/)
 
  >**หมายเหตุ**
 
- หากต้องการส่งรายงานข้อบกพร่อง คำขอฟีเจอร์ คำถาม หรือแนวคิดอื่นๆ เพื่อปรับปรุง โปรดอ่านคำแนะนำและหลักเกณฑ์ที่ [CONTRIBUTING.md](https://github.com/JunkFood02/Seal/blob/main/CONTRIBUTING.md)  .
+ หากต้องการส่งรายงานข้อบกพร่อง คำขอฟีเจอร์ คำถาม หรือแนวคิดอื่นๆ เพื่อปรับปรุง โปรดอ่านคำแนะนำและหลักเกณฑ์ที่ [CONTRIBUTING.md](https://github.com/wshamroukh/LinkScoop/blob/main/CONTRIBUTING.md)  .
 
  ## ⭐️ประวัติ Star
 
- [![Star History Chart](https://api.star-history.com/svg?repos=JunkFood02/Seal&type=Timeline)](https://star-history.com/#JunkFood02/Seal&Timeline)
+ [![Star History Chart](https://api.star-history.com/svg?repos=wshamroukh/LinkScoop&type=Timeline)](https://star-history.com/#wshamroukh/LinkScoop&Timeline)
 
  ## 🧱 เครดิต
 
- Seal เป็น GUI อย่างง่ายของ [yt-dlp](https://github.com/yt-dlp/yt-dlp) โดยอ้างอิงจาก [youtubedl-android](https://github.com/yausername/youtubedl-android  )
+ LinkScoop เป็น GUI อย่างง่ายของ [yt-dlp](https://github.com/yt-dlp/yt-dlp) โดยอ้างอิงจาก [youtubedl-android](https://github.com/yausername/youtubedl-android  )
 
  การออกแบบ UI และโค้ดบางส่วนยืมมาจาก [Read You](https://github.com/Ashinch/ReadYou) และ [Music You](https://github.com/Kyant0/MusicYou)
 
@@ -117,7 +117,7 @@ Seal
 
  ## 📃ใบอนุญาติ
 
-[![GitHub](https://img.shields.io/github/license/JunkFood02/Seal?style=for-the-badge)](https://github.com/JunkFood02/Seal/blob/main/LICENSE)
+[![GitHub](https://img.shields.io/github/license/wshamroukh/LinkScoop?style=for-the-badge)](https://github.com/wshamroukh/LinkScoop/blob/main/LICENSE)
 
 <div align="right">
 <table><td>

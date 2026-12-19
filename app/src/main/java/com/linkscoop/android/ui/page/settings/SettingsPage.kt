@@ -1,0 +1,247 @@
+package com.linkscoop.android.ui.page.settings
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.os.PowerManager
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.EnergySavingsLeaf
+import androidx.compose.material.icons.rounded.Folder
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.SettingsApplications
+import androidx.compose.material.icons.rounded.SignalCellular4Bar
+import androidx.compose.material.icons.rounded.SignalWifi4Bar
+import androidx.compose.material.icons.rounded.Terminal
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.VolunteerActivism
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import com.linkscoop.android.App
+import com.linkscoop.android.R
+import com.linkscoop.android.ui.common.Route
+import com.linkscoop.android.ui.common.intState
+import com.linkscoop.android.ui.component.PreferencesHintCard
+import com.linkscoop.android.ui.component.SettingItem
+import com.linkscoop.android.util.PreferenceUtil.updateInt
+import com.linkscoop.android.util.SHOW_SPONSOR_MSG
+
+@SuppressLint("BatteryLife")
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsPage(isActive: Boolean, onNavigateTo: (String) -> Unit) {
+    val context = LocalContext.current
+    val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
+    var showBatteryHint by remember {
+        mutableStateOf(
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                !pm.isIgnoringBatteryOptimizations(context.packageName)
+            } else {
+                false
+            }
+        )
+    }
+    val intent =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+                data = Uri.parse("package:${context.packageName}")
+            }
+        } else {
+            Intent()
+        }
+    val isActivityAvailable: Boolean =
+        if (Build.VERSION.SDK_INT < 23) false
+        else if (Build.VERSION.SDK_INT < 33)
+            context.packageManager
+                .queryIntentActivities(intent, PackageManager.MATCH_ALL)
+                .isNotEmpty()
+        else
+            context.packageManager
+                .queryIntentActivities(
+                    intent,
+                    PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_SYSTEM_ONLY.toLong()),
+                )
+                .isNotEmpty()
+
+    val launcher =
+        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                showBatteryHint = !pm.isIgnoringBatteryOptimizations(context.packageName)
+            }
+        }
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+
+    val showSponsorMessage by SHOW_SPONSOR_MSG.intState
+
+    LaunchedEffect(isActive) { if (isActive) SHOW_SPONSOR_MSG.updateInt(showSponsorMessage + 1) }
+
+    val typography = MaterialTheme.typography
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection),
+        topBar = {
+            val overrideTypography =
+                remember(typography) { typography.copy(headlineMedium = typography.displaySmall) }
+
+            MaterialTheme(typography = overrideTypography) {
+                LargeTopAppBar(
+                    title = { Text(text = stringResource(id = R.string.settings)) },
+                    scrollBehavior = scrollBehavior,
+                    expandedHeight = TopAppBarDefaults.LargeAppBarExpandedHeight + 24.dp,
+                )
+            }
+        },
+    ) {
+        LazyColumn(modifier = Modifier, contentPadding = it) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                item {
+                    AnimatedVisibility(
+                        visible = showBatteryHint && isActivityAvailable,
+                        exit = shrinkVertically() + fadeOut(),
+                    ) {
+                        PreferencesHintCard(
+                            title = stringResource(R.string.battery_configuration),
+                            icon = Icons.Rounded.EnergySavingsLeaf,
+                            description = stringResource(R.string.battery_configuration_desc),
+                        ) {
+                            launcher.launch(intent)
+                            showBatteryHint =
+                                !pm.isIgnoringBatteryOptimizations(context.packageName)
+                        }
+                    }
+                }
+            }
+            if (!showBatteryHint && showSponsorMessage > 30)
+                item {
+                    PreferencesHintCard(
+                        title = stringResource(id = R.string.sponsor),
+                        icon = Icons.Rounded.VolunteerActivism,
+                        description = stringResource(id = R.string.sponsor_desc),
+                    ) {
+                        onNavigateTo(Route.DONATE)
+                    }
+                }
+            item {
+                SettingsGroup(title = stringResource(R.string.downloads_history)) {
+                    SettingItem(
+                        title = stringResource(id = R.string.general_settings),
+                        description = stringResource(id = R.string.general_settings_desc),
+                        icon = Icons.Rounded.SettingsApplications,
+                    ) {
+                        onNavigateTo(Route.GENERAL_DOWNLOAD_PREFERENCES)
+                    }
+                    SettingItem(
+                        title = stringResource(id = R.string.download_directory),
+                        description = stringResource(id = R.string.download_directory_desc),
+                        icon = Icons.Rounded.Folder,
+                    ) {
+                        onNavigateTo(Route.DOWNLOAD_DIRECTORY)
+                    }
+                    SettingItem(
+                        title = stringResource(id = R.string.format),
+                        description = stringResource(id = R.string.format_settings_desc),
+                        icon = Icons.Rounded.Tune,
+                    ) {
+                        onNavigateTo(Route.DOWNLOAD_FORMAT)
+                    }
+                    SettingItem(
+                        title = stringResource(id = R.string.network),
+                        description = stringResource(id = R.string.network_settings_desc),
+                        icon =
+                            if (App.connectivityManager.isActiveNetworkMetered)
+                                Icons.Rounded.SignalCellular4Bar
+                            else Icons.Rounded.SignalWifi4Bar,
+                    ) {
+                        onNavigateTo(Route.NETWORK_PREFERENCES)
+                    }
+                    SettingItem(
+                        title = stringResource(id = R.string.custom_command),
+                        description = stringResource(id = R.string.custom_command_desc),
+                        icon = Icons.Rounded.Terminal,
+                    ) {
+                        onNavigateTo(Route.TEMPLATE)
+                    }
+                }
+            }
+            item {
+                SettingsGroup(title = stringResource(R.string.app_name)) {
+                    SettingItem(
+                        title = stringResource(id = R.string.look_and_feel),
+                        description = stringResource(id = R.string.display_settings),
+                        icon = Icons.Rounded.Palette,
+                    ) {
+                        onNavigateTo(Route.APPEARANCE)
+                    }
+                    SettingItem(
+                        title = stringResource(R.string.trouble_shooting),
+                        description = stringResource(R.string.trouble_shooting_desc),
+                        icon = Icons.Rounded.BugReport,
+                    ) {
+                        onNavigateTo(Route.TROUBLESHOOTING)
+                    }
+                    SettingItem(
+                        title = stringResource(id = R.string.about),
+                        description = stringResource(id = R.string.about_page),
+                        icon = Icons.Rounded.Info,
+                    ) {
+                        onNavigateTo(Route.ABOUT)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            text = title,
+            modifier = Modifier.padding(start = 4.dp),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        Surface(
+            shape = MaterialTheme.shapes.extraLarge,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ) {
+            Column(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), content = content)
+        }
+    }
+}

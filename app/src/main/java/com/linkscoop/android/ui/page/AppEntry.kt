@@ -247,7 +247,6 @@ private fun NavGraphBuilder.settingsGraph(
             onNavigateBack = onNavigateBack,
             onNavigateToCreditsPage = { onNavigateTo(Route.CREDITS) },
             onNavigateToUpdatePage = { onNavigateTo(Route.AUTO_UPDATE) },
-            onNavigateToDonatePage = { onNavigateTo(Route.DONATE) },
         )
     }
     animatedComposable(Route.DONATE) { SponsorsPage(onNavigateBack) }
