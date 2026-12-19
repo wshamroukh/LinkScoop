@@ -49,7 +49,6 @@
     <string name="about_page">Хувилбар, санал хүсэлт, автомат шинэчлэлт</string>
     <string name="back">Буцах</string>
     <string name="version">Хувилбар</string>
-    <string name="release_desc">Өөрчлөлтийн бүртгэл болон шинэ хувилбаруудыг хайж олоорой</string>
     <string name="release">Хамгийн сүүлийн хувилбар</string>
     <string name="readme_desc">GitHub репозитор болон README-г шалгана уу</string>
     <string name="video">Видео</string>
@@ -235,8 +234,6 @@
 \nYt-dlp-г илүү сайн ашиглахын тулд LinkScoop нь танд захиалгат командын загваруудыг шууд үүсгэх, хадгалах, гүйцэтгэх боломжийг олгодог. яг терминал дээрх шиг.
 \n
 \nЗахиалгат тушаалуудыг ашиглах үед ихэнх GUI сонголтууд болон функцууд идэвхгүй болно.</string>
-    <string name="telegram_channel">Telegram суваг</string>
-    <string name="matrix_space">Матрицын орон зай</string>
     <string name="sdcard_directory">SD картны хавтас</string>
     <string name="auto_subtitle">Автомат тайлбар</string>
     <string name="auto_subtitle_desc">Автоматаар үүсгэсэн тайлбарыг татаж авах</string>
@@ -301,8 +298,6 @@
     <string name="enable_experimental_feature">Туршилтын онцлогийг идэвхжүүлэх үү?</string>
     <string name="clip_video_dialog_msg">Энэ функцийг ашигласан татан авалтыг FFmpeg-д шилжүүлж, видеоны сонгосон хэсгүүдийг татаж авах болно, энэ функц нь туршилтын хэвээр байгаа бөгөөд огтлолт нь бүрэн нарийвчлалтай биш, бүх формат энэ функцийг дэмждэггүй бөгөөд та татаж авах хурд нь удааширч магадгүй юм.</string>
     <string name="clip_video_desc">Формат сонгох хуудсанд видео клип хийх</string>
-    <string name="auto_update_disabled_msg">%1$s-д автоматаар шинэчлэх боломжгүй. Хэрэв таны төхөөрөмж дээр %1$s суулгаагүй эсвэл LinkScoop-д удахгүй гарах шинэ боломжуудыг үзэхийг хүсвэл %2$s-г анхаарч үзээрэй.</string>
-    <string name="switch_to_github_builds">GitHub бүтэц рүү шилжих</string>
     <string name="okay">За</string>
     <string name="got_it">Ойлголоо</string>
     <string name="feature_unavailable">Онцлог боломжгүй</string>

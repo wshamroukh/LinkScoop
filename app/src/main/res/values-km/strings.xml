@@ -43,7 +43,6 @@
     <string name="about_page">កំណែ, មតិកែលម្អ, ស្វ័យអាប់ដេត</string>
     <string name="back">ត្រឡប់</string>
     <string name="version">កំណែ</string>
-    <string name="release_desc">ឆែកកំណត់ហេតុផ្លាស់និងកំណែថ្មី</string>
     <string name="release">ការចេញផ្សាយចុងក្រោយ</string>
     <string name="readme_desc">ឆែកឃ្លាំងផ្ទុកនៃ GitHub និងអានខ្ញុំ</string>
     <string name="custom_command">ឃ្លាបញ្ជាផ្ទាល់ខ្លួន</string>

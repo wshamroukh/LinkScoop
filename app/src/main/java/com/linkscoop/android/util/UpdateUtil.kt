@@ -31,7 +31,6 @@ import okhttp3.ResponseBody
 
 private const val LINKSCOOP_REPOSITORY = "wshamroukh/LinkScoop"
 const val LINKSCOOP_GITHUB_URL = "https://github.com/$LINKSCOOP_REPOSITORY"
-const val LINKSCOOP_RELEASES_URL = "$LINKSCOOP_GITHUB_URL/releases"
 const val LINKSCOOP_ISSUES_URL = "$LINKSCOOP_GITHUB_URL/issues"
 
 object UpdateUtil {

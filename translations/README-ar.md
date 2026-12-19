@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="" src="fastlane/metadata/android/en-US/images/icon.png"  width=160 height=160  align="center">
+<img src="../fastlane/metadata/android/en-US/images/icon.png" alt="LinkScoop app icon" width="160" height="160">
 
 # LinkScoop
 
@@ -10,15 +10,9 @@
 &nbsp;&nbsp;| &nbsp;&nbsp;
 العربية
 
-[![F-Droid](https://img.shields.io/f-droid/v/com.junkfood.seal?color=b4eb12&label=F-Droid&logo=fdroid&logoColor=1f78d2)](https://f-droid.org/en/packages/com.junkfood.seal)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/wshamroukh/LinkScoop?color=black&label=Stable&logo=github)](https://github.com/wshamroukh/LinkScoop/releases/latest/)
-[![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/wshamroukh/LinkScoop?include_prereleases&label=Preview&logo=Github)](https://github.com/wshamroukh/LinkScoop/releases/)
 [![Keep a Changelog](https://img.shields.io/badge/Changelog-lightgray?style=flat&color=gray&logo=keep-a-changelog)](https://github.com/wshamroukh/LinkScoop/blob/main/CHANGELOG.md)
-[![GitHub all releases](https://img.shields.io/github/downloads/wshamroukh/LinkScoop/total?label=Downloads&logo=github)](https://github.com/wshamroukh/LinkScoop/releases/)
 [![GitHub Repo stars](https://img.shields.io/github/stars/wshamroukh/LinkScoop?color=informational&label=Stars)](https://github.com/wshamroukh/LinkScoop/stargazers)
 [![Supported Sites](https://img.shields.io/badge/Supported-Sites-9cf.svg?style=flat)](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
-[![Telegram Channel](https://img.shields.io/badge/Telegram-Seal-blue?style=flat&logo=telegram)](https://t.me/seal_app)
-[![Matrix Space](https://img.shields.io/badge/Matrix-Seal-Black?style=flat&color=black&logo=matrix)](https://matrix.to/#/#seal-space:matrix.org)
 
 </a>
 
@@ -57,20 +51,6 @@
 
 </div>
 		
-## ⬇️ تحميل
-
-بالنسبة لمعظم الأجهزة ، يوصى بتثبيت إصدار **arm64-va** من التطبيق
-
-   قم بتنزيل أحدث <a href="https://github.com/wshamroukh/LinkScoop/releases/latest">إصدار مستقر</a> من إصدارات GitHub
-    
-قم بتثبيت <a href="https://github.com/wshamroukh/LinkScoop/releases/">الإصدارات المسبقة</a> لمساعدتنا في اختبار الميزات والتغييرات الجديدة
-  الإصدارات المستقرة متاحة أيضًا على F-Droid
-
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on-ar.png"
-    alt="Get it on F-Droid"
-    height="70">](https://f-droid.org/packages/com.junkfood.seal/)
-
-
 ## 🤝 المساهمة
 
 المساهمات مرحب بها !
@@ -82,6 +62,7 @@
 <a href="https://hosted.weblate.org/engage/seal/ar/">
 <img src="https://hosted.weblate.org/widgets/seal/ar/strings/multi-auto.svg" alt="حالة الترجمة" />
 </a>
+</p>
 
 
 لإرسال تقارير الأخطاء أو طلب ميزات جديدة أو الأسئلة أو أي أفكار أخرى للتحسين ، يرجى قراءة ملف [CONTRIBUTING.md](https://github.com/wshamroukh/LinkScoop/blob/main/CONTRIBUTING.md) للحصول على الإرشادات أولاً.

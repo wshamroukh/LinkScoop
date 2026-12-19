@@ -39,7 +39,6 @@
     <string name="about_page">Версія, зворотний зв\'язок та оновлення</string>
     <string name="back">Назад</string>
     <string name="version">Версiя</string>
-    <string name="release_desc">Перегляньте історію змін та нові версії</string>
     <string name="release">Остання версія</string>
     <string name="readme_desc">Перевірте репозиторій на GitHub та README</string>
     <string name="video">Вiдео</string>
@@ -216,13 +215,11 @@
     <string name="unavailable">Недоступно</string>
     <string name="format_settings_desc">Формат файлу, якість відео та субтитри</string>
     <string name="disable_preview">Вимкнути попередній перегляд</string>
-    <string name="telegram_channel">Telegram канал</string>
     <string name="how_does_it_work">Як це працює\?</string>
     <string name="use_cookies">Використовувати cookies</string>
     <string name="remove_cookie_profile_desc">Видалити цей запис для \"%1$s\"? Зверніть увагу, що файли cookies, збережені для цього сайту, не будуть видалені.</string>
     <string name="custom_command_enabled_hint">Деякі параметри недоступні при використанні користувацької команди</string>
     <string name="cookies_usage_msg">Завантаження з деяких сайтів вимагає інформації про автентифікацію облікового запису. Натисніть «Згенерувати нові cookies», введіть URL-адресу вебсайту, а потім увійдіть за допомогою свого облікового запису на сторінці браузера, застосунок згенерує його для вас.</string>
-    <string name="matrix_space">Кімната Matrix</string>
     <string name="cookies">Cookies</string>
     <string name="abs_hint">Більшість платформ надають аудіо та відео окремо, але ви можете об\'єднати формати \"лише відео\" та \"лише аудіо\" у єдине відео.</string>
     <string name="video_creator_sample_text">Приклад автора відео</string>
@@ -288,8 +285,6 @@
     <string name="audio_format">Аудіо формат</string>
     <string name="enable_experimental_feature">Увімкнути експериментальну функцію\?</string>
     <string name="clip_video_dialog_msg">Завантаження за допомогою цієї функції буде делеговано FFmpeg для завантаження вибраних фрагментів відео, ця функція все ще експериментальна і розрізання не буде повністю точним, не всі формати підтримують цю функцію, і ви можете відчути повільну швидкість завантаження.</string>
-    <string name="auto_update_disabled_msg">Автоматичне оновлення недоступне для %1$s збірок. Якщо на вашому пристрої не встановлено %1$s або ви хочете переглянути майбутні нові функції в LinkScoop, розгляньте %2$s.</string>
-    <string name="switch_to_github_builds">перехід на збірки GitHub</string>
     <string name="okay">Ок</string>
     <string name="got_it">Зрозумів</string>
     <string name="feature_unavailable">Функція недоступна</string>

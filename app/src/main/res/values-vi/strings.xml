@@ -39,7 +39,6 @@
     <string name="about_page">Phiên bản, phản hồi, cập nhật tự động</string>
     <string name="back">Quay lại</string>
     <string name="version">Phiên bản</string>
-    <string name="release_desc">Các thay đổi và phiên bản mới</string>
     <string name="release">Phiên bản mới nhất</string>
     <string name="video">Video</string>
     <string name="checked">Đã kiểm tra</string>
@@ -220,7 +219,6 @@
     <string name="update_channel">Kênh cập nhật</string>
     <string name="enable_auto_update">Bật tự động cập nhật</string>
     <string name="auto_update">Tự động cập nhật</string>
-    <string name="matrix_space">Khu vực Matrix</string>
     <string name="video_title_sample_text">Văn bản mẫu tiêu đề video</string>
     <string name="abs_hint">Đa số các nền tảng phát trực tuyến video đều phân phối âm thanh và video riêng biệt, bạn có thể chọn và hợp nhất định dạng chỉ có âm thanh với định dạng chỉ có video thành một video duy nhất.</string>
     <string name="sponsor_msg">LinkScoop sẽ luôn miễn phí và là mã nguồn mở cho tất cả mọi người. Nếu bạn thích nó, vui lòng xem xét tài trợ cho tôi trên GitHub!</string>
@@ -254,8 +252,6 @@
     <string name="temporary_directory_desc">Lưu trữ các tập tin tạm thời trong thư mục nội bộ</string>
     <string name="sponsor">Tài trợ</string>
     <string name="sponsor_desc">Hỗ trợ ứng dụng này bằng cách tài trợ trên GitHub</string>
-    <string name="switch_to_github_builds">chuyển sang các bản dựng GitHub</string>
-    <string name="auto_update_disabled_msg">Tự động cập nhật không khả dụng cho các bản dựng %1$s. Nếu bạn chưa cài đặt %1$s trên thiết bị của mình hoặc muốn xem trước các tính năng mới sắp tới trong LinkScoop, vui lòng xem xét %2$s.</string>
     <string name="okay">Đồng ý</string>
     <string name="feature_unavailable">Tính năng không khả dụng</string>
     <string name="msg_from_developer">Tin nhắn từ nhà phát triển</string>
@@ -270,7 +266,6 @@
     <string name="format_selection">Lựa chọn định dạng</string>
     <string name="generate_new_cookies">Tạo cookie mới</string>
     <string name="how_does_it_work">Nó hoạt động như thế nào\?</string>
-    <string name="telegram_channel">Kênh Telegram</string>
     <string name="running_tasks">Nhiệm vụ đang chạy</string>
     <string name="show_logs">Hiển thị nhật ký</string>
     <string name="logs">Nhật ký</string>

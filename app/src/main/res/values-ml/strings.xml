@@ -38,7 +38,6 @@
     <string name="open_url">ലിങ്ക് തുറക്കുക</string>
     <string name="about">ഇതേക്കുറിച്ച്</string>
     <string name="remove">നീക്കം ചെയ്യുക</string>
-    <string name="release_desc">ചേഞ്ച് ലോഗുകളും പുതിയ പതിപ്പുകളും തിരയുക</string>
     <string name="readme_desc">ഗിറ്റ്ഹബ് റെപ്പോസിറ്ററിയും README-യും പരിശോധിക്കുക</string>
     <string name="release">ഏറ്റവും പുതിയ റിലീസ്</string>
     <string name="url_empty">ലിങ്ക് ശൂന്യമാക്കാൻ കഴിയില്ല</string>
@@ -223,8 +222,6 @@
     <string name="abs_hint">മിക്ക വീഡിയോ സ്ട്രീമിംഗ് പ്ലാറ്റ്‌ഫോമുകളും ഓഡിയോയും വീഡിയോയും വെവ്വേറെ ഡെലിവർ ചെയ്യുന്നു, നിങ്ങൾക്ക് ഒരു ഓഡിയോ മാത്രമുള്ള ഫോർമാറ്റ് തിരഞ്ഞെടുത്ത് ഒരു വീഡിയോ മാത്രമുള്ള ഫോർമാറ്റിൽ ഒരു വീഡിയോയിലേക്ക് ലയിപ്പിക്കാം.</string>
     <string name="custom_command_enabled_hint">കസ്റ്റം കമാൻഡ് ഉപയോഗിക്കുമ്പോൾ ചില ഓപ്ഷനുകൾ ലഭ്യമല്ല</string>
     <string name="cookies_usage_msg">ചില സൈറ്റുകളിൽ നിന്ന് ഡൗൺലോഡ് ചെയ്യുന്നതിന് അക്കൗണ്ട് പ്രാമാണീകരണ വിവരങ്ങൾ ആവശ്യമാണ്. \"പുതിയ കുക്കികൾ സൃഷ്ടിക്കുക\" എന്നതിൽ ക്ലിക്ക് ചെയ്യുക, വെബ്‌സൈറ്റിന്റെ URL നൽകുക, തുടർന്ന് ബ്രൗസർ പേജിൽ നിങ്ങളുടെ അക്കൗണ്ട് ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക, ആപ്പ് നിങ്ങൾക്കായി അത് ജനറേറ്റ് ചെയ്യും.</string>
-    <string name="telegram_channel">ടെലിഗ്രാം ചാനൽ</string>
-    <string name="matrix_space">മാട്രിക്സ് സ്പേസ്</string>
     <string name="download_subtitles">സബ്ടൈറ്റിലുകൾ ഡൗൺലോഡ് ചെയ്യുക</string>
     <string name="video_title_sample_text">വീഡിയോ ശീർഷകം മാതൃകാ വാചകം</string>
     <string name="video_creator_sample_text">വീഡിയോ ക്രിയേറ്റർ മാതൃകാ വാചകം</string>
@@ -287,7 +284,6 @@
 \nഈ പതിപ്പുകളിൽ ചില അസ്ഥിരതകൾ ഉണ്ടാകും, അതിനാൽ ഭാവിയിൽ ആപ്പ് മെച്ചപ്പെടുത്താൻ ഞങ്ങളെ സഹായിക്കുന്നതിന് എന്തെങ്കിലും പ്രശ്‌നങ്ങൾ നേരിടുകയാണെങ്കിൽ ഞങ്ങൾക്ക് ഫീഡ്‌ബാക്ക് നൽകാൻ മടിക്കരുത്.</string>
     <string name="sponsor">സ്പോൺസർ</string>
     <string name="sponsor_desc">GitHub-ൽ സ്പോൺസർ ചെയ്തുകൊണ്ട് ഈ ആപ്പിനെ പിന്തുണയ്ക്കുക</string>
-    <string name="auto_update_disabled_msg">%1$s ബിൽഡുകൾക്ക് സ്വയമേവയുള്ള അപ്ഡേറ്റ് ലഭ്യമല്ല. നിങ്ങളുടെ ഉപകരണത്തിൽ %1$s ഇൻസ്റ്റാൾ ചെയ്തിട്ടില്ലെങ്കിലോ സീലിൽ വരാനിരിക്കുന്ന പുതിയ ഫീച്ചറുകൾ പ്രിവ്യൂ ചെയ്യാൻ ആഗ്രഹിക്കുന്നുവെങ്കിലോ, ദയവായി %2$s പരിഗണിക്കുക.</string>
     <string name="feature_unavailable">ഫീച്ചർ ലഭ്യമല്ല</string>
     <string name="no_custom_command_tasks">ഇഷ്‌ടാനുസൃത കമാൻഡ് ടാസ്‌ക്കുകളൊന്നുമില്ല</string>
     <string name="convert_subtitle">സബ്ടൈറ്റിലുകൾ പരിവർത്തനം ചെയ്യുക</string>
@@ -375,7 +371,6 @@
     <string name="clip_start">ആരംഭിക്കുക</string>
     <string name="clip_end">അവസാനിക്കുന്നു</string>
     <string name="clip_video_desc">ഫോർമാറ്റ് തിരഞ്ഞെടുക്കൽ പേജിൽ വീഡിയോ ക്ലിപ്പുകൾ ഉണ്ടാക്കുക</string>
-    <string name="switch_to_github_builds">GitHub ബിൽഡുകളിലേക്ക് മാറുന്നു</string>
     <string name="okay">ശരി</string>
     <string name="msg_from_developer">ഡെവലപ്പറിൽ നിന്നുള്ള സന്ദേശം</string>
     <string name="sponsor_msg2">വളരെ നന്ദി!</string>

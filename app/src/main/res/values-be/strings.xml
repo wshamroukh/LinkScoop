@@ -42,7 +42,6 @@
     <string name="edit">Рэдагаваць</string>
     <string name="custom_command_template">Шаблон каманды</string>
     <string name="version">Версія</string>
-    <string name="release_desc">Азнаёмцеся са спісам змен і новых версій</string>
     <string name="release">Апошні рэліз</string>
     <string name="readme_desc">Праверце рэпазітар GitHub і README</string>
     <string name="video">Відэа</string>
@@ -214,8 +213,6 @@
     <string name="disable_preview_desc">Не адлюстроўваюцца мініяцюры падчас загрузкі</string>
     <string name="private_directory_desc">Захоўвайце загрузкі ў схаваным каталогу</string>
     <string name="privacy">Прыватнасць</string>
-    <string name="telegram_channel">Telegram канал</string>
-    <string name="matrix_space">Матрычная прастора</string>
     <string name="network_settings_desc">Абмежаванне хуткасці, загрузнік, файлы cookie</string>
     <string name="use_custom_command">Выкарыстоўвайце карыстальніцкую каманду</string>
     <string name="crop_artwork">Абрэзаць мастацкі твор</string>
@@ -260,8 +257,6 @@
     <string name="update_channel">Абнавіць канал</string>
     <string name="auto_update">Аўтаматычнае абнаўленне</string>
     <string name="logs">Журнал</string>
-    <string name="auto_update_disabled_msg">Аўтаматычнае абнаўленне недаступна для зборак %1$s. Калі ў вас на прыладзе не ўсталявана %1$s, або вы хочаце папярэдне прагледзець будучыя новыя функцыі ў LinkScoop, звярніце ўвагу на %2$s.</string>
-    <string name="switch_to_github_builds">пераход на зборкі GitHub</string>
     <string name="okay">ОК</string>
     <string name="got_it">Зразумела</string>
     <string name="feature_unavailable">Функцыя недаступная</string>

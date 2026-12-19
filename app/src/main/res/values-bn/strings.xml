@@ -35,7 +35,6 @@
     <string name="yt_dlp_update_fail">yt-dlp\ এর লেটেস্ট ভার্সন ইন্সটল করা যাচ্ছে না। অনুগ্রহ করে ইন্টারনেট কানেকশন চেক করুন।</string>
     <string name="delete_info_msg">\"%1$s\" ডাউনলোড হিস্ট্রি থেকে মুছে ফেলবেন\?</string>
     <string name="print_details">বিস্তারিত ইনফো</string>
-    <string name="release_desc">নতুন ভার্সন এবং চেঞ্জলগ দেখুন</string>
     <string name="custom_command">কাস্টম কমান্ড</string>
     <string name="checked">চেক করা হয়েছে</string>
     <string name="settings_before_download_text">এই ডাউনলোডটির জন্য কনফিগার করুন</string>
@@ -167,7 +166,6 @@
     <string name="clear_all_cookies">সব কুকিজ ক্লিয়ার করুন</string>
     <string name="enable_experimental_feature">এক্সপেরিমেন্টাল ফিচার চালু করবেন?</string>
     <string name="no_downloaded_media">কোনো মিডিয়া ডাউনলোড করা নেই</string>
-    <string name="auto_update_disabled_msg">%1$s বিল্ডগুলির জন্য অটো আপডেট প্রযোজ্য নয়৷ যদি আপনার ডিভাইসে %1$s ইনস্টলড না থাকে, বা LinkScoop-এর নতুন ফিচার দেখতে চান, অনুগ্রহ করে %2$s বিবেচনা করুন</string>
     <string name="convert_subtitle">সাবটাইটেল কনভার্ট করুন</string>
     <string name="no_custom_command_tasks">কোন কাস্টম কমান্ড নেই</string>
     <string name="unknown_error_title">উফ! কনো ভুল হয়েছে</string>
@@ -218,7 +216,6 @@
     <string name="aria2_desc">এক্সটারনাল ডাউনলোডার হিসাবে aria2c ব্যবহার করুন</string>
     <string name="download_disabled_with_cellular">সেলুলার নেটওয়ার্কের দিয়ে ডাউনলোড আপনার সেটিংস অনুযায়ী বন্ধ করা</string>
     <string name="format_selection">ফরম্যাট সিলেক্ট</string>
-    <string name="telegram_channel">টেলিগ্রাম চ্যানেল</string>
     <string name="battery_settings_desc">ব্যাকগ্রাউন্ডে ডাউনলোড করার জন্য অনুগ্রহ করে সিস্টেম সেটিংসে এই অ্যাপের ব্যাটারি ব্যবহারকে \"Unrestricted\" এ সেট করুন।</string>
     <string name="download_notification">ডাউনলোড নোটিফিকেশন</string>
     <string name="status_canceled">বাতিল হয়েছে</string>
@@ -302,7 +299,6 @@
     <string name="app_update_failed">লেটেস্ট ভার্সন আপডেট করতে ব্যর্থ</string>
     <string name="lowest_quality">লোএস্ট কোয়ালিটি</string>
     <string name="private_directory">প্রাইভেট ডিরেক্টরি</string>
-    <string name="matrix_space">ম্যাট্রিক্স স্পেস</string>
     <string name="title_activity_share">কুইক ডাউনলোড</string>
     <string name="video_title_sample_text">ভিডিও টাইটেলের নমুনা</string>
     <string name="subtitle">সাবটাইটেল</string>
@@ -317,7 +313,6 @@
     <string name="rename">রিনেম করুন</string>
     <string name="audio_format">অডিও ফরম্যাট</string>
     <string name="clip_video_desc">ফরম্যাট সিলেক্ট পেজে ভিডিও ক্লিপ তৈরি করুন</string>
-    <string name="switch_to_github_builds">GitHub বিল্ডে স্যুইচ করা হচ্ছে</string>
     <string name="feature_unavailable">ফিচার আনএভেলেবেল</string>
     <string name="sponsor_msg2">আপনাকে অনেক ধন্যবাদ!</string>
     <string name="quality">কোয়ালিটি</string>

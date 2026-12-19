@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="" src="fastlane/metadata/android/en-US/images/icon.png"  width=160 height=160  align="center">
+<img src="../fastlane/metadata/android/en-US/images/icon.png" alt="LinkScoop app icon" width="160" height="160">
 
 # LinkScoop
 
@@ -17,15 +17,9 @@
 </p>
 
 
-[![F-Droid](https://img.shields.io/f-droid/v/com.junkfood.seal?color=b4eb12&label=F-Droid&logo=fdroid&logoColor=1f78d2)](https://f-droid.org/en/packages/com.junkfood.seal)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/wshamroukh/LinkScoop?color=black&label=Stable&logo=github)](https://github.com/wshamroukh/LinkScoop/releases/latest/)
-[![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/wshamroukh/LinkScoop?include_prereleases&label=Preview&logo=Github)](https://github.com/wshamroukh/LinkScoop/releases/)
 [![Keep a Changelog](https://img.shields.io/badge/Changelog-lightgray?style=flat&color=gray&logo=keep-a-changelog)](https://github.com/wshamroukh/LinkScoop/blob/main/CHANGELOG.md)
-[![GitHub all releases](https://img.shields.io/github/downloads/wshamroukh/LinkScoop/total?label=Downloads&logo=github)](https://github.com/wshamroukh/LinkScoop/releases/)
 [![GitHub Repo stars](https://img.shields.io/github/stars/wshamroukh/LinkScoop?color=informational&label=Stars)](https://github.com/wshamroukh/LinkScoop/stargazers)
 [![Supported Sites](https://img.shields.io/badge/Supported-Sites-9cf.svg?style=flat)](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
-[![Telegram Channel](https://img.shields.io/badge/Telegram-Seal-blue?style=flat&logo=telegram)](https://t.me/seal_app)
-[![Matrix Space](https://img.shields.io/badge/Matrix-Seal-Black?style=flat&color=black&logo=matrix)](https://matrix.to/#/#seal-space:matrix.org)
 
 
 
@@ -72,16 +66,6 @@
 
 
 
-## ⬇️ Завантажити
-
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="Завантажте з F-Droid"
-     height="70">](https://f-droid.org/packages/com.junkfood.seal/)
-
-Або завантажте останні APK на сторінці [з релізами.](https://github.com/wshamroukh/LinkScoop/releases/)
-
-
-
 ## 🤝 Допомога
 
 Співпраця вітається!
@@ -89,6 +73,8 @@
 Допоможіть перекласти LinkScoop на [Hosted Weblate](https://hosted.weblate.org/projects/seal/).
 
 [![Translate status](https://hosted.weblate.org/widgets/seal/-/multi-auto.svg)](https://hosted.weblate.org/engage/seal/)
+
+
 
 >**Нотатка**  
 > Щоб надіслати звіти про помилки, запити на додавання нових функцій, запитання чи будь-які інші ідеї щодо покращення, спершу прочитайте [CONTRIBUTING.md](https://github.com/wshamroukh/LinkScoop/blob/main/CONTRIBUTING.md) за інструкціями та вказівками.

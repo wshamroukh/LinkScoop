@@ -88,7 +88,6 @@
     <string name="credits">Kredit</string>
     <string name="custom_command_desc">Jalankan perintah yt-dlp menggunakan templat khusus</string>
     <string name="display">Tampilan</string>
-    <string name="release_desc">Lihat log perubahan dan versi baru</string>
     <string name="edit">Sunting</string>
     <string name="settings_before_download">Atur sebelum unduh</string>
     <string name="format">Format</string>
@@ -221,8 +220,6 @@
     <string name="how_does_it_work">Bagaimana cara kerjanya\?</string>
     <string name="remove_cookie_profile_desc">Singkirkan entri untuk \"%1$s\"? Perhatikan bahwa kuki yang disimpan untuk situs ini tidak akan dihapus.</string>
     <string name="cookies_usage_msg">Mengunduh dari beberapa situs memerlukan informasi autentikasi akun. Klik \"Hasilkan kuki baru\", masukkan URL situs web dan kemudian masuk dengan akun Anda di halaman browser, aplikasi akan membuatnya untuk Anda.</string>
-    <string name="telegram_channel">Saluran Telegram</string>
-    <string name="matrix_space">Space Matrix</string>
     <string name="cookies">Kuki</string>
     <string name="abs_hint">Sebagian besar platform streaming video mengirimkan audio dan video secara terpisah, Anda dapat memilih dan menggabungkan format audio saja dengan format video saja menjadi satu video.</string>
     <string name="auto_subtitle_desc">Unduh keterangan yang dibuat secara otomatis</string>
@@ -290,8 +287,6 @@
     <string name="clip_video_dialog_msg">Pengunduhan menggunakan fitur ini akan didelegasikan ke FFmpeg untuk mengunduh bagian video yang dipilih, fitur ini masih tahap percobaan dan pemotongan tidak akan sepenuhnya akurat, tidak semua format mendukung fitur ini dan Anda mungkin mengalami kecepatan pengunduhan yang lebih lambat.</string>
     <string name="got_it">Mengerti</string>
     <string name="feature_unavailable">Fitur tidak tersedia</string>
-    <string name="auto_update_disabled_msg">Pembaruan otomatis tidak tersedia untuk versi %1$s. Jika Anda belum memasang %1$s di perangkat Anda, atau ingin melihat pratinjau fitur-fitur baru yang akan datang di LinkScoop, silahkan pertimbangkan %2$s.</string>
-    <string name="switch_to_github_builds">beralih ke versi GitHub</string>
     <string name="okay">Oke</string>
     <string name="no_custom_command_tasks">Tidak ada tugas perintah khusus</string>
     <string name="msg_from_developer">Pesan dari pengembang</string>

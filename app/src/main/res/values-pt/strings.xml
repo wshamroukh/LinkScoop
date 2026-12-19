@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="release_desc">Procurar registos de alterações e novas versões</string>
     <string name="release">Versão mais recente</string>
     <string name="readme_desc">Verifique o repositório GitHub e o README</string>
     <string name="video">Vídeo</string>
@@ -234,10 +233,8 @@
     <string name="remove_cookie_profile_desc">Remover esta entrada para \"%1$s\"? Observe que os cookies armazenados neste site não serão apagados.</string>
     <string name="custom_command_enabled_hint">Algumas opções não estão disponíveis quando se utiliza o comando personalizado</string>
     <string name="how_does_it_work">Como funciona\?</string>
-    <string name="telegram_channel">Canal do Telegram</string>
     <string name="update">Atualização</string>
     <string name="cookies_usage_msg">A descarga de alguns sites requer informações de autenticação da conta. Clique em \"Gerar novos cookies\", introduza o URL do sítio Web e, em seguida, inicie sessão com a sua conta na página do browser; a aplicação irá gerá-los para si.</string>
-    <string name="matrix_space">Espaço no Matrix</string>
     <string name="aria2_desc">Utilizar aria2c como descarregador externo</string>
     <string name="sdcard_directory">Pasta do cartão SD</string>
     <string name="title_activity_share">Descarga rápida</string>
@@ -292,11 +289,9 @@
     <string name="feature_unavailable">Funcionalidade não disponível</string>
     <string name="rename">Renomear</string>
     <string name="minute">minuto</string>
-    <string name="auto_update_disabled_msg">A atualização automática não está disponível para %1$s compilações. Se não tiver %1$s instalado no seu dispositivo, ou se pretender pré-visualizar as novas funcionalidades do LinkScoop, considere %2$s.</string>
     <string name="second">segundo</string>
     <string name="got_it">Entendi</string>
     <string name="clear_all_cookies">Limpar todos os cookies</string>
-    <string name="switch_to_github_builds">mudar para compilações do GitHub</string>
     <string name="clear_all_cookies_desc">Eliminar definitivamente todos os cookies armazenados na aplicação\?</string>
     <string name="temporary_directory_desc">Armazenar ficheiros temporários no diretório interno</string>
     <string name="split_video">Dividir o vídeo</string>

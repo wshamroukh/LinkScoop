@@ -20,7 +20,6 @@
     <string name="about_page">Versione, commenti, aggiornamento automatico</string>
     <string name="back">Indietro</string>
     <string name="version">Versione</string>
-    <string name="release_desc">Scopri i changelog e le nuove versioni</string>
     <string name="release">Ultima versione</string>
     <string name="readme_desc">Controlla la repository GitHub e il README</string>
     <string name="video">Video</string>
@@ -216,13 +215,11 @@
     <string name="suggested">Suggerito</string>
     <string name="format_selection">Selezione del formato</string>
     <string name="generate_new_cookies">Genera nuovi cookie</string>
-    <string name="matrix_space">Spazio Matrix</string>
     <string name="cookies">Cookie</string>
     <string name="use_cookies">Usa i cookie</string>
     <string name="remove_cookie_profile_desc">Rimuovere i cookie per «%1$s»? Nota che i cookie salvati per questo sito non saranno rimossi.</string>
     <string name="custom_command_enabled_hint">Alcune opzioni non sono disponibili quando si utilizza un comando personalizzato</string>
     <string name="how_does_it_work">Come funziona\?</string>
-    <string name="telegram_channel">Canale Telegram</string>
     <string name="cookies_usage_msg">La scaricamento da alcuni siti richiede le informazioni di autenticazione dell\'account. Clicca su „Genera nuovi cookie“, inserisci l\'URL del sito web e poi accedi con il tuo account nella pagina del browser: l\'applicazione lo genererà per te.</string>
     <string name="abs_hint">La maggior parte delle piattaforme di streaming video fornisce audio e video separatamente; è possibile selezionare e unire un formato solo audio con un formato solo video in un unico video.</string>
     <string name="add">Aggiungi</string>
@@ -290,11 +287,9 @@
     <string name="temporary_directory_desc">Salva file temporanei nella directory interna</string>
     <string name="msg_from_developer">Messaggio dello sviluppatore</string>
     <string name="sponsor_msg2">Grazie mille!</string>
-    <string name="auto_update_disabled_msg">L\'aggiornamento automatico non è disponibile per le build %1$s. Se non hai installato %1$s sul dispositivo, o se vorresti provare in anteprima le nuove funzionalità di LinkScoop, considera %2$s.</string>
     <string name="okay">Va bene</string>
     <string name="got_it">Ho capito</string>
     <string name="feature_unavailable">Funzione non disponibile</string>
-    <string name="switch_to_github_builds">passando alle build di GitHub</string>
     <string name="no_custom_command_tasks">Nessuna attività di comando personalizzata</string>
     <string name="convert_subtitle_desc">Convertisci i sottotitoli in un altro formato</string>
     <string name="split_video">Dividi il video</string>

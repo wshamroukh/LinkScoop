@@ -63,7 +63,6 @@
     <string name="task_running">Uma tarefa de download existente já está em execução</string>
     <string name="dismiss">Cancelar</string>
     <string name="video_format">Formato de vídeo</string>
-    <string name="release_desc">Procurar registros de alterações e novas versões</string>
     <string name="edit_template_desc">O caminho de saída e a URL serão adicionados pelo aplicativo.</string>
     <string name="convert_audio_format_desc">A recodificação de arquivos de áudio causará perda na qualidade do áudio e aumento no tamanho do arquivo.</string>
     <string name="video_quality">Qualidade do vídeo</string>
@@ -238,7 +237,6 @@
     <string name="auto_update">Atualização automática</string>
     <string name="enable_auto_update">Ativar atualização automática</string>
     <string name="logs">Log</string>
-    <string name="matrix_space">Espaço no Matrix</string>
     <string name="abs_hint">A maioria das plataformas de streaming de vídeo oferece áudio e vídeo separadamente, você pode selecionar e mesclar um formato somente de áudio com um formato somente de vídeo em um único vídeo.</string>
     <string name="discard">Descartar</string>
     <string name="apply">Aplicar</string>
@@ -251,7 +249,6 @@
     <string name="cookies">Cookies</string>
     <string name="remove_cookie_profile_desc">Remover esta entrada para \"%1$s\"? Observe que os cookies armazenados neste site não serão apagados.</string>
     <string name="custom_command_enabled_hint">Algumas opções não estão disponíveis ao usar o comando personalizado</string>
-    <string name="telegram_channel">Canal do Telegram</string>
     <string name="sdcard_directory">Pasta do cartão SD</string>
     <string name="auto_subtitle">Legendas automáticas</string>
     <string name="auto_subtitle_desc">Baixar legendas geradas automaticamente</string>
@@ -288,11 +285,9 @@
     <string name="enable_experimental_feature">Ativar recurso experimental\?</string>
     <string name="clip_video_desc">Faça cortes nos vídeos na página de seleção de formato</string>
     <string name="clip_video_dialog_msg">Downloads usando este recurso serão delegados ao FFmpeg para baixar seções selecionadas do vídeo, este recurso ainda é experimental e o corte não será totalmente preciso, nem todos os formatos.</string>
-    <string name="switch_to_github_builds">Mudando para versões no GitHub</string>
     <string name="okay">Certo</string>
     <string name="got_it">Entendi</string>
     <string name="feature_unavailable">Recurso não disponível</string>
-    <string name="auto_update_disabled_msg">A atualização automática não está disponível para as versões do %1$s. Se você não tem o %1$s instalado em seu dispositivo, ou gostaria de visualizar novos recursos em desenvolvimento no aplicativo LinkScoop, por favor, considere %2$s.</string>
     <string name="sponsor_msg2">Muito obrigado!</string>
     <string name="msg_from_developer">Mensagem do desenvolvedor</string>
     <string name="convert_subtitle">Converter legendas</string>

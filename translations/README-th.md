@@ -1,6 +1,6 @@
 <div align="center">
 <p align="center"> 
-	<img src="fastlane/metadata/android/en-US/images/icon.png" width=160 height=160 >
+	<img src="../fastlane/metadata/android/en-US/images/icon.png" alt="LinkScoop app icon" width="160" height="160">
 </p>
 <h1 align="center">
 LinkScoop
@@ -8,14 +8,8 @@ LinkScoop
 </div>
 
 
-[![F-Droid](https://img.shields.io/f-droid/v/com.junkfood.seal.svg?logo=F-Droid&color=green&style=flat-square)](https://f-droid.org/en/packages/com.junkfood.seal)
-[![Releases](https://img.shields.io/github/release/wshamroukh/LinkScoop.svg?logo=github&color=171515&label=stable&style=flat-square)](https://github.com/wshamroukh/LinkScoop/releases/latest)
-[![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/wshamroukh/LinkScoop?include_prereleases&label=preview&logo=github)](https://github.com/wshamroukh/LinkScoop/releases)
-[![GitHub all releases](https://img.shields.io/github/downloads/wshamroukh/LinkScoop/total?style=flat-square)](https://github.com/wshamroukh/LinkScoop/releases)
 [![GitHub Repo stars](https://img.shields.io/github/stars/wshamroukh/LinkScoop?style=flat-square)](https://github.com/wshamroukh/LinkScoop/stargazers)
 [![Supported Sites](https://img.shields.io/badge/Supported-Sites-9cf.svg?style=flat-square)](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
-[![Telegram Channel](https://img.shields.io/badge/Telegram-Seal-blue?style=flat-square&logo=telegram)](https://t.me/seal_app)
-[![Matrix Space](https://img.shields.io/badge/Matrix-Seal-Black?style=flat-square&color=black&logo=matrix)](https://matrix.to/#/#seal-space:matrix.org)
 
 
 <p align="center">
@@ -70,23 +64,6 @@ LinkScoop
  - MAD: UI และตรรกะที่เขียนด้วย Kotlin ล้วนๆ  กิจกรรมเดียว ไม่มีแฟรกเมนต์ มีเพียงปลายทางที่รวบรวมได้
 
 
-## ⬇️ ดาวน์โหลด
-
- สำหรับอุปกรณ์ส่วนใหญ่ ขอแนะนำให้ติดตั้ง APK เวอร์ชัน **arm64-v8a**
-
- - ดาวน์โหลดเวอร์ชันเสถียรล่าสุดจาก [GitHub releases](https://github.com/wshamroukh/LinkScoop/releases/latest)
-   - ติดตั้งเวอร์ชัน [ก่อนเผยแพร่](https://github.com/wshamroukh/LinkScoop/releases/) เพื่อช่วยเราทดสอบฟีเจอร์และการเปลี่ยนแปลงใหม่ๆ
-
- - เวอร์ชั้นเสถียรก็มีอยู่ใน F-Droid เช่นกัน
-
- [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-      alt="ดาวน์โหลดบน F-Droid"
-      height="70">](https://f-droid.org/packages/com.junkfood.seal/)
-      
-## 💬 ติดต่อ
-
- เข้าร่วม [Telegram Channel](https://t.me/seal_app) หรือ [Matrix Space](https://matrix.to/#/#seal-space:matrix.org) เพื่อพูดคุย, ฟังประกาศ, และเผยแพร่!
-
  ## 🤝 ร่วมสมทบทุน
 
  คุณสามารถสนับสนุน LinkScoop ได้!
@@ -94,6 +71,8 @@ LinkScoop
  คุณสามารถช่วยแปล LinkScoop ได้ที่ [Hosted Weblate](https://hosted.weblate.org/projects/seal/)
 
  [![สถานะการแปล](https://hosted.weblate.org/widgets/seal/-/strings/multi-auto.svg)](https://hosted.weblate.org/engage/seal/)
+
+
 
  >**หมายเหตุ**
 

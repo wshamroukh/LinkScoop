@@ -25,7 +25,6 @@
     <string name="about">حول</string>
     <string name="about_page">الإصدار، التعليقات، التحديث التلقائي</string>
     <string name="version">الإصدار</string>
-    <string name="release_desc">ألق نظرة على الإصدارات الجديدة وسجل التغييرات</string>
     <string name="release">أحدث إصدار</string>
     <string name="video">فيديو</string>
     <string name="checked">محدد</string>
@@ -219,9 +218,7 @@
     <string name="remove_cookie_profile_desc">هل تريد حذف ملفات تعريف الارتباط الخاصة بـ \"%1$s\" ؟ يرجي العلم بأن ملفات تعريف الارتباط الخاصة بهذا الموقع لن تمسح.</string>
     <string name="custom_command_enabled_hint">قد لا تتوفر بعض الخيارات عند استخدام الأوامر المخصصة</string>
     <string name="how_does_it_work">كيف يعمل؟</string>
-    <string name="telegram_channel">قناة Telegram</string>
     <string name="cookies_usage_msg">يتطلب التنزيل من بعض المواقع معلومات مصادقة الحساب. انقر فوق \"إنشاء ملفات تعريف ارتباط جديدة\" ، وأدخل عنوان URL لموقع الويب ، ثم قم بتسجيل الدخول باستخدام حسابك في صفحة المتصفح ، وسيقوم التطبيق بإنشائه لك.</string>
-    <string name="matrix_space">مساحة Matrix</string>
     <string name="cookies">كوكيز</string>
     <string name="abs_hint">تقدم معظم منصات الفيديو، الصوت والفيديو بشكل منفصل ، يمكنك تحديد ودمج صيغة صوت فقط بصيغة فيديو في فيديو واحد.</string>
     <string name="auto_subtitle_desc">سيقوم هذا الخيار بتحميل الترجمة التلقائية ان توفرت من المصدر</string>
@@ -287,8 +284,6 @@
     <string name="enable_experimental_feature">تفعيل الميزة التجريبية؟</string>
     <string name="clip_video_dialog_msg">سيتم تفويض التنزيلات باستخدام هذه الميزة إلى FFmpeg لتنزيل أقسام محددة من الفيديو، لا تزال هذه الميزة تجريبية ولن يكون القطع دقيقًا تمامًا، بالإضافة إلى ان هذه الميزة لا تدعم جميع التنسيقات وقد تواجه سرعات تنزيل أبطأ.</string>
     <string name="clip_video_desc">اصنع مقاطع فيديو في صفحة اختيار التنسيق</string>
-    <string name="auto_update_disabled_msg">التحديث التلقائي غير متاح لنسخة%1$s. إذا لم يكن لديك %1$s مثبت على جهازك، أو ترغب في معاينة الميزات الجديدة القادمة في LinkScoop، يرجى التفكير في%2$s.</string>
-    <string name="switch_to_github_builds">التحويل إلى إصدارات GitHub</string>
     <string name="okay">حَسَنًا</string>
     <string name="got_it">فهمت</string>
     <string name="feature_unavailable">الميزة غير متوفرة</string>

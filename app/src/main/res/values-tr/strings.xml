@@ -92,7 +92,6 @@
     <string name="credits_desc">Emeği geçenler ve özgür yazılımlar</string>
     <string name="print_details">Detaylı çıktı</string>
     <string name="convert_audio_format">Ses biçimini dönüştür</string>
-    <string name="release_desc">Değişim kaydına ve yeni sürümlere bakın</string>
     <string name="custom_command">Özel komut</string>
     <string name="edit">Düzenle</string>
     <string name="advanced_settings">Gelişmiş</string>
@@ -216,13 +215,11 @@
     <string name="suggested">Önerilen</string>
     <string name="format_selection">Biçim seçimi</string>
     <string name="generate_new_cookies">Yeni çerezler oluştur</string>
-    <string name="matrix_space">Matrix alanı</string>
     <string name="cookies">Çerezler</string>
     <string name="use_cookies">Çerezleri kullan</string>
     <string name="remove_cookie_profile_desc">\"%1$s\" için bu girdi kaldırılsın mı? Bu site için saklanan çerezlerin silinmeyeceğini lütfen unutmayın.</string>
     <string name="custom_command_enabled_hint">Bazı seçenekler özel komut kullanırken kullanılamaz</string>
     <string name="how_does_it_work">Nasıl çalışıyor\?</string>
-    <string name="telegram_channel">Telegram kanalı</string>
     <string name="cookies_usage_msg">Bazı sitelerden indirmek için hesap doğrulaması gerekir. \"Yeni çerezler üret\"e tıkla, sitenin URL\'sini gir ve sonra tarayıcı sayfasından hesabına gir, uygulama senin için bir tane oluşturacak.</string>
     <string name="audio_format_preference">Tercih edilen ses kalitesi</string>
     <string name="import_from_preferences">İçe aktar</string>
@@ -291,8 +288,6 @@
     <string name="msg_from_developer">Geliştiriciden Mesaj</string>
     <string name="sponsor_msg2">Çok teşekkür ederim!</string>
     <string name="okay">Tamam.</string>
-    <string name="auto_update_disabled_msg">%1$s yapıları için otomatik güncelleme mevcut değildir. Cihazınızda %1$s yüklü değilse veya LinkScoop\'de gelecek yeni özellikleri önizlemek istiyorsanız, lütfen %2$s\'i düşünün.</string>
-    <string name="switch_to_github_builds">GitHub derlemelerine geçiş</string>
     <string name="got_it">Anladım</string>
     <string name="feature_unavailable">Özellik mevcut değil</string>
     <string name="convert_subtitle">Alt yazıları dönüştür</string>

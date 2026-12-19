@@ -15,7 +15,6 @@
     <string name="version">גרסה</string>
     <string name="delete_file">מחיקת קובץ</string>
     <string name="about">אודות</string>
-    <string name="release_desc">חפש יומני שינויים וגרסאות חדשות</string>
     <string name="about_page">גרסה, משוב, עדכון אוטומטי</string>
     <string name="video">וידאו</string>
     <string name="release">המהדורה האחרונה</string>
@@ -114,7 +113,6 @@
     <string name="sponsors">נותני חסות</string>
     <string name="rename">שינוי שם</string>
     <string name="audio_format">פורמט אודיו</string>
-    <string name="switch_to_github_builds">מעבר ל-GitHub builds</string>
     <string name="got_it">הבנתי</string>
     <string name="okay">אישור</string>
     <string name="feature_unavailable">התכונה לא זמינה</string>
@@ -140,7 +138,6 @@
     <string name="multiselect_mode">מצב בחירה מרובה</string>
     <string name="private_mode">מצב אנונימי</string>
     <string name="suggested">מוצע</string>
-    <string name="telegram_channel">ערוץ טלגרם</string>
     <string name="auto_subtitle">כתוביות אוטומטיות</string>
     <string name="show_logs">הצג יומן</string>
     <string name="logs">לוג</string>
@@ -354,7 +351,6 @@
     <string name="prefer_quality_desc">העדף פורמט AV1, VP9 או H.265 לצפייה באפליקציות תואמות</string>
     <string name="multiselect_item_count">%1$d סרטונים, %2$d קובצי שמע</string>
     <string name="embed_subtitles_mkv_msg">כדי להטמיע כתוביות רכות, סרטונים יבוצעו מחדש לתוך מיכל mkv. אתה יכול להשתמש ב-VLC Media Player או באפליקציות תואמות אחרות כדי לצפות בסרטונים עם כתוביות רכות.</string>
-    <string name="auto_update_disabled_msg">עדכון אוטומטי אינו זמין עבור בניית %1$s. אם אין לך %1$s מותקן במכשיר שלך, או אם תרצה לקבל תצוגה מקדימה של תכונות חדשות של LinkScoop, שקול להשתמש ב-%2$s.</string>
     <string name="ua_header">כותרת User-Agent</string>
     <string name="dynamic_color_desc">החל צבעים מהטפט על ערכת הנושא של האפליקציה</string>
     <string name="custom_command_enabled_hint">חלק מהאפשרויות אינן זמינות בעת שימוש בפקודה מותאמת אישית</string>
@@ -371,7 +367,6 @@
     <string name="permission_issue_desc">תיקיות מחוץ ל\"הורדות\" ו\"מסמכים\" אינן נתמכות</string>
     <string name="cookies_desc">השתמש בעוגיות בפורמט Netscape להורדות</string>
     <string name="output_template">תבנית פלט</string>
-    <string name="matrix_space">צ\'אט Matrix</string>
     <string name="preferred_format_desc">פורמט מועדף כאשר מרובים זמינים</string>
     <string name="no_custom_command_tasks">אין משימות פקודה מותאמת אישית</string>
     <string name="remove_multiple_templates_msg">להסיר לצמיתות את %1$s מתבניות הפקודה?</string>

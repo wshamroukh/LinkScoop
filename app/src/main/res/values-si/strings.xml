@@ -97,7 +97,6 @@
     <string name="language">සංදර්ශක භාෂාව</string>
     <string name="task_running">පවතින බාගැනීම් කාර්යයක් දැනටමත් ක්‍රියාත්මක වේ</string>
     <string name="version">අනුවාදය</string>
-    <string name="release_desc">වෙනස් කිරීම් සහ නව අනුවාද</string>
     <string name="release">නවතම අනුවාදය</string>
     <string name="video">වීඩියෝ</string>
     <string name="custom_command">අභිරුචි විධානයන්</string>

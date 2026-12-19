@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="" src="fastlane/metadata/android/en-US/images/icon.png"  width=160 height=160  align="center">
+<img src="../fastlane/metadata/android/en-US/images/icon.png" alt="LinkScoop app icon" width="160" height="160">
 
 # LinkScoop
 
@@ -14,15 +14,9 @@
 简体中文
 </p>
 
-[![F-Droid](https://img.shields.io/f-droid/v/com.junkfood.seal?color=b4eb12&label=F-Droid&logo=fdroid&logoColor=1f78d2)](https://f-droid.org/en/packages/com.junkfood.seal)
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/wshamroukh/LinkScoop?color=black&label=Stable&logo=github)](https://github.com/wshamroukh/LinkScoop/releases/latest/)
-[![GitHub release (latest by date including pre-releases)](https://img.shields.io/github/v/release/wshamroukh/LinkScoop?include_prereleases&label=Preview&logo=Github)](https://github.com/wshamroukh/LinkScoop/releases/)
 [![Keep a Changelog](https://img.shields.io/badge/Changelog-lightgray?style=flat&color=gray&logo=keep-a-changelog)](https://github.com/wshamroukh/LinkScoop/blob/main/CHANGELOG.md)
-[![GitHub all releases](https://img.shields.io/github/downloads/wshamroukh/LinkScoop/total?label=Downloads&logo=github)](https://github.com/wshamroukh/LinkScoop/releases/)
 [![GitHub Repo stars](https://img.shields.io/github/stars/wshamroukh/LinkScoop?color=informational&label=Stars)](https://github.com/wshamroukh/LinkScoop/stargazers)
 [![Supported Sites](https://img.shields.io/badge/Supported-Sites-9cf.svg?style=flat)](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
-[![Telegram Channel](https://img.shields.io/badge/Telegram-Seal-blue?style=flat&logo=telegram)](https://t.me/seal_app)
-[![Matrix Space](https://img.shields.io/badge/Matrix-Seal-Black?style=flat&color=black&logo=matrix)](https://matrix.to/#/#seal-space:matrix.org)
 
 </div>
 ## 屏幕截图
@@ -62,14 +56,6 @@
   
 - MAD：完全使用 Kotlin 构造界面与编写逻辑，单 Activity + Compose Navigation 应用结构
 
-## 下载
-
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-alt="Get it on F-Droid"
-height="80">](https://f-droid.org/packages/com.junkfood.seal/)
-
-你也可以从 [releases](https://github.com/wshamroukh/LinkScoop/releases) 获取最新的 apk
-
 ## 贡献
 
 欢迎贡献！
@@ -77,6 +63,8 @@ height="80">](https://f-droid.org/packages/com.junkfood.seal/)
 你可以在 [Hosted Weblate](https://hosted.weblate.org/projects/seal/)  参与 LinkScoop 的翻译
 
 [![Translate status](https://hosted.weblate.org/widgets/seal/-/multi-auto.svg)](https://hosted.weblate.org/engage/seal/)
+
+
 
 对于错误报告、功能请求或其他改进的想法，请先在 Issue 和 Discussion 中进行搜索（包括已关闭的 Issue）。如果没有出现重复，欢迎 [发起讨论](https://github.com/wshamroukh/LinkScoop/discussions) 或 [提交问题](https://github.com/wshamroukh/LinkScoop/issues/new)。
 

@@ -15,7 +15,6 @@ body:
           required: false
         - label: I've verified that I'm running the [**latest version**](https://github.com/yt-dlp/yt-dlp/releases/latest) of yt-dlp.
           required: true
-        - label: I've verified that I'm running the latest [**stable version**](https://github.com/wshamroukh/LinkScoop/releases/latest/) of LinkScoop or any later [**preview versions**](https://github.com/wshamroukh/LinkScoop/releases).
           required: true
         - label: I've read the [**Contributing guidelines**](https://github.com/wshamroukh/LinkScoop/blob/main/CONTRIBUTING.md) and [**Code Of Conduct.**](https://github.com/wshamroukh/LinkScoop/blob/main/CODE_OF_CONDUCT.md)
           required: true

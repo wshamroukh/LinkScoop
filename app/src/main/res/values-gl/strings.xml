@@ -39,7 +39,6 @@
     <string name="video_quality">Calidade do vídeo</string>
     <string name="display_settings">Modo escuro, cores dinámicas, lingua</string>
     <string name="settings_before_download_desc">Configurar axustes antes de descargar</string>
-    <string name="release_desc">Procurar actualizacións e historial de cambios</string>
     <string name="ytdlp_version">Versión de yt-dlp</string>
     <string name="display">Aspecto</string>
     <string name="off">Desactivado</string>

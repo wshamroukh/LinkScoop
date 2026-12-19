@@ -34,7 +34,6 @@
     <string name="about">Haqqında</string>
     <string name="back">Geri</string>
     <string name="version">Versiya</string>
-    <string name="release_desc">Dəyişiklik jurnalları və yeni versiyaları axtar</string>
     <string name="release">Ən son buraxılış</string>
     <string name="video">Video</string>
     <string name="checked">Yoxlanılıb</string>
@@ -221,9 +220,7 @@
     <string name="custom_command_enabled_hint">Fərdi əmr istifadə edərkən bəzi seçimlər əlçatmazdır</string>
     <string name="how_does_it_work">Bu necə işləyir\?</string>
     <string name="cookies_usage_msg">Bəzi saytlardan yükləmə zamanı hesab təsdiqləmə məlumatı tələb olunur. \"Yeni məlumat bazası yarada\" kliklə, vebsayt URL-ni daxil et və sonra brauzer səhifəsində hesabınızla daxil olun, tətbiq sizin üçün bunu yaradacaq.</string>
-    <string name="telegram_channel">Telegram kanalı</string>
     <string name="cookies">Məlumat bazası</string>
-    <string name="matrix_space">Matrix məkanı</string>
     <string name="abs_hint">Əksər video yayım platformaları səs və videonu ayrı çatdırır, siz bir video üçün yalnız video formatı ilə yalnız səs formatın seçə və birləşdirə bilərsiniz.</string>
     <string name="auto_subtitle">Avtomatik titrlər</string>
     <string name="video_title_sample_text">Video başlıq mətn nümunəsi</string>
@@ -288,8 +285,6 @@
     <string name="enable_experimental_feature">Təcrübi xüsusiyyət aktivləşdirilsin\?</string>
     <string name="clip_video_desc">Format seçim səhifəsində video kliplər yarat</string>
     <string name="clip_video_dialog_msg">Bu xüsusiyyəti işlədən yükləmələr, videonun seçilən bölmələrin yükləmək üçün FFmpeg-yə həvalə olunacaq, bu xüsusiyyət hələ təcrübidir və kəsmə tamamilə dəqiq olmayacaq, bütün formatlar bu xüsusiyyəti dəstəkləmir və daha yavaş yükləmə sürəti görə bilərsiniz.</string>
-    <string name="auto_update_disabled_msg">Avtomatik yeniləmə %1$s quruluşlar üçün əlçatan deyil. Cihazınızda quraşdırılmış %1$s yoxdursa və ya LinkScoop-da növbəti yeni xüsusiyyətləri nəzərdən keçirmək istəyirsinizsə, zəhmət olmasa %2$s-ı nəzərdən keçirin.</string>
-    <string name="switch_to_github_builds">GitHub quruluşlarına keçid</string>
     <string name="okay">Oldu</string>
     <string name="got_it">Anladım</string>
     <string name="feature_unavailable">Xüsusiyyət mövcud deyil</string>

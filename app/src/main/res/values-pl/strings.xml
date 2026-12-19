@@ -19,7 +19,6 @@
     <string name="open_url">Otwórz link</string>
     <string name="version">Wersja</string>
     <string name="video">Wideo</string>
-    <string name="release_desc">Sprawdź informacje o zmianach i nowych wersjach</string>
     <string name="advanced_settings">Zaawansowane</string>
     <string name="display">Wyświetlacz</string>
     <string name="display_settings">Ciemny motyw, kolor dynamiczny, język</string>
@@ -180,12 +179,10 @@
     <string name="sponsorblock_categories_desc">Określ kategorie SponsorBlock do usunięcia lub zaznaczenia w pliku wideo</string>
     <string name="multiselect_mode">Tryb wielokrotnego wyboru</string>
     <string name="private_mode">Tryb prywatny</string>
-    <string name="matrix_space">Kanał Matrix</string>
     <string name="abs_hint">Większość platform do strumieniowego przesyłania wideo dostarcza osobno audio i wideo, możesz wybrać i połączyć format audio z formatem wideo w jeden film.</string>
     <string name="msg_from_developer">Wiadomość od twórcy</string>
     <string name="sponsor_msg2">Dziękuję bardzo!</string>
     <string name="status_error">Błąd</string>
-    <string name="switch_to_github_builds">przejście na kompilacje z GitHub</string>
     <string name="okay">Ok</string>
     <string name="got_it">Zrozumiano</string>
     <string name="download_with_cellular_desc">Zezwalaj na pobieranie multimediów po podłączeniu do sieci taryfowych</string>
@@ -210,7 +207,6 @@
     <string name="disable_preview_desc">Brak wyświetlania miniatur podczas pobierania</string>
     <string name="unavailable">Niedostępne</string>
     <string name="selected_item_count">%1$d wybrane</string>
-    <string name="telegram_channel">Kanał Telegram</string>
     <string name="restart">Uruchom ponownie</string>
     <string name="info_copied">Informacja skopiowana do schowka</string>
     <string name="network_settings_desc">Limit szybkości, program do pobierania, ciasteczka</string>
@@ -242,7 +238,6 @@
     <string name="enable_experimental_feature">Włączyć funkcje eksperymentalne\?</string>
     <string name="feature_unavailable">Funkcja niedostępna</string>
     <string name="clip_video_dialog_msg">Pobieranie przy użyciu tej funkcji będzie delegowane do FFmpeg w celu pobrania wybranych fragmentów wideo, ta funkcja jest nadal w fazie eksperymentalnej, a przycinanie nie będzie całkowicie dokładne, nie wszystkie formaty obsługują tę funkcję i możesz doświadczać wolniejszych prędkości pobierania.</string>
-    <string name="auto_update_disabled_msg">Automatyczna aktualizacja nie jest dostępna dla %1$s kompilacji. Jeżeli nie masz %1$s zainstalowanej na telefonie lub chciałbyś zobaczyć nadchodzące nowe funkcje w LinkScoop, rozważ %2$s.</string>
     <string name="no_custom_command_tasks">Brak niestandardowych rozkazów poleceń</string>
     <string name="export_to_clipboard">Eksportuj do schowka</string>
     <string name="update">Aktualizacja</string>

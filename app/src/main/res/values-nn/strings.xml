@@ -175,7 +175,6 @@
     <string name="channel_description">Varsle om henta filer og framdrift</string>
     <string name="video_url">Videolenke</string>
     <string name="about_page">Utgåve, tilbakemelding, sjølvoppdater</string>
-    <string name="release_desc">Sjå etter brigdelister og nye utgåver</string>
     <string name="download_history_desc">Gransk og handsam hentingar i appen, gjeld au videoar og ljodfiler.</string>
     <string name="download_finish_notification">Henta. Trykk for å opne.</string>
     <string name="execute_command_notification">Køyrer eigne påbod…</string>
@@ -209,7 +208,6 @@
     <string name="custom_command_enabled_hint">Nokre val er utilgjengelege når « bruk eigne påbod» er slegen på</string>
     <string name="how_does_it_work">Korleis verkar det\?</string>
     <string name="cookies_usage_msg">Henting ifrå somme nettstadar krev kontostadfestingsopplysingar. Trykk på «lag nye infokapslar», skriv inn nettadressa til nettstaden, og logg deg so inn i nettlesersida som appen fører deg til.</string>
-    <string name="telegram_channel">Telegram-sambandsline</string>
     <string name="generate_new_cookies">Lag nye informasjonskapslar</string>
     <string name="download_with_cellular_desc">Gje løyve til henting av media når sambunden til forbruksmålte nettverk</string>
     <string name="settings_before_download_text">Still inn denne hentinga</string>
@@ -218,7 +216,6 @@
     <string name="cookies">Informasjonskapslar</string>
     <string name="invalid_input">Ugild innmating</string>
     <string name="rate_limit_desc">Set ei grense for kvar kjapt hentingar kan gå</string>
-    <string name="matrix_space">Matriserom</string>
     <string name="rate_limit">Rateavgrensing</string>
     <string name="max_rate">Øvre rategrense</string>
     <string name="network_settings_desc">Rategrense, hentar, infokapslar</string>
@@ -264,8 +261,6 @@
     <string name="enable_experimental_feature">Slå på røynd funksjon\?</string>
     <string name="msg_from_developer">Melding ifrå utviklaren</string>
     <string name="sponsor_msg2">Mange takk!</string>
-    <string name="auto_update_disabled_msg">Sjølvoppdatering er ikkje tilgjengeleg for %1$s-utgåver. Om du ikkje har %1$s lagt inn på eininga di, eller vil røyna komande funksjonar, tak ein titt på %2$s.</string>
-    <string name="switch_to_github_builds">bytt til GitHub-utgåver</string>
     <string name="okay">Greitt</string>
     <string name="got_it">Skjønar</string>
     <string name="feature_unavailable">Funksjonen er ikkje tilgjengeleg</string>

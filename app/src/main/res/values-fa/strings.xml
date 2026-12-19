@@ -59,7 +59,6 @@
     <string name="edit">ویرایش</string>
     <string name="off">خاموش</string>
     <string name="download_settings_desc">عمومی، فرمت، دستور سفارشی</string>
-    <string name="release_desc">مشاهده تغییرات و نسخه جدید</string>
     <string name="print_details">خروجی انتخابی</string>
     <string name="settings_before_download_text">تنظیم دانلود</string>
     <string name="error_copied">کپی گزارش خطا در کلیپ بورد</string>
@@ -189,7 +188,6 @@
     <string name="clip_end">پایان</string>
     <string name="check_for_updates">بررسی بروزرسانی</string>
     <string name="clear_temp_files">فایل های موقت را پاک کنید</string>
-    <string name="telegram_channel">کاناال تلگرام</string>
     <string name="task_canceled">عملیات دانلود لغو شد</string>
     <string name="dynamic_color_desc">رنگ ها را از والپیپرها به تم برنامه اعمال کنید</string>
     <string name="clear_temp_files_count">%1$d فایل(های) موقت حذف شد</string>
@@ -232,7 +230,6 @@
     <string name="use_cookies">انتخاب کوکی ها</string>
     <string name="remove_cookie_profile_desc">این ورودی به ازای «%1$s» حذف شود؟ لطفا بخاطر داشته باشید که کوکی‌های ذخیره شده در این سایت پاک نمی‌شوند.</string>
     <string name="how_does_it_work">چگونه کار می کند؟</string>
-    <string name="matrix_space">فضای ماتریس</string>
     <string name="recently_added">به تازگی اضافه شده</string>
     <string name="status_downloading">در حال دانلود</string>
     <string name="video_file_size">اندازه فایل ویدیویی</string>
@@ -281,10 +278,8 @@
     <string name="sponsor_msg2">بسیار از شما متشکرم!</string>
     <string name="audio_format">فرمت صوتی</string>
     <string name="no_downloaded_media">رسانه دانلود شده ای وجود ندارد</string>
-    <string name="auto_update_disabled_msg">به‌روزرسانی خودکار برای ساخت‌های %1$s در دسترس نیست. اگر %1$s را روی دستگاه خود نصب نکرده‌اید، یا می‌خواهید ویژگی‌های جدید آینده را در LinkScoop پیش‌نمایش کنید، لطفاً %2$s را در نظر بگیرید.</string>
     <string name="clip_video_dialog_msg">دانلودهایی که از این ویژگی استفاده می کنند به FFmpeg واگذار می شود تا بخش های انتخابی ویدیو را دانلود کند، این ویژگی همچنان آزمایشی است و برش کاملاً دقیق نخواهد بود، همه فرمت ها از این ویژگی پشتیبانی نمی کنند و ممکن است سرعت دانلود پایین تری را تجربه کنید.</string>
     <string name="msg_from_developer">پیام از طرف توسعه دهنده</string>
-    <string name="switch_to_github_builds">تغییر به نسخه گیتهاب</string>
     <string name="okay">بسیار خب</string>
     <string name="got_it">فهمیدم</string>
     <string name="feature_unavailable">ویژگی در دسترس نیست</string>

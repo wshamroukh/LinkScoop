@@ -114,7 +114,6 @@
     <string name="yt_dlp_update_fail">Hindi ma-install ang pinakabagong bersyon ng yt-dlp, siguraduhing naka-konekta sa internet.</string>
     <string name="delete_file">Tanggalin ang file</string>
     <string name="about_page">Bersyon, mag feedback, awtomatikong pag-update</string>
-    <string name="release_desc">Tumingin ng mga changelog at mga bagong bersyon</string>
     <string name="settings_before_download_desc">I-configure ang pagsasaayos bago mag-download</string>
     <string name="error_copied">Nakopya ang ulat ng error sa clipboard</string>
     <string name="paste">I-paste</string>
@@ -244,9 +243,7 @@
     <string name="edit_shortcuts">i-edit ang shortcuts</string>
     <string name="format_sorting_desc">Inaayos ng mga format gamit ang -S na opsiyon ng yt-dlp</string>
     <string name="beta_features">Beta</string>
-    <string name="telegram_channel">Channel ng telegram</string>
     <string name="cookies_usage_msg">Ang pag-download mula sa ilang site ay nangangailangan ng impormasyon sa pagpapatunay ng account. I-click ang \"Bumuo ng bagong cookies\", at i-click ang URL ng website at pagkatapos ay mag-log in gamit ang iyong account sa pahina ng browser, bubuo ito ng app para sa iyo.</string>
-    <string name="matrix_space">Puwang ng matrix</string>
     <string name="sdcard_directory">Folder ng SD card</string>
     <string name="auto_subtitle">awtomatikong pag-caption</string>
     <string name="abs_hint">Karamihan sa mga video streaming platform ay naghahatid ng audio at video nang hiwalay, maaari mong piliin at pagsamahin ang isang audio lamang na format na may isang video lamang na format sa isang video.</string>
@@ -260,8 +257,6 @@
     <string name="temporary_directory_desc">Mag-imbak ng mga pansamantalang file sa internal directory</string>
     <string name="sponsor">Isponsor</string>
     <string name="clear_all_cookies_desc">Tanggalin ang lahat ng cookies na nakaimbak sa app para sa kabutihan?</string>
-    <string name="auto_update_disabled_msg">Hindi available ang auto-update para sa %1$s na mga build. Kung wala kang %1$s na naka-install sa iyong device, o gusto mong i-preview ang paparating na mga bagong feature sa LinkScoop, mangyaring isaalang-alang ang %2$s.</string>
-    <string name="switch_to_github_builds">Lumipat sa mga build ng GitHub</string>
     <string name="enable_auto_update">Paganahin ang automatic update</string>
     <string name="auto_update">Automatic ang update</string>
     <string name="discard">Itapon</string>

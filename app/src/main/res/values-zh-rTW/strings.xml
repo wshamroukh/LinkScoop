@@ -17,7 +17,6 @@
     <string name="about_page">版本、意見反應、自動更新</string>
     <string name="back">返回</string>
     <string name="version">版本</string>
-    <string name="release_desc">查看更新日誌和最新版本</string>
     <string name="release">最新版本</string>
     <string name="download_settings_desc">一般、格式、自訂命令</string>
     <string name="fetching_info">正在擷取影片資訊…</string>
@@ -218,11 +217,9 @@
     <string name="generate_new_cookies">產生新 cookies</string>
     <string name="custom_command_enabled_hint">部分選項在使用自訂命令時不可用</string>
     <string name="how_does_it_work">如何使用？</string>
-    <string name="telegram_channel">Telegram 頻道</string>
     <string name="remove_cookie_profile_desc">確定要刪除「%1$s」？請注意，此操作不會清除此網站的 cookies 檔案。</string>
     <string name="use_cookies">使用 Cookies</string>
     <string name="cookies_usage_msg">從某些網站下載時會需要帳戶驗證資訊。按一下 [產生新 Cookies]，接著輸入網站 URL 並在瀏覽器中以個人帳戶登入，應用程式將產生下載時所需的必要資訊。</string>
-    <string name="matrix_space">Matrix 空間</string>
     <string name="cookies">Cookies</string>
     <string name="abs_hint">大多數影音串流平台皆分別提供純音訊和純影片格式，可選取純音訊和純影片格式，並將其合併為單個影片。</string>
     <string name="clear">清除</string>
@@ -288,8 +285,6 @@
     <string name="clip_video_desc">在格式選取頁中剪裁影片</string>
     <string name="audio_format">音訊格式</string>
     <string name="clip_video_dialog_msg">使用此功能以將下載任務—— 選取的影片區段，委派予 FFmpeg。此功能仍在實驗性階段，剪裁並非完全精確且並非支援全部格式，下載速率可能較慢。</string>
-    <string name="auto_update_disabled_msg">自動更新不適用於 %1$s 組建。如果您的裝置尚未安裝 %1$s，或想要預覽 LinkScoop 即將推出的新功能，請考慮使用 %2$s。</string>
-    <string name="switch_to_github_builds">切換至 GitHub 組建</string>
     <string name="okay">確定</string>
     <string name="got_it">瞭解</string>
     <string name="feature_unavailable">此功能無法使用</string>

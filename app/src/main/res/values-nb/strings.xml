@@ -61,7 +61,6 @@
     <string name="not_specified">Ikke angitt (forvalt)</string>
     <string name="download_notification">Nedlastingsmerknad</string>
     <string name="yt_dlp_up_to_date">Bruker nyeste versjon av yt-dlp</string>
-    <string name="release_desc">Se etter endringslogger og nye versjoner</string>
     <string name="display_settings">Mørk drakt, dynamisk farge, språk</string>
     <string name="service_title">LinkScoop laster ned …</string>
     <string name="video_format_preference">Foretrukket videoformat</string>

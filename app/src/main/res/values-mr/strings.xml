@@ -46,7 +46,6 @@
     <string name="about">आमच्याबद्दल</string>
     <string name="credits">क्रेडिट्स</string>
     <string name="about_page">आवृत्ती, फीडबॅक, ऑटो अपडेट</string>
-    <string name="release_desc">चेंजलॉग आणि नवीन आवृत्त्या पहा</string>
     <string name="readme_desc">GitHub रेपॉजिटरी आणि README तपासा</string>
     <string name="custom_command_desc">सानुकूल टेम्पलेटसह yt-dlp कमांड चालवा</string>
     <string name="custom_command_template">कमांड टेम्पलेट</string>

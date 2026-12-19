@@ -20,7 +20,6 @@
     <string name="about_page">Verze, zpětná vazba, automatické aktualizace</string>
     <string name="back">Zpět</string>
     <string name="version">Verze</string>
-    <string name="release_desc">Otevřít seznamy změn a nové verze</string>
     <string name="release">Nejnovější vydání</string>
     <string name="checked">Zkontrolováno</string>
     <string name="credits">Poděkování</string>
@@ -209,7 +208,6 @@
     <string name="show_all_items">Zobrazit všech %1$d položek</string>
     <string name="edit_file">Upravit soubor</string>
     <string name="embed_metadata_desc">Vložit metadata a miniaturu videa do zvukového souboru</string>
-    <string name="switch_to_github_builds">přechod na sestavení z GitHubu</string>
     <string name="custom_command_usage_msg">yt-dlp je výkonný nástroj pro příkazový řádek sloužící ke stahování videí. LinkScoop zjednodušuje jeho používání díky intuitivnímu grafickému rozhraní, přednastavením pro časté příkazy a dalším dodatečným funkcím.
 \n
 \nPokročilým uživatelům nástroje yt-dlp umožňuje LinkScoop vytvářet, ukládat a přímo spouštět vlastní šablony příkazů, stejně jako v terminálu.
@@ -328,16 +326,13 @@
     </plurals>
     <string name="video_creator_sample_text">Ukázkový text pro autora videa</string>
     <string name="expand">Rozšířit</string>
-    <string name="telegram_channel">Kanál na Telegramu</string>
     <string name="feature_unavailable">Funkce není dostupná</string>
     <string name="temporary_directory_desc">Uložit dočasné soubory v interním adresáři</string>
-    <string name="auto_update_disabled_msg">Automatické aktualizace nejsou dostupné pro sestavení ze služby %1$s. Pokud nemáte na zařízení nainstalovanou službu %1$s nebo pokud byste chtěli vidět nadcházející nové funkce v LinkScoopu, zvažte prosím %2$s.</string>
     <string name="cookies_usage_msg">Stahování z některých stránek vyžaduje autentifikační informace z účtu. Klepněte na „Vygenerovat nové cookies“, zadejte adresu stránky a poté se přihlaste s vaším účtem v okně prohlížeče, aplikace se postará o vygenerování za vás.</string>
     <string name="proxy_desc">Použít proxy pro připojení k internetu</string>
     <string name="generate_new_cookies">Vygenerovat nové cookies</string>
     <string name="quality">Kvalita</string>
     <string name="refresh_cookies_desc">Klikněte pro otevření webové stránky pro generování nových cookies:</string>
-    <string name="matrix_space">Prostor Matrix</string>
     <string name="subtitle">Titulky</string>
     <string name="msg_from_developer">Zpráva od vývojáře</string>
     <string name="import_from_preferences">Importovat</string>

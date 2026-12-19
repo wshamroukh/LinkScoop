@@ -97,7 +97,6 @@
     <string name="language">ภาษาที่แสดงในแอพพลิเคชั่น</string>
     <string name="fetch_info_error_msg">ไม่สามารถดึงข้อมูลของวิดีโอได้</string>
     <string name="release">รุ่นล่าสุด</string>
-    <string name="release_desc">ค้นหาบันทึกการเปลี่ยนแปลงและเวอร์ชันใหม่ ๆ</string>
     <string name="custom_command_template">เทมเพลตคำสั่ง</string>
     <string name="checked">เลือกแล้ว</string>
     <string name="custom_command">คำสั่งที่กำหนดเอง</string>
@@ -163,7 +162,6 @@
     <string name="file_unavailable">ไฟล์นี้ไม่สามารถใช้งานได้อีกต่อไป</string>
     <string name="download_disabled_with_cellular">การดาวน์โหลดด้วยเครือข่ายเซลลูลาร์ถูกปิดการใช้งานตามการตั้งค่าของคุณ</string>
     <string name="got_it">เข้าใจแล้ว</string>
-    <string name="switch_to_github_builds">เปลี่ยนไปใช้ GitHub builds</string>
     <string name="to">จบ</string>
     <string name="on">เปิด</string>
     <string name="follow_system">ระบบ</string>
@@ -172,7 +170,6 @@
     <string name="about">เกี่ยวกับ</string>
     <string name="remove">ลบ</string>
     <string name="open_url">เปิดลิงก์</string>
-    <string name="telegram_channel">ช่อง Telegram</string>
     <string name="readme_desc">ตรวจสอบ repository บน GitHub และไฟล์ README</string>
     <string name="ytdlp_version">เวอร์ชั่นของ Yt-dlp</string>
     <string name="delete_multiple_items_msg">ลบทั้งหมด %1$d รายการออกจากประวัติการดาวน์โหลดของคุณอย่างถาวร?</string>
@@ -240,7 +237,6 @@
     <string name="convert_audio_format_desc">การเข้ารหัสไฟล์เสียงอีกครั้งจะทำให้ไฟล์เสียงสูญเสียคุณภาพและขนาดไฟล์จะเพิ่มมากขึ้น</string>
     <string name="advanced_settings">ขั้นสูง</string>
     <string name="delete_info_msg">ต้องการลบ \"%1$s\" ออกจากประวัติการดาวน์โหลดของคุณอย่างถาวร?</string>
-    <string name="auto_update_disabled_msg">ออโต้อัปเดทไม่สามารถใช้ได้สำหรับ %1$s นี้ ถ้าคุณไม่ได้ติดตั้ง %1$s บนอุปกรณ์ของคุณหรือต้องการดูฟีเจอร์ใหม่ที่กำลังจะมาใน LinkScoop โปรดพิจารณา %2$s</string>
     <string name="embed_subtitles_mkv_msg">สำหรับการฝังซับไทเทิลฝังแยก วิดีโอจะถูกรีมักซ์เข้ากับคอนเทนเนอร์ mkv คุณสามารถใช้ VLC Media Player หรือแอปพลิเคชั่นอื่น ๆ ที่รองรับเพื่อเล่นวีดีโอที่มีซับไทเทิลฝังแยก</string>
     <string name="settings_before_download_desc">กำหนดตัวเลือกก่อนการดาวน์โหลด</string>
     <string name="version">เวอร์ชั่น</string>
@@ -288,7 +284,6 @@
     <string name="filesize_gb">%.2f GB</string>
     <string name="filesize_mb">%.2f MB</string>
     <string name="ytdlp_update_action">อัพเดต yt-dlp</string>
-    <string name="matrix_space">เมทริกซ์สเปซ</string>
     <string name="multiselect_mode">โหมดเลือกหลายรายการ</string>
     <string name="crop_artwork">ครอบตัดรูปภาพ</string>
     <string name="custom_command_usage_msg">yt-dlp คือเครื่องมือ command line ประสิทธิภาพสูงสำหรับดาวน์โหลดวีดีโอ LinkScoop ทำให้การใช้งาน yt-dlp ง่ายขึ้นด้วยอินเทอร์เฟซที่เรียบง่าย, พรีเซ็ตคำสั่งทั่วไป และฟีเจอร์เพิ่มเติมอื่นๆ

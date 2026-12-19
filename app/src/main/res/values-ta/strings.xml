@@ -43,7 +43,6 @@
     <string name="cancel">ரத்து செய்</string>
     <string name="settings_before_download">பதிவிறக்குவதற்கு முன் உள்ளமைக்கவும்</string>
     <string name="about_page">பதிப்பு, வெளியீடுகள், தானாக மேம்படுத்தல்</string>
-    <string name="release_desc">மாற்ற பதிவுகள் மற்றும் புதிய பதிப்புகளைப் பார்க்கவும்</string>
     <string name="on">இயக்கவும்</string>
     <string name="settings_before_download_desc">பதிவிறக்குவதற்கு முன் விருப்பங்களை உள்ளமைக்கவும்</string>
     <string name="settings_before_download_text">இந்த பதிவிறக்கத்தை சரிசெய்யவும்</string>

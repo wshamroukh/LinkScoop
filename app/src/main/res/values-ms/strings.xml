@@ -55,7 +55,6 @@
     <string name="open_url">Buka pautan</string>
     <string name="version">Versi</string>
     <string name="remove">Buang</string>
-    <string name="release_desc">Cari log perubahan dan versi baharu</string>
     <string name="release">Keluaran terkini</string>
     <string name="print_details_desc">Tunjukkan mesej terperinci ketika memuat turun</string>
     <string name="display">Paparan</string>
@@ -219,11 +218,9 @@
     <string name="edit_shortcuts_desc">Edit jalan pintas tersuai yang boleh digunakan untuk mengarang templat arahan.</string>
     <string name="cookies">Kuki</string>
     <string name="generate_new_cookies">Menjana kuki baharu</string>
-    <string name="telegram_channel">Saluran Telegram</string>
     <string name="remove_cookie_profile_desc">Buang kuki untuk \"%1$s\"?</string>
     <string name="custom_command_enabled_hint">Sebahagian pilihan tidak ada apabila menggunakan arahan tersuai</string>
     <string name="how_does_it_work">Bagaimana ia berfungsi\?</string>
-    <string name="matrix_space">Ruang Matrix</string>
     <string name="cookies_usage_msg">Memuat turun daripada sebahagian laman memerlukan maklumat pengesahan akaun. Tekan \"Menjana kuki baharu\",masukkan URL laman sesawang tersebut dan kemudian log masuk dengan akaun anda dalam muka surat pelayar, aplikasi tersebut akan menjananya untuk anda.</string>
     <string name="sdcard_directory">Folder kad SD</string>
     <string name="auto_subtitle">Kapsyen automatik</string>
@@ -273,8 +270,6 @@
     <string name="beta_features">Beta</string>
     <string name="enable_experimental_feature">Membenarkan ciri percubaan\?</string>
     <string name="clip_video_desc">Buat klip video dalam muka surat pilihan format</string>
-    <string name="auto_update_disabled_msg">Kemas kini automatik tidak ada untuk binaan %1$s. Jika anda tiada %1$s dipasang pada peranti anda, atau anda ingin pratonton ciri baharu yang akan datang dalam LinkScoop, sila pertimbangkan %2$s.</string>
-    <string name="switch_to_github_builds">bertukar kepada binaan GitHub</string>
     <string name="okay">Baik</string>
     <string name="got_it">Faham</string>
     <string name="feature_unavailable">Ciri tidak ada</string>

@@ -42,7 +42,6 @@
     <string name="about">Σχετικά με</string>
     <string name="about_page">Έκδοση, σχόλια, αυτόματη ενημέρωση</string>
     <string name="back">Πίσω</string>
-    <string name="release_desc">Προβολή αλλαγών και νέων εκδόσεων</string>
     <string name="release">Νεότερη έκδοση</string>
     <string name="readme_desc">Προβολή του κώδηκα Github και του README</string>
     <string name="video">Βίντεο</string>
@@ -181,8 +180,6 @@
     <string name="custom_command_enabled_hint">Ορισμένες επιλογές δεν είναι διαθέσιμες όταν χρησιμοποιείτε προσαρμοσμένη εντολή</string>
     <string name="cookies_usage_msg">Η λήψη από ορισμένες τοποθεσίες απαιτεί πληροφορίες ελέγχου ταυτότητας λογαριασμού. Κάντε κλικ στην επιλογή \"Δημιουργία νέων cookies\", εισαγάγετε τη διεύθυνση URL του ιστότοπου και, στη συνέχεια, συνδεθείτε με το λογαριασμό σας στη σελίδα του προγράμματος περιήγησης, η εφαρμογή θα τα δημιουργήσει για εσάς.</string>
     <string name="how_does_it_work">Πώς λειτουργεί;</string>
-    <string name="telegram_channel">Κανάλι Telegram</string>
-    <string name="matrix_space">Χώρος μήτρας</string>
     <string name="sdcard_directory">Φάκελος κάρτας SD</string>
     <string name="auto_subtitle">Αυτόματες λεζάντες</string>
     <string name="auto_subtitle_desc">Λήψη αυτόματης δημιουργίας λεζάντες</string>
@@ -219,7 +216,6 @@
     <string name="audio_format">Μορφή ήχου</string>
     <string name="beta_features">Beta</string>
     <string name="clip_video_desc">Δημιουργήστε βίντεο κλιπ στη σελίδα επιλογής μορφής</string>
-    <string name="switch_to_github_builds">μετάβαση σε GitHub builds</string>
     <string name="okay">Εντάξει</string>
     <string name="got_it">Το πήρα</string>
     <string name="msg_from_developer">Μήνυμα από τον προγραμματιστή</string>
@@ -333,7 +329,6 @@
     <string name="no_downloaded_media">Δεν υπάρχουν κατεβασμένα πολυμέσα</string>
     <string name="enable_experimental_feature">Ενεργοποίηση πειραματικής λειτουργίας;</string>
     <string name="clip_video_dialog_msg">Οι λήψεις που χρησιμοποιούν αυτή τη λειτουργία θα ανατεθούν στο FFmpeg για να κατεβάσει επιλεγμένα τμήματα του βίντεο, αυτή η λειτουργία είναι ακόμα πειραματική και η κοπή δεν θα είναι απόλυτα ακριβής, δεν υποστηρίζουν όλες οι μορφές αυτή τη λειτουργία και ενδέχεται να έχετε χαμηλότερες ταχύτητες λήψης.</string>
-    <string name="auto_update_disabled_msg">Η αυτόματη ενημέρωση δεν είναι διαθέσιμη για %1$s builds. Αν δεν έχετε εγκαταστήσει το %1$s στη συσκευή σας ή αν θέλετε να κάνετε προεπισκόπηση των επερχόμενων νέων χαρακτηριστικών στο LinkScoop, παρακαλούμε εξετάστε το %2$s.</string>
     <string name="feature_unavailable">Χαρακτηριστικό δεν είναι διαθέσιμο</string>
     <string name="no_custom_command_tasks">Δεν υπάρχουν προσαρμοσμένες εργασίες εντολών</string>
     <string name="download_video_desc">Λήψη βίντεο από τη διεύθυνση URL</string>

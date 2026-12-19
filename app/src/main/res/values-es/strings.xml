@@ -39,7 +39,6 @@
     <string name="about_page">Versión, comentarios, actualización automática</string>
     <string name="back">Ir atrás</string>
     <string name="version">Versión</string>
-    <string name="release_desc">Buscar actualizaciones e historial de cambios</string>
     <string name="release">Último lanzamiento</string>
     <string name="readme_desc">Ver repositorio de GitHub y README</string>
     <string name="video">Vídeo</string>
@@ -220,10 +219,8 @@
     <string name="remove_cookie_profile_desc">¿Eliminar esta entrada para \"%1$s\"? Por favor, tenga en cuenta que las cookies almacenadas para este sitio no se borrarán.</string>
     <string name="custom_command_enabled_hint">Algunas opciones no están disponibles cuando se utiliza el comando personalizado</string>
     <string name="how_does_it_work">¿Cómo funciona\?</string>
-    <string name="telegram_channel">Canal de Telegram</string>
     <string name="cookies_usage_msg">La descarga desde algunos sitios requiere información de autenticación de cuenta. Haz clic en \"Generar nuevas cookies\", introduce la URL del sitio web y, a continuación, inicia sesión con tu cuenta en la página del navegador; la aplicación la generará por ti.</string>
     <string name="cookies">Cookies</string>
-    <string name="matrix_space">Canal de Matrix</string>
     <string name="abs_hint">La mayoría de los servicios de streaming en línea proveen el audio y el vídeo por separado. De esta forma puedes seleccionar mezclar un formato de solo vídeo con otro de solo audio para crear un único vídeo con audio, dando así una mayor personalización.</string>
     <string name="sdcard_directory">Ubicación para tarjetas SD</string>
     <string name="auto_subtitle">Subtítulos generados automáticamente</string>
@@ -288,10 +285,8 @@
     <string name="enable_experimental_feature">¿Habilitar la función experimental\?</string>
     <string name="clip_video_desc">Hacer videoclips en la página de selección del formato</string>
     <string name="clip_video_dialog_msg">Las descargas que utilicen esta función serán delegadas a FFmpeg para que descargue las secciones seleccionadas del vídeo, esta función es todavía experimental y el corte no será completamente preciso, no todos los formatos soportan esta función y puede que experimentes velocidades de descarga más lentas.</string>
-    <string name="switch_to_github_builds">cambiando a las compilaciones de GitHub</string>
     <string name="okay">De acuerdo</string>
     <string name="got_it">Entendido</string>
-    <string name="auto_update_disabled_msg">La actualización automática no está disponible para %1$s builds. Si no tienes %1$s instalado en tu dispositivo, o te gustaría tener una vista previa de las próximas novedades de LinkScoop, considera %2$s.</string>
     <string name="feature_unavailable">Característica no disponible</string>
     <string name="no_custom_command_tasks">No hay tareas de comando personalizadas</string>
     <string name="msg_from_developer">Mensaje del desarrollador</string>

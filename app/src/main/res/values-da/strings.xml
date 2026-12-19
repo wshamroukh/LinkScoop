@@ -67,7 +67,6 @@
     <string name="delete_info_msg">Fjern «%1$s» fra din nedlastningshistorik for godt\?</string>
     <string name="link_copied">Lænke kopieret til udklipsholderen</string>
     <string name="delete_file">Slet</string>
-    <string name="release_desc">Se efter ændringslister og nye versioner</string>
     <string name="readme_desc">Tjek GitHub depotet og README</string>
     <string name="checked">Tjekket</string>
     <string name="advanced_settings">Avancered</string>
@@ -226,7 +225,6 @@
     <string name="remove_cookie_profile_desc">Fjern cookies for \"%1$s\"?</string>
     <string name="custom_command_enabled_hint">Nogle muligheder er utilgængelige, når brugerdefineret kommando bruges</string>
     <string name="cookies_usage_msg">Download fra nogle websteder kræver kontogodkendelse. Klik på \"Generer nye cookies\", indtast webadressen på hjemmesiden og log derefter ind med din konto på browsersiden; appen genererer den nye cookie for dig.</string>
-    <string name="telegram_channel">Telegram-kanal</string>
     <string name="abs_hint">De fleste videostreamingplatforme leverer lyd og video separat, du kan vælge og flette et lydformat med et videoformat til en enkelt video.</string>
     <string name="github_issue">GitHub-problem</string>
     <string name="restart">Genstart</string>

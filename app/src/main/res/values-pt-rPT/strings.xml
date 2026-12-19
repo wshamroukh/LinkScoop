@@ -3,7 +3,6 @@
     <string name="delete_file">Eliminar ficheiro</string>
     <string name="template_imported">Modelo(s) importado(s) %1$d</string>
     <string name="video_resolution">Resolução de vídeo</string>
-    <string name="switch_to_github_builds">mudar para compilações do GitHub</string>
     <string name="download_directory_desc">Selecionar onde guardar vídeos e ficheiros de áudio</string>
     <string name="subdirectory">Guardar no subdiretório</string>
     <string name="dismiss">Cancelar</string>
@@ -120,7 +119,6 @@
     <string name="edit_shortcuts">Editar atalhos</string>
     <string name="display_settings">Tema escuro, cor dinâmica, línguas</string>
     <string name="settings_before_download_desc">Configurar as preferências antes de descarregar</string>
-    <string name="release_desc">Procurar registos de alterações e novas versões</string>
     <string name="how_does_it_work">Como funciona?</string>
     <string name="got_it">Entendi</string>
     <string name="permission_issue_desc">Os directórios fora de Download/ e Documents/ não são suportados</string>
@@ -289,13 +287,11 @@
     <string name="expand">Expandir</string>
     <string name="fetch_info_error_msg">Não foi possível obter informações sobre o vídeo</string>
     <string name="recently_added">Recentemente adicionados</string>
-    <string name="telegram_channel">Canal do Telegram</string>
     <string name="invalid_index_range">Intervalo de índices inválido</string>
     <string name="channel_name">Descarregar</string>
     <string name="feature_unavailable">Funcionalidade não disponível</string>
     <string name="temporary_directory_desc">Armazenar ficheiros temporários no diretório interno</string>
     <string name="system_settings">Definições do sistema</string>
-    <string name="auto_update_disabled_msg">A atualização automática não está disponível para %1$s compilações. Se não tiver %1$s instalado no seu dispositivo, ou se pretender pré-visualizar as novas funcionalidades do LinkScoop, considere %2$s.</string>
     <string name="cookies_usage_msg">O descarregamento de alguns sites requer informações de autenticação da conta. Clique em \"Gerar novos cookies\", introduza o URL do sítio Web e, em seguida, inicie sessão com a sua conta na página do browser; a aplicação irá gerá-los para si.</string>
     <string name="proxy_desc">Utilizar proxy para ligações à Internet</string>
     <string name="generate_new_cookies">Gerar novos cookies</string>
@@ -308,7 +304,6 @@
     <string name="yt_dlp_up_to_date">Usando a versão mais recente do yt-dlp</string>
     <string name="status_error">Erro</string>
     <string name="app_up_to_date">A versão atual está actualizada</string>
-    <string name="matrix_space">Espaço no Matrix</string>
     <string name="extract_audio">Guardar como áudio</string>
     <string name="sponsorblock_categories">Categorias de SponsorBlock</string>
     <string name="subtitle">Legenda</string>

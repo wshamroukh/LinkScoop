@@ -39,7 +39,6 @@
     <string name="about_page">الإصدار، التعليقات، التحديث التلقائي</string>
     <string name="back">تراجع</string>
     <string name="version">الإصدار</string>
-    <string name="release_desc">ابحث عن سجلات التغييرات والإصدارات الجديدة</string>
     <string name="release">أحدث إصدار</string>
     <string name="readme_desc">تحقق من مستودع GitHub وملف README</string>
     <string name="video">فيديو</string>

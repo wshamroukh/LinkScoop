@@ -24,7 +24,6 @@
     <string name="open_url">Obre l\'enllaç</string>
     <string name="remove">Elimina</string>
     <string name="version">Versió</string>
-    <string name="release_desc">Cerca registres de canvis i noves versions</string>
     <string name="video">Vídeo</string>
     <string name="checked">Marcat</string>
     <string name="credits">Crèdits</string>
@@ -138,7 +137,6 @@
     <string name="remove_cookie_profile_desc">Voleu eliminar aquesta entrada per a «%1$s»? No s’esborraran les galetes emmagatzemades del lloc.</string>
     <string name="custom_command_enabled_hint">Algunes opcions no estan disponibles quan s\'utilitza una ordre personalitzada</string>
     <string name="how_does_it_work">Com funciona?</string>
-    <string name="telegram_channel">Canal Telegram</string>
     <string name="sdcard_directory">Carpeta de targetes SD</string>
     <string name="abs_hint">La majoria de plataformes de vídeo en streaming envien l\'àudio i el vídeo per separat, podeu seleccionar i fusionar els formats de només àudio i només vídeo a un sol fitxer de vídeo.</string>
     <string name="video_creator_sample_text">Text de mostra del creador de vídeo</string>
@@ -294,7 +292,6 @@
     <string name="lowest_bitrate">Taxa de bits més baixa</string>
     <string name="clear_all_cookies">Neteja totes les galetes</string>
     <string name="clear_all_cookies_desc">Voleu suprimir totes les galetes emmagatzemades a l\'app per sempre?</string>
-    <string name="matrix_space">Canal de Matrix</string>
     <string name="logs">Registre</string>
     <string name="update_channel">Actualitza el canal</string>
     <string name="subtitle_sponsorblock">Es poden malmetre els subtítols en eliminar els segments de SponsorBlock.</string>
@@ -334,7 +331,6 @@
     <string name="presets">Valors predefinits</string>
     <string name="required">Requerit</string>
     <string name="save">Desa</string>
-    <string name="switch_to_github_builds">s\'està canviant a les versions de GitHub</string>
     <string name="no_custom_command_tasks">No hi ha tasques d\'ordre personalitzades</string>
     <string name="sponsor_msg2">Moltes gràcies!</string>
     <string name="download_video_desc">Baixa els vídeos de l\'URL</string>
@@ -367,7 +363,6 @@
     <string name="force_ipv4_desc">Fes totes les connexions via IPv4</string>
     <string name="merge_audiostream_desc">Permet fusionar múltiples fluxos d\'àudio en un sol fitxer</string>
     <string name="merge_audiostream">Fusiona múltiples fluxos d\'àudio</string>
-    <string name="auto_update_disabled_msg">L\'actualització automàtica no està disponible per a les versions de %1$s. Si no teniu %1$s instal·lat al dispositiu, o voleu previsualitzar les futures funcionalitats del LinkScoop, considereu %2$s.</string>
     <string name="clip_video_dialog_msg">Les baixades que utilitzin aquesta funció es delegaran a FFmpeg per baixar les seccions seleccionades del vídeo. Aquesta funció encara és experimental i el tall no serà completament precís, i no tots els formats suporten aquesta característica. És possible que experimenteu velocitats de baixada més lentes.</string>
     <string name="output_template_desc">Especifiqueu la plantilla per als noms dels fitxers de sortida</string>
     <string name="remove_multiple_templates_msg">Voleu eliminar %1$s de les plantilles d\'ordres per sempre?</string>

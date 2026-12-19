@@ -45,7 +45,6 @@
     <string name="link_copied">Link copiat în clipboard</string>
     <string name="about">Despre</string>
     <string name="about_page">Versiune, feedback, actualizare automată</string>
-    <string name="release_desc">Căutați changelog-uri și versiuni noi</string>
     <string name="version">Versiune</string>
     <string name="display">Afişa</string>
     <string name="checked">Verificat</string>
@@ -199,8 +198,6 @@
     <string name="show_logs">Arată jurnal</string>
     <string name="logs">Jurnal</string>
     <string name="abs_hint">Majoritatea platformelor de streaming video oferă audio și video separat, puteți selecta și îmbina un format numai audio cu un format numai video într-un singur videoclip.</string>
-    <string name="auto_update_disabled_msg">Actualizarea automată nu este disponibilă pentru versiunile %1$s. Dacă nu aveți %1$s instalat pe dispozitiv sau doriți să previzualizați funcțiile noi viitoare în LinkScoop, vă rugăm să luați în considerare %2$s.</string>
-    <string name="switch_to_github_builds">trecerea la versiunile GitHub</string>
     <string name="okay">Ok</string>
     <string name="got_it">Am înţeles</string>
     <string name="feature_unavailable">Funcție indisponibilă</string>
@@ -224,7 +221,6 @@
     <string name="permission_issue">Problemă cu permisiunea de stocare</string>
     <string name="edit_template_desc">Calea de ieșire și URL-ul vor fi adăugate de aplicație.</string>
     <string name="battery_configuration_desc">Ignorați optimizarea bateriei pentru ca această aplicație să fie descărcată în fundal</string>
-    <string name="matrix_space">Spațiu Matrix</string>
     <string name="github_issue">Problemă GitHub</string>
     <string name="not_convert">Neconvertit</string>
     <string name="convert_audio">Converti</string>
@@ -242,7 +238,6 @@
     <string name="download_directory_desc">Selectați unde să stocați fișierele video și audio</string>
     <string name="battery_configuration">Configurarea bateriei</string>
     <string name="how_does_it_work">Cum funcționează\?</string>
-    <string name="telegram_channel">Canalul Telegram</string>
     <string name="no_custom_command_tasks">Fără sarcini de comandă personalizate</string>
     <string name="embed_subtitles_mkv_msg">Pentru încorporarea subtitrărilor, videoclipurile vor fi remuxate în containerul mkv.</string>
     <string name="sdcard_directory">Dosarul cardului SD</string>

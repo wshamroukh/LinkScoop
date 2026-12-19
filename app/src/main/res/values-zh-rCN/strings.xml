@@ -42,7 +42,6 @@
     <string name="back">返回</string>
     <string name="version">当前版本</string>
     <string name="release">版本发布</string>
-    <string name="release_desc">查看最新版本与更新日记</string>
     <string name="readme_desc">查看 GitHub 项目地址与应用说明</string>
     <string name="video">视频</string>
     <string name="checked">已选中</string>
@@ -223,8 +222,6 @@
     <string name="custom_command_enabled_hint">部分选项在自定义命令模式下不可用</string>
     <string name="how_does_it_work">使用说明</string>
     <string name="cookies_usage_msg">从某些站点下载需要帐户验证信息。 点击“生成新的 Cookies”，输入网站的 URL，然后在浏览器页面使用你的账户登录，应用将会自动生成并在下载时输入认证信息。</string>
-    <string name="telegram_channel">Telegram 频道</string>
-    <string name="matrix_space">Matrix 空间</string>
     <string name="sdcard_directory">SD 卡目录</string>
     <string name="auto_subtitle">自动生成的字幕</string>
     <string name="auto_subtitle_desc">下载自动生成的字幕</string>
@@ -289,8 +286,6 @@
     <string name="clip_video_desc">在格式选择页面进行视频剪辑</string>
     <string name="clip_video_dialog_msg">该功能将使用 FFmpeg 以下载选定部分的视频，该功能仍处于试验阶段，剪辑不会完全准确，且并非所有格式都支持该功能，使用该功能时的下载速度将会显著减慢。</string>
     <string name="audio_format">音频格式</string>
-    <string name="auto_update_disabled_msg">%1$s 版本无法使用自动更新，如果你的设备并未安装 %1$s，或想要升级到测试版本以提前体验 LinkScoop 中即将加入的新功能，请考虑 %2$s。</string>
-    <string name="switch_to_github_builds">切换至 GitHub 版本</string>
     <string name="okay">好</string>
     <string name="got_it">好</string>
     <string name="feature_unavailable">此功能不可用</string>

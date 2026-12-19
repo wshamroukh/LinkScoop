@@ -62,7 +62,6 @@
     <string name="advanced_settings">Avancé</string>
     <string name="print_details_desc">Afficher des messages détaillés lors du téléchargement</string>
     <string name="version">Version</string>
-    <string name="release_desc">Rechercher les journaux de modifications et les nouvelles versions</string>
     <string name="custom_command_desc">Exécuter la commande yt-dlp avec un modèle personnalisé</string>
     <string name="paste">Coller</string>
     <string name="channel_name">Télécharger</string>
@@ -218,12 +217,10 @@
     <string name="generate_new_cookies">Générer de nouveaux cookies</string>
     <string name="cookies">Cookies</string>
     <string name="cookies_usage_msg">Le téléchargement à partir de certains sites nécessite des informations d\'authentification du compte. Cliquez sur « Générer de nouveaux cookies », saisissez l\'URL du site web, puis connectez-vous avec votre compte dans la page du navigateur, l\'application les générera pour vous.</string>
-    <string name="telegram_channel">Canal Telegram</string>
     <string name="use_cookies">Utiliser les cookies</string>
     <string name="remove_cookie_profile_desc">Retirer cette entrée pour « %1$s » ? Veuillez noter que les cookies stockés pour ce site ne seront pas effacés.</string>
     <string name="custom_command_enabled_hint">Certaines options ne sont pas disponibles lors de l\'utilisation de commande(s) personnalisée(s)</string>
     <string name="how_does_it_work">Comment ça fonctionne ?</string>
-    <string name="matrix_space">Espace Matrix</string>
     <string name="abs_hint">La plupart des plateformes de streaming vidéo fournissent l\'audio et la vidéo séparément. Vous pouvez sélectionner et fusionner un format uniquement audio avec un format uniquement vidéo pour obtenir une seule vidéo.</string>
     <string name="sdcard_directory">Dossier de la carte SD</string>
     <string name="auto_subtitle">Sous-titres automatiques</string>
@@ -292,8 +289,6 @@
     <string name="got_it">Compris</string>
     <string name="feature_unavailable">Fonctionnalité non disponible</string>
     <string name="no_custom_command_tasks">Aucune tâche de commande personnalisée</string>
-    <string name="auto_update_disabled_msg">La mise à jour automatique n\'est pas disponible pour les versions %1$s. Si vous n\'avez pas installé %1$s sur votre appareil, ou si vous souhaitez avoir un aperçu des nouvelles fonctionnalités de LinkScoop, veuillez consulter %2$s.</string>
-    <string name="switch_to_github_builds">passer aux moutures GitHub</string>
     <string name="msg_from_developer">Message du développeur</string>
     <string name="sponsor_msg2">Merci beaucoup !</string>
     <string name="convert_subtitle">Convertir les sous-titres</string>

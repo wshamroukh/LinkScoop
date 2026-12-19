@@ -30,7 +30,6 @@
     <string name="about_page">Inačica, povratne informacije, automatsko ažuriranje</string>
     <string name="back">Natrag</string>
     <string name="version">Inačica</string>
-    <string name="release_desc">Potražite bilježnike promjena i nove inačice</string>
     <string name="release">Najnovija inačica</string>
     <string name="readme_desc">Pregledajte GitHub repozitorij i README</string>
     <string name="video">Video</string>
@@ -217,7 +216,6 @@
     <string name="selected_item_count">Odabrano: %1$d</string>
     <string name="suggested">Predloženo</string>
     <string name="cookies_usage_msg">Preuzimanje s nekih internetskih stranica zahtijeva informacije o potvrdi korisničkog računa. Kliknite „Generiraj nove kolačiće“, unesite URL stranice te se prijavite sa svojim korisničkim računom. Aplikacija će ih generirati za vas.</string>
-    <string name="telegram_channel">Telegram kanal</string>
     <string name="video_title_sample_text">Primjer teksta naslova videozapisa</string>
     <string name="subtitle">Titlovi</string>
     <string name="download_subtitles">Preuzmi titlove</string>
@@ -239,7 +237,6 @@
     <string name="crop_artwork_desc">Izrežite ugrađenu sliku u kvadratni format</string>
     <string name="rate_limit">Ograničenje brzine</string>
     <string name="abs_hint">Većina platforma strujanja videozapisa dostavljaju odvojen zvučni zapis i videozapis. Možete odabrati i spojiti format koji sadrži samo zvučni zapis s formatom koji sadrži samo videozapis u jedan videozapis.</string>
-    <string name="matrix_space">Matrix prostor</string>
     <string name="select_all">Odaberi sve</string>
     <string name="subtitle_language">Jezici titlova</string>
     <string name="shortcuts">Prečaci</string>
@@ -268,7 +265,6 @@
     <string name="clear_all_cookies">Očisti sve kolačiće</string>
     <string name="clip_video_dialog_msg">Preuzimanja izvršena ovom značajkom bit će izaslani FFmpeg-u kako bi preuzeo odabrane dijelove videozapisa. Ova značajka je još u razvoju te je moguće da izrezivanje ne bude posve točno uz moguću sporiju brzinu preuzimanja.</string>
     <string name="clip_video_desc">Napravite isječke videozapisa na stranici za odabir formata</string>
-    <string name="switch_to_github_builds">prebacivanje na GitHub inačice</string>
     <string name="feature_unavailable">Značajka nije dostupna</string>
     <string name="no_custom_command_tasks">Nema prilagođenih naredbenih radnji</string>
     <string name="download_video_desc">Preuzmite videozapise s URL-a</string>
@@ -292,7 +288,6 @@
     <string name="sponsor_msg">LinkScoop će uvijek biti besplatan i otvorenog koda za sve. Ako vam se sviđa, razmislite o tome da me sponzorirate na GitHub-u!</string>
     <string name="audio_format">Audio format</string>
     <string name="enable_experimental_feature">Omogućiti eksperimentalne značajke\?</string>
-    <string name="auto_update_disabled_msg">Automatsko ažuriranje nije dostupno za %1$s inačice. Ako nemate %1$s instaliran na svom uređaju ili želite pregledati nadolazeće nove značajke u LinkScoop-u, razmislite o %2$s.</string>
     <string name="okay">U redu</string>
     <string name="got_it">Razumijem</string>
     <string name="msg_from_developer">Obavijest od razvojnog programera</string>

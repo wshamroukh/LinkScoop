@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="" src="fastlane/metadata/android/en-US/images/icon.png"  width=160 height=160  align="center">
+<img src="../fastlane/metadata/android/en-US/images/icon.png" alt="LinkScoop app icon" width="160" height="160">
 
 # LinkScoop
 
@@ -13,17 +13,11 @@ Azərbaycanca
 </p>
 
 
-[![F-Droid](https://img.shields.io/f-droid/v/com.junkfood.seal?color=b4eb12&label=F-Droid&logo=fdroid&logoColor=1f78d2)](https://f-droid.org/en/packages/com.junkfood.seal)
-[![GitHub buraxılışı (ən son tarixə görə)](https://img.shields.io/github/v/release/wshamroukh/LinkScoop?color=black&label=Stable&logo=github)](https://github.com/wshamroukh/LinkScoop/releases/latest/)
-[![GitHub buraxılışı (ilkin buraxılışlar daxil olmaqla son tarix)](https://img.shields.io/github/v/release/wshamroukh/LinkScoop?include_prereleases&label=Preview&logo=Github)](https://github.com/wshamroukh/LinkScoop/releases/)
 [![Dəyişikliklər jurnalın saxla](https://img.shields.io/badge/Changelog-lightgray?style=flat&color=gray&logo=keep-a-changelog)](https://github.com/wshamroukh/LinkScoop/blob/main/CHANGELOG.md)
-[![GitHub bütün buraxılışlar](https://img.shields.io/github/downloads/wshamroukh/LinkScoop/total?label=Downloads&logo=github)](https://github.com/wshamroukh/LinkScoop/releases/)
 [![GitHub Depo ulduzları](https://img.shields.io/github/stars/wshamroukh/LinkScoop?color=informational&label=Stars)](https://github.com/wshamroukh/LinkScoop/stargazers)
 [![Dəstəklənən Saytlar](https://img.shields.io/badge/Supported-Sites-9cf.svg?style=flat)](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md)
-[![Telegram Kanalı](https://img.shields.io/badge/Telegram-Seal-blue?style=flat&logo=telegram)](https://t.me/seal_app)
-[![Matrix Məkanı](https://img.shields.io/badge/Matrix-Seal-Black?style=flat&color=black&logo=matrix)](https://matrix.to/#/#seal-space:matrix.org)
 
-  
+
 </div>
 
 
@@ -69,23 +63,6 @@ Azərbaycanca
 
 
 
-## ⬇️ Yüklənilmə
-
-Əksər cihazlar üçün apk-lərin **arm64-v8a** versiyasın quraşdırmaq tövsiyə olunur
-
-- Ən son stabil versiyanı [GitHub buraxılışlarından](https://github.com/wshamroukh/LinkScoop/releases/latest) yüklə
-  - Yeni xüsusiyyətləri & dəyişiklikləri sınamağımıza kömək etmək üçün [buraxılışdan əvvəl](https://github.com/wshamroukh/LinkScoop/releases/) versiyaların quraşdır
-    
-- Həmçinin stabil buraxılışlar [F-Droid](https://f-droid.org/packages/com.junkfood.seal/)-də mövcuddur
- 
-<!-- [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-     alt="F-Droid-də əldə et"
-     height="70">](https://f-droid.org/packages/com.junkfood.seal/) -->
-
-## 💬 Əlaqə
-
-Müzakirə, elanlar və buraxılışlar üçün [Telegram Kanalımıza](https://t.me/seal_app) və ya [Matrix Məkanımıza](https://matrix.to/#/#seal-space:matrix.org) qoşulun!
-
 ## 💖 Himayədarlar
 
 <p><!-- sponsors --><a href="https://github.com/Marco-9456"><img src="https://github.com/Marco-9456.png" width="60px" alt="mohammed_9456" /></a><a href="https://github.com/Jas0n2k"><img src="https://github.com/Jas0n2k.png" width="60px" alt="Jas0n2k" /></a><a href="https://github.com/4kaimar"><img src="https://github.com/4kaimar.png" width="60px" alt="" /></a><a href="https://github.com/gordongw"><img src="https://github.com/gordongw.png" width="60px" alt="Gordon" /></a><!-- sponsors --></p>
@@ -100,6 +77,8 @@ Töhfələr Xoşdur!
 Siz [Hosted Weblate](https://hosted.weblate.org/projects/seal/)-də LinkScoop-ı tərcümə etməyə kömək edə bilərsiniz.
 
 [![Tərcümə vəziyyəti](https://hosted.weblate.org/widgets/seal/-/strings/multi-auto.svg)](https://hosted.weblate.org/engage/seal/)
+
+
 
 >**Qeyd**
 >
